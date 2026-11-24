@@ -24,7 +24,7 @@ Agrupa cambios sin commitear en commits semánticos por dominio. No tan atómico
 
 5. Prepara (en _staging_) solo los archivos seleccionados para ese grupo con `git add -- <archivo>...` y después haz el commit. Pon las rutas entre comillas cuando haga falta. Nunca uses comandos de _staging_ amplios. Una excepción, si hay cambios ya preparados en el area de _staging_, se tienen que sacar del indice `git restore --staged ...`, y agruparlos junto al resto de archivos. Si la versión en _staging_ y la versión actual del mismo archivo difieren, entonces commitea primero la versión en _staging_ y luego consideras la versión actual.
 
-6. NO añadas una línea de coautor.
+6. Termina cada mensaje de commit con una línea de coautor del agente que hizo el commit, separada del resto por una línea en blanco. Usa el nombre y el correo que el propio agente use para atribuirse (por ejemplo, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`). Si el agente no tiene una atribución definida, omite la línea en vez de inventarla.
 
 7. NO hagas push al remoto.
 
