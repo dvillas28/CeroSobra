@@ -21,6 +21,12 @@
 
 > El archivo de M19 se llama `...imagen-edicion-consistencia-licencias.pdf`, pero su contenido es "Video y la app antes del código".
 
+## Investigación
+
+| Documento | Qué contiene |
+|---|---|
+| [`investigacion/jumbo-carrito-por-url.md`](investigacion/jumbo-carrito-por-url.md) | Verificación (2026-11-24) de que Jumbo permite armar el carrito con un enlace `?sku=…&qty=…`, qué no se pudo determinar y decisiones de diseño derivadas |
+
 ## Guía de lectura sugerida
 
 1. Resumen del **enunciado**: qué hay que entregar y cómo se evalúa.
