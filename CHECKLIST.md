@@ -10,7 +10,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 |---|---|---|---|---|
 | INV-01 | Leer documentos del ramo, transcribir y resumir | ✅ | `docs/` y `docs/README.md`, commit `4307027` | 2026-11-24 |
 | INV-02 | Evaluar la idea y verificar el carrito de Jumbo por enlace | ✅ | `docs/investigacion/jumbo-carrito-por-url.md`, commit `d395fed` | 2026-11-24 |
-| INV-03 | Revisar los términos de uso de Jumbo | ⬜ | | |
+| INV-03 | Revisar los términos de uso de Jumbo | ✅ | [Revisión de los términos publicados](docs/investigacion/jumbo-carrito-por-url.md#6-revisión-de-los-términos-de-jumbo-inv-03) | 2026-11-24 |
 | AGT-01 | Instalar al menos 5 skills de terceros | ✅ | brainstorming, frontend-design, shadcn, show-me y wireframer en `.agents/skills`, `skills-lock.json`, commit `654f6a8` | 2026-11-24 |
 | AGT-02 | Skills propias `autocommitear` y `revision-planificacion` | ✅ | commits `20ff323` y `866fd2a` | 2026-11-24 |
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | ✅ | commit `0329669` | 2026-11-24 |

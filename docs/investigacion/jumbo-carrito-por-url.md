@@ -75,7 +75,7 @@ El front usa un endpoint interno (`POST /api/catalog`) que no se probó ni se do
 - Comportamiento con una sesión **iniciada** (el checkout exige login; no se ingresaron credenciales).
 - Si el enlace respeta el local o la comuna elegidos por la persona.
 - Si el acceso desde un servidor (p. ej. Vercel) a las páginas de producto se bloquea. Desde un computador personal con `curl` respondió 200.
-- **Términos de uso de Jumbo.** No se revisaron. Pendiente antes de la entrega.
+- **Soporte del enlace para terceros.** La revisión de los términos publicados no aclaró si Jumbo autoriza o mantiene el enlace para apps externas (ver sección 6).
 
 ## 4. Decisiones de diseño derivadas
 
@@ -95,3 +95,10 @@ El front usa un endpoint interno (`POST /api/catalog`) que no se probó ni se do
 - Se rechazaron las cookies no esenciales en el banner de Jumbo.
 - Todas las pruebas se hicieron como **invitado**, sin cuenta. Al terminar se borraron el almacenamiento y las cookies del sitio en el navegador integrado, así que no quedó ningún carrito de prueba allí. Para aislar cada caso se repitió ese borrado antes de cada enlace.
 - Comandos y fuentes: lectura del HTML y de los bundles JS públicos con `curl`; prueba funcional en el navegador integrado.
+
+## 6. Revisión de los términos de Jumbo (INV-03)
+
+- Se revisó el texto publicado el 2026-11-24. Los términos indican como última actualización el 3 de agosto de 2026. No se encontró una cláusula que autorice o prohíba expresamente la precarga del carrito mediante `?sku=…&qty=…` desde una app externa, ni cláusulas específicas sobre la extracción y reutilización de SKU, fichas o fotos. Las secciones 12 y 13 describen los precios y las promociones de la plataforma, así como la disponibilidad de stock y los límites de compra. [Términos y condiciones de Jumbo.cl y Jumbo App](https://www.jumbo.cl/informaciones-legales/terminos-y-condiciones)
+- La sección 11 de la política de privacidad cubre enlaces desde Jumbo hacia sitios y servicios de terceros. [Política de Privacidad de Jumbo](https://www.jumbo.cl/informaciones-legales/politica-de-privacidad)
+
+El prototipo incluirá el botón para abrir el carrito precargado en Jumbo y mostrará siempre la lista con enlaces a las fichas verificadas. Jumbo muestra los precios y la disponibilidad y la persona confirma la compra en su sitio. Si el equipo quiere depender de la precarga como integración estable, queda por confirmar con Jumbo si admite ese uso y si ofrece una vía documentada. [Centro de Ayuda de Jumbo](https://ayuda.jumbo.cl/)
