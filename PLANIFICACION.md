@@ -1,0 +1,102 @@
+# Planificación — Proyecto 3 IIC103G
+
+Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y capacidad. El **avance** y su evidencia se registran en [`CHECKLIST.md`](CHECKLIST.md). Se revisa con la skill `revision-planificacion`.
+
+- **Proyecto:** carrito de supermercado automático (menú semanal → lista de compras → enlace al carrito de Jumbo).
+- **Entrega:** domingo 6 de diciembre de 2026, **22:00** (hora de Chile), en Canvas.
+- **Alcance de puntaje:** 4 entregables obligatorios + focus group + 4 bonus (app, base de datos, GitHub, Vercel). El focus group está **por confirmar**.
+- **Creado:** 2026-11-24.
+
+## Convenciones
+
+- Cada jornada es un día calendario. Una jornada se cierra solo con una revisión explícita, no por el paso de la fecha.
+- **Principal:** tarea que define la jornada. **Paralela:** tarea menor que avanza junto a la principal.
+- **Prioridad:** P1 = obligatorio o bloquea a otras · P2 = suma puntaje de bonus · P3 = mejora.
+- **Arrastre:** una tarea movida conserva la marca de su jornada original, `*(n)`.
+
+## Capacidad
+
+> ⚠️ **Supuesto por confirmar:** capacidad estándar de **1-2 principales y hasta 2 paralelas** por jornada. Ajustar si algún día tiene menos disponibilidad (otros ramos, evaluaciones).
+
+| Jornada | Fecha | Capacidad |
+|---|---|---|
+| J1 | mar 24 nov | estándar |
+| J2 | mié 25 nov | estándar |
+| J3 | jue 26 nov | estándar |
+| J4 | vie 27 nov | estándar |
+| J5 | sáb 28 nov | estándar |
+| J6 | dom 29 nov | estándar |
+| J7 | lun 30 nov | estándar |
+| J8 | mar 1 dic | estándar |
+| J9 | mié 2 dic | estándar |
+| J10 | jue 3 dic | estándar |
+| J11 | vie 4 dic | estándar |
+| J12 | sáb 5 dic | estándar |
+| J13 | dom 6 dic | reducida: solo cierre y entrega antes de las 22:00 |
+
+## Tareas
+
+| ID | Tarea | Prioridad | Depende de | Jornada |
+|---|---|---|---|---|
+| INV-01 | Leer documentos del ramo, transcribir y resumir | P1 | — | J1 |
+| INV-02 | Evaluar la idea y verificar el carrito de Jumbo por enlace | P1 | — | J1 |
+| AGT-01 | Instalar al menos 5 skills de terceros en `.agents/skills` | P1 | — | J1 |
+| AGT-02 | Agregar skills propias `autocommitear` y `revision-planificacion` | P1 | — | J1 |
+| PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | P1 | — | J1 |
+| DIS-01 | Brainstorming y `SPEC.md` v1 (alcance, datos de entrada, reglas, casos borde) | P1 | INV-02 | J2 |
+| AGT-03 | `AGENTS.md` v1 con reglas verificables y `CLAUDE.md` que lo importe | P1 | DIS-01 | J2 |
+| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | P2 | — | J2 |
+| DIS-02 | Diagrama de flujo de pantallas generado con IA (`show-me`) | P1 | DIS-01 | J3 |
+| DIS-03 | Diagrama de organización de la app (partes y datos) | P1 | DIS-01 | J3 |
+| AGT-04 | Skill propia `evidencia-ia` y `docs/evidencia-ia.md` con primeras entradas | P1 | DIS-02 | J3 |
+| FG-00 | Decidir si se hace el focus group | P1 | — | J3 |
+| FG-01 | Reclutar al menos 5 personas y fijar fecha de la sesión | P1 | FG-00 | J3 |
+| DIS-04 | Moodboard reunido o generado con IA (`docs/MOODBOARD.md`) | P1 | DIS-01 | J4 |
+| DIS-05 | Sistema de diseño `DESIGN.md` (`frontend-design`) | P1 | DIS-04 | J4 |
+| INV-03 | Revisar los términos de uso de Jumbo | P2 | INV-02 | J4 |
+| DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`) | P1 | DIS-02, DIS-05 | J5 |
+| DIS-07 | Textos de interfaz (botones, errores, aviso "revisa tu carrito") | P1 | DIS-06 | J5 |
+| CAT-01 | Catálogo curado v1 (ingrediente, SKU, URL, gramaje, alternativas, fecha de verificación) | P1 | DIS-01 | J6 |
+| AGT-05 | Skill propia `catalogo-sku-jumbo` | P2 | CAT-01 | J6 |
+| FG-02 | Preparar propuesta y prototipo para el focus group | P1 | DIS-06, FG-01 | J6 |
+| FG-03 | Realizar y grabar el focus group (≤ 7 min, ≥ 5 personas, consentimiento) | P1 | FG-02 | J7 |
+| DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-06 | J7 |
+| FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J8 |
+| APP-01 | Proyecto Next.js + shadcn con el sistema de diseño | P2 | DIS-05, DIS-08 | J8 |
+| APP-02 | Datos del hogar y menú semanal con IA (salida JSON validada por código) | P2 | APP-01, FG-04 | J9 |
+| AGT-06 | Skill propia `enlace-carrito-jumbo` | P2 | CAT-01 | J9 |
+| APP-03 | Lista de compras, enlace al carrito de Jumbo y plan B por producto | P2 | APP-02, CAT-01 | J10 |
+| DB-01 | Base de datos conectada al flujo principal (credenciales solo en variables de entorno) | P2 | APP-02 | J10 |
+| APP-04 | Responsive y prueba con al menos 1 persona real, con registro en `docs/PRUEBAS.md` | P2 | APP-03 | J11 |
+| APP-05 | Instrucciones de instalación y ejecución local | P2 | APP-03 | J11 |
+| VC-01 | Despliegue en Vercel (Preview y luego producción) | P2 | APP-04, DB-01 | J11 |
+| ENT-01 | Documento de diseño PDF de exactamente 3 páginas | P1 | DIS-03, DIS-06, FG-04 | J12 |
+| ENT-02 | Grabar el video (≤ 7 min, cámara siempre visible) | P1 | ENT-01, VC-01 | J12 |
+| ENT-03 | Revisión final: sin secretos en el historial, PDF en `docs/`, accesos al repo, código igual a Vercel | P1 | ENT-01, ENT-02 | J13 |
+| ENT-04 | Entregar en Canvas antes de las 22:00 (PDF, enlace al repo, focus group, video, URL de Vercel) | P1 | ENT-03 | J13 |
+
+## Plan por jornada
+
+| Jornada | Principales | Paralelas |
+|---|---|---|
+| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01 |
+| J2 · mié 25 nov | DIS-01 | AGT-03, GH-01 |
+| J3 · jue 26 nov | DIS-02, DIS-03 | AGT-04, FG-00, FG-01 |
+| J4 · vie 27 nov | DIS-04, DIS-05 | INV-03 |
+| J5 · sáb 28 nov | DIS-06 | DIS-07 |
+| J6 · dom 29 nov | CAT-01, FG-02 | AGT-05 |
+| J7 · lun 30 nov | FG-03 | DIS-08 |
+| J8 · mar 1 dic | FG-04, APP-01 | — |
+| J9 · mié 2 dic | APP-02 | AGT-06 |
+| J10 · jue 3 dic | APP-03, DB-01 | — |
+| J11 · vie 4 dic | APP-04, VC-01 | APP-05 |
+| J12 · sáb 5 dic | ENT-01, ENT-02 | — |
+| J13 · dom 6 dic | ENT-03, ENT-04 | — |
+
+## Riesgos
+
+- **Ruta crítica larga:** DIS-01 → DIS-06 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
+- **Focus group (FG-00):** si se descarta, FG-01 a FG-04 salen del plan y se pierden ~33 puntos (20 del entregable + 13 del documento). Si se hace, la sesión depende de la disponibilidad de 5 personas.
+- **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
+- **Catálogo:** un SKU inexistente vacía el carrito completo (ver `docs/investigacion/jumbo-carrito-por-url.md`). CAT-01 debe verificarse antes de APP-03.
+- **Credenciales:** la clave de la IA y de la base de datos van solo en variables de entorno. Subirlas al historial significa nota 1,0.

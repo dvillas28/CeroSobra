@@ -1,0 +1,71 @@
+# Checklist — Proyecto 3 IIC103G
+
+Fuente de verdad del **avance**. Una tarea se marca como completada solo con evidencia verificable (commit, archivo, enlace o resultado). El plan, las fechas y las dependencias están en [`PLANIFICACION.md`](PLANIFICACION.md).
+
+**Estados:** ✅ completada · 🟡 iniciada · ⬜ no iniciada · ⛔ bloqueada
+
+## Preparación
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| INV-01 | Leer documentos del ramo, transcribir y resumir | ✅ | `docs/` y `docs/README.md`, commit `4307027` | 2026-11-24 |
+| INV-02 | Evaluar la idea y verificar el carrito de Jumbo por enlace | ✅ | `docs/investigacion/jumbo-carrito-por-url.md`, commit `d395fed` | 2026-11-24 |
+| INV-03 | Revisar los términos de uso de Jumbo | ⬜ | | |
+| AGT-01 | Instalar al menos 5 skills de terceros | ✅ | brainstorming, frontend-design, shadcn, show-me y wireframer en `.agents/skills`, `skills-lock.json`, commit `654f6a8` | 2026-11-24 |
+| AGT-02 | Skills propias `autocommitear` y `revision-planificacion` | ✅ | commits `20ff323` y `866fd2a` | 2026-11-24 |
+| PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | 🟡 | Archivos creados, falta commit | 2026-11-24 |
+| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | ⬜ | | |
+
+## Diseño
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| DIS-01 | Brainstorming y `SPEC.md` v1 | ⬜ | | |
+| DIS-02 | Diagrama de flujo de pantallas con IA | ⬜ | | |
+| DIS-03 | Diagrama de organización de la app | ⬜ | | |
+| DIS-04 | Moodboard | ⬜ | | |
+| DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
+| DIS-06 | Wireframes computador y celular | ⬜ | | |
+| DIS-07 | Textos de interfaz | ⬜ | | |
+| DIS-08 | Plan de construcción | ⬜ | | |
+| CAT-01 | Catálogo curado v1 con SKU verificados | ⬜ | | |
+
+## Preparación del agente
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | ⬜ | | |
+| AGT-04 | Skill `evidencia-ia` y `docs/evidencia-ia.md` | ⬜ | | |
+| AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
+| AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |
+
+## Focus group
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| FG-00 | Decidir si se hace el focus group | ⬜ | | |
+| FG-01 | Reclutar al menos 5 personas | ⬜ | | |
+| FG-02 | Preparar propuesta y prototipo | ⬜ | | |
+| FG-03 | Realizar y grabar la sesión | ⬜ | | |
+| FG-04 | Reporte y cambios al `SPEC.md` | ⬜ | | |
+
+## Aplicación (bonus)
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| APP-01 | Proyecto Next.js + shadcn | ⬜ | | |
+| APP-02 | Datos del hogar y menú semanal con IA | ⬜ | | |
+| APP-03 | Lista de compras y enlace al carrito de Jumbo | ⬜ | | |
+| APP-04 | Responsive y prueba con una persona real | ⬜ | | |
+| APP-05 | Instrucciones de instalación y ejecución | ⬜ | | |
+| DB-01 | Base de datos conectada | ⬜ | | |
+| VC-01 | Despliegue en Vercel | ⬜ | | |
+
+## Entrega
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| ENT-01 | Documento de diseño PDF (3 páginas exactas) | ⬜ | | |
+| ENT-02 | Video (≤ 7 min, cámara visible) | ⬜ | | |
+| ENT-03 | Revisión final | ⬜ | | |
+| ENT-04 | Entrega en Canvas antes de las 22:00 | ⬜ | | |
