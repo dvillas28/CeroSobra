@@ -14,7 +14,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | AGT-01 | Instalar al menos 5 skills de terceros | ✅ | brainstorming, frontend-design, shadcn, show-me y wireframer en `.agents/skills`, `skills-lock.json`, commit `654f6a8` | 2026-11-24 |
 | AGT-02 | Skills propias `autocommitear` y `revision-planificacion` | ✅ | commits `20ff323` y `866fd2a` | 2026-11-24 |
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | ✅ | commit `0329669` | 2026-11-24 |
-| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | ⬜ | | |
+| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | ✅ | Invitaciones de colaborador enviadas a los 3 (Settings → Collaborators, pendientes de aceptar; se verifica en ENT-03) | 2026-11-24 |
 
 ## Diseño
 
