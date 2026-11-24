@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "computedHash": "b344a85378eb5e5da192bceb0f9c0c15a4820a3ee8b5ad867e3a70ef3c691e3d"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
+    },
+    "shadcn": {
+      "source": "shadcn/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "b864a958765563321f485a96f4d59c0bb6539f4286ab6d8b8b66895b7ebd302d"
+    },
+    "show-me": {
+      "source": "ahgraber/skills",
+      "sourceType": "github",
+      "skillPath": "skills/show-me/SKILL.md",
+      "computedHash": "f3eda35b602a7bc24d65ebb33ae028f8942565718fd66ecdf7d0447a011302a9"
+    },
+    "wireframer": {
+      "source": "agilek/wireframer-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "ead60ffd6ef203088c2b957cf3ed4682b82d389cdb3f1e209ba0429bfdba693a"
+    }
+  }
+}
