@@ -45,23 +45,23 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | P1 | — | J1 |
 | DIS-01 | Brainstorming y `SPEC.md` v1 (alcance, datos de entrada, reglas, casos borde) | P1 | INV-02 | J2 |
 | AGT-03 | `AGENTS.md` v1 con reglas verificables y `CLAUDE.md` que lo importe | P1 | DIS-01 | J2 |
-| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | P2 | — | J2 |
+| GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | P2 | — | J1 (adelantada de J2) |
 | DIS-02 | Diagrama de flujo de pantallas generado con IA (`show-me`) | P1 | DIS-01 | J3 |
 | DIS-03 | Diagrama de organización de la app (partes y datos) | P1 | DIS-01 | J3 |
 | AGT-04 | Skill propia `evidencia-ia` y `docs/evidencia-ia.md` con primeras entradas | P1 | DIS-02 | J3 |
-| FG-00 | Decidir si se hace el focus group | P1 | — | J3 |
-| FG-01 | Reclutar al menos 5 personas y fijar fecha de la sesión | P1 | FG-00 | J3 |
+| FG-00 | Decidir si se hace el focus group | P1 | — | J2 |
+| FG-01 | Reclutar al menos 5 personas y fijar la sesión del dom 29 nov (hora, lugar o enlace, aviso de grabación) | P1 | FG-00 | J2 |
 | DIS-04 | Moodboard reunido o generado con IA (`docs/MOODBOARD.md`) | P1 | DIS-01 | J4 |
-| DIS-05 | Sistema de diseño `DESIGN.md` (`frontend-design`) | P1 | DIS-04 | J4 |
-| INV-03 | Revisar los términos de uso de Jumbo | P2 | INV-02 | J4 |
-| DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`) | P1 | DIS-02, DIS-05 | J5 |
+| DIS-05 | Sistema de diseño `DESIGN.md` (`frontend-design`) | P1 | DIS-04 | J6 *(4) |
+| INV-03 | Revisar los términos de uso de Jumbo | P2 | INV-02 | J5 *(4) |
+| DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`), en baja fidelidad para el focus group | P1 | DIS-02 | J4 |
 | DIS-07 | Textos de interfaz (botones, errores, aviso "revisa tu carrito") | P1 | DIS-06 | J5 |
-| CAT-01 | Catálogo curado v1 (ingrediente, SKU, URL, gramaje, alternativas, fecha de verificación) | P1 | DIS-01 | J6 |
-| AGT-05 | Skill propia `catalogo-sku-jumbo` | P2 | CAT-01 | J6 |
-| FG-02 | Preparar propuesta y prototipo para el focus group | P1 | DIS-06, FG-01 | J6 |
-| FG-03 | Realizar y grabar el focus group (≤ 7 min, ≥ 5 personas, consentimiento) | P1 | FG-02 | J7 |
-| DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-06 | J7 |
-| FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J8 |
+| CAT-01 | Catálogo curado v1 (ingrediente, SKU, URL, gramaje, alternativas, fecha de verificación) | P1 | DIS-01 | J7 *(6) |
+| AGT-05 | Skill propia `catalogo-sku-jumbo` | P2 | CAT-01 | J7 *(6) |
+| FG-02 | Preparar el focus group: propuesta concreta, prototipo clickeable, preguntas abiertas, consentimiento y prueba de grabación | P1 | DIS-01, DIS-06, FG-01 | J5 |
+| FG-03 | Realizar y grabar el focus group el dom 29 nov (≥ 5 personas juntas, consentimiento, extracto ≤ 7 min) | P1 | FG-02 | J6 |
+| DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-05, DIS-06 | J8 *(7) |
+| FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J7 |
 | APP-01 | Proyecto Next.js + shadcn con el sistema de diseño | P2 | DIS-05, DIS-08 | J8 |
 | APP-02 | Datos del hogar y menú semanal con IA (salida JSON validada por código) | P2 | APP-01, FG-04 | J9 |
 | AGT-06 | Skill propia `enlace-carrito-jumbo` | P2 | CAT-01 | J9 |
@@ -79,14 +79,14 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 
 | Jornada | Principales | Paralelas |
 |---|---|---|
-| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01 |
-| J2 · mié 25 nov | DIS-01 | AGT-03, GH-01 |
-| J3 · jue 26 nov | DIS-02, DIS-03 | AGT-04, FG-00, FG-01 |
-| J4 · vie 27 nov | DIS-04, DIS-05 | INV-03 |
-| J5 · sáb 28 nov | DIS-06 | DIS-07 |
-| J6 · dom 29 nov | CAT-01, FG-02 | AGT-05 |
-| J7 · lun 30 nov | FG-03 | DIS-08 |
-| J8 · mar 1 dic | FG-04, APP-01 | — |
+| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada) |
+| J2 · mié 25 nov | DIS-01 | AGT-03, FG-00, FG-01 |
+| J3 · jue 26 nov | DIS-02, DIS-03 | AGT-04 |
+| J4 · vie 27 nov | DIS-06 | DIS-04 |
+| J5 · sáb 28 nov | FG-02 | DIS-07, INV-03 *(4) |
+| J6 · dom 29 nov | FG-03 | DIS-05 *(4) |
+| J7 · lun 30 nov | FG-04, CAT-01 *(6) | AGT-05 *(6) |
+| J8 · mar 1 dic | APP-01 | DIS-08 *(7) |
 | J9 · mié 2 dic | APP-02 | AGT-06 |
 | J10 · jue 3 dic | APP-03, DB-01 | — |
 | J11 · vie 4 dic | APP-04, VC-01 | APP-05 |
@@ -95,7 +95,8 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 
 ## Riesgos
 
-- **Ruta crítica larga:** DIS-01 → DIS-06 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
+- **Focus group el dom 29 nov (ajuste 2026-11-24):** se adelantó FG-03 de J7 a J6. Los wireframes (DIS-06) se hacen en baja fidelidad sin esperar el sistema de diseño, que pasa después del focus group para incorporar lo aprendido. Si al jueves 26 no hay 5 personas confirmadas, volver a evaluar la fecha.
+- **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** si se descarta, FG-01 a FG-04 salen del plan y se pierden ~33 puntos (20 del entregable + 13 del documento). Si se hace, la sesión depende de la disponibilidad de 5 personas.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
 - **Catálogo:** un SKU inexistente vacía el carrito completo (ver `docs/investigacion/jumbo-carrito-por-url.md`). CAT-01 debe verificarse antes de APP-03.
