@@ -15,6 +15,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | AGT-02 | Skills propias `autocommitear` y `revision-planificacion` | ✅ | commits `20ff323` y `866fd2a` | 2026-11-24 |
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | ✅ | commit `0329669` | 2026-11-24 |
 | GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | ✅ | Invitaciones de colaborador enviadas a los 3 (Settings → Collaborators, pendientes de aceptar; se verifica en ENT-03) | 2026-11-24 |
+| GH-02 | Estrategia de ramas, rama `dev` y rulesets de GitHub | ✅ | Sección Git de `AGENTS.md` (commit `d6decaa`); rama `dev` en `origin`; rulesets `main` (solo merge commit) y `dev` (solo squash, bypass admin) activos; rebase desactivado | 2026-11-24 |
 
 ## Diseño
 
@@ -34,7 +35,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura, comandos de lint/build, diseño, datos y Jumbo, tareas y skills) | 2026-11-24 |
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build, reglas de diseño) | 2026-11-24 |
 | AGT-04 | Skill `evidencia-ia` y `docs/evidencia-ia.md` | ⬜ | | |
 | AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
 | AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |

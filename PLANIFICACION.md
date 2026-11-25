@@ -44,8 +44,9 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | AGT-02 | Agregar skills propias `autocommitear` y `revision-planificacion` | P1 | — | J1 |
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | P1 | — | J1 |
 | DIS-01 | Brainstorming y `SPEC.md` v1 (alcance, datos de entrada, reglas, casos borde) | P1 | INV-02 | J2 |
-| AGT-03 | `AGENTS.md` v1 con reglas verificables y `CLAUDE.md` que lo importe | P1 | DIS-01 | J2 |
+| AGT-03 | `AGENTS.md` v1 con reglas verificables y `CLAUDE.md` que lo importe | P1 | DIS-01, DIS-05, DIS-06, APP-01 | J8 *(2) (borrador adelantado a J1) |
 | GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | P2 | — | J1 (adelantada de J2) |
+| GH-02 | Estrategia de ramas en `AGENTS.md`, rama `dev` y rulesets de GitHub para `main` y `dev` | P2 | — | J1 (no prevista) |
 | DIS-02 | Diagrama de flujo de pantallas generado con IA (`show-me`) | P1 | DIS-01 | J3 |
 | DIS-03 | Diagrama de organización de la app (partes y datos) | P1 | DIS-01 | J3 |
 | AGT-04 | Skill propia `evidencia-ia` y `docs/evidencia-ia.md` con primeras entradas | P1 | DIS-02 | J3 |
@@ -79,14 +80,14 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 
 | Jornada | Principales | Paralelas |
 |---|---|---|
-| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada) |
-| J2 · mié 25 nov | DIS-01 | AGT-03, FG-00, FG-01 |
+| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador) |
+| J2 · mié 25 nov | DIS-01 | FG-00, FG-01 |
 | J3 · jue 26 nov | DIS-02, DIS-03 | AGT-04 |
 | J4 · vie 27 nov | DIS-06 | DIS-04 |
 | J5 · sáb 28 nov | FG-02 | DIS-07, INV-03 *(4) |
 | J6 · dom 29 nov | FG-03 | DIS-05 *(4) |
 | J7 · lun 30 nov | FG-04, CAT-01 *(6) | AGT-05 *(6) |
-| J8 · mar 1 dic | APP-01 | DIS-08 *(7) |
+| J8 · mar 1 dic | APP-01 | DIS-08 *(7), AGT-03 *(2) |
 | J9 · mié 2 dic | APP-02 | AGT-06 |
 | J10 · jue 3 dic | APP-03, DB-01 | — |
 | J11 · vie 4 dic | APP-04, VC-01 | APP-05 |
@@ -100,4 +101,5 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Focus group (FG-00):** si se descarta, FG-01 a FG-04 salen del plan y se pierden ~33 puntos (20 del entregable + 13 del documento). Si se hace, la sesión depende de la disponibilidad de 5 personas.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
 - **Catálogo:** un SKU inexistente vacía el carrito completo (ver `docs/investigacion/jumbo-carrito-por-url.md`). CAT-01 debe verificarse antes de APP-03.
+- **`AGENTS.md` (ajuste 2026-11-24):** AGT-03 se cierra cuando `AGENTS.md` no tenga ningún `<!-- TODO -->`. Los TODO restantes dependen del nombre de la app, de `DESIGN.md` (DIS-05), de los wireframes (DIS-06) y del proyecto Next.js (APP-01), así que su cierre pasa a J8 *(2).
 - **Credenciales:** la clave de la IA y de la base de datos van solo en variables de entorno. Subirlas al historial significa nota 1,0.
