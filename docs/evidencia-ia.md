@@ -8,7 +8,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 |---|---|---|---|---|
 | Diagramas: flujo de pantallas (DIS-02) | Claude Code (Claude Opus 5.5) con la skill `show-me` | "Bien, comencemos con DIS-02, ocupa /show-me para los flujos de pantallas" (contexto: `SPEC.md` v1) | [`docs/diseno/flujo-pantallas/`](diseno/flujo-pantallas/README.md) | 2026-11-25 |
 | Diagramas: organización de la app (DIS-03) | Claude Code (Claude Opus 5.5) con la skill `show-me` | "Vamos con ambos, que A sea el que vaya en el PDF. B puede ir solo si sobra espacio, pero me interesa tenerlo de todos modos." (contexto: `SPEC.md` v1 y la propuesta A/B de la IA) | [`docs/diseno/organizacion/`](diseno/organizacion/README.md) | 2026-11-25 |
-| Moodboard (DIS-04) | _pendiente_ | | | |
+| Moodboard (DIS-04) | Claude Code (Claude Opus 5.5) con búsqueda web | Encargo de la tarea DIS-04 y elección del autor: "Planificadores de comida" (contexto: `SPEC.md` v1 y el flujo de pantallas) | [`docs/MOODBOARD.md`](MOODBOARD.md) y [`docs/diseno/moodboard/`](diseno/moodboard/moodboard.png) | 2026-11-25 |
 | Wireframes (DIS-06) | _pendiente_ | | | |
 
 ## Detalle
@@ -32,3 +32,20 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 - **Qué generó la IA:** un diagrama entidad-relación conceptual (A) y un diagrama de partes (B), con sus explicaciones.
 - **Iteraciones:** la IA revisó cada render como imagen. A quedó a la primera, con una corrección menor de un atributo. B pasó por tres versiones: las dos primeras tenían flechas cruzadas y una etiqueta tapada, y la versión final ordena las partes en una línea con los pasos numerados del 1 al 6.
 - **Intervención del autor:** eligió hacer ambos diagramas y decidió que A va en el PDF. No hubo retoque a mano.
+
+### Moodboard (DIS-04)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5, con búsqueda y lectura web para reunir las referencias y Chromium sin interfaz (local) para pasar el tablero HTML a PNG.
+- **Prompts del autor:**
+  1. Encargo de la tarea DIS-04: reunir o generar con IA entre 6 y 10 referencias, explicar qué se toma de cada una y por qué sirve a la promesa central, y proponer antes 2 o 3 direcciones para elegir.
+  2. La IA propuso cuatro direcciones: planificadores de comida, listas y seguimiento, "cuaderno de la casa" con imágenes generadas, y una mezcla de las dos primeras. El autor eligió **"Planificadores de comida"**.
+- **Contexto que usó la IA:** `SPEC.md` v1 (objetivos, no objetivos, secciones 5.2 a 5.6) y el flujo de pantallas (DIS-02), con "Mi semana" como pantalla central.
+- **Qué generó la IA:**
+  - Reunió 8 referencias (Cookidoo, Samsung Food, Jow, Plan to Eat, Paprika, Mealime, Ollie y Eat This Much como contraejemplo) y verificó en sus sitios o fichas públicas que cada función citada existe.
+  - Escribió qué se toma de cada una y por qué.
+  - Generó un tablero HTML con un esquema por referencia, dibujado con datos de nuestra app y sin marcas ajenas, más una paleta y principios propuestos para DIS-05.
+- **Iteraciones:**
+  - En la búsqueda, la IA detectó que Mealime cerró el 21 de octubre de 2026. Se mantuvo porque su patrón de fichas por persona sigue siendo útil, y se dejó anotado el cierre.
+  - Eat This Much quedó como contraejemplo porque pone las calorías al centro, algo que el `SPEC.md` excluye.
+  - La IA revisó el render como imagen. La primera versión tenía el esquema de Ollie más bajo que los demás, porque el texto largo lo comprimía; se fijó la altura de los esquemas y se volvió a generar el PNG.
+- **Intervención del autor:** eligió la dirección. No hubo retoque a mano.
