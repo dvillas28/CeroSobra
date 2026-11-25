@@ -1,0 +1,28 @@
+flowchart TD
+    A["Inicio"] --> B["Ingresar o crear cuenta"]
+    B -->|cuenta nueva| C["Personas del hogar<br/>alias, restricciones, porción rápida"]
+    C -.->|opcional| C2["Calcular porción con mis datos<br/>+ consentimiento"]
+    C2 -.-> C
+    C --> D["Rutina semanal<br/>quién come en casa · tiempo por comida"]
+    D --> E["Armar semana<br/>fecha de inicio"]
+    B -->|cuenta con semana activa| H["Mi semana<br/>comidas que quedan"]
+
+    E --> F{"IA propone menú<br/>código valida"}
+    F -->|no pasa tras reintentos| F1["Error con opción de reintentar"]
+    F -->|nadie come en casa| F2["Mensaje: no hay menú que armar"]
+    F -->|válido| G["Menú semanal<br/>14 comidas"]
+    G -->|Cambiar plato| G1["Elegir plato<br/>recetario o nuevo con IA"]
+    G1 --> G
+    G --> L["Lista de compras<br/>destino por producto · ya lo tengo · sobrantes"]
+    L -->|Armar carrito en Jumbo| J["Carrito listo<br/>lista enviada · aviso · fichas por producto"]
+    J -->|Abrir carrito| K[("jumbo.cl/?sku=…&qty=…")]
+    J --> H
+
+    H -->|Comí afuera| M["¿Quiénes comieron afuera?"]
+    M -->|todos| N["Plato pendiente<br/>correr a otra comida"]
+    M -->|algunos| H
+    N --> H
+    H -->|Cambiar plato| G1
+    H -->|Armar semana siguiente| E
+    H --> S["Ajustes del hogar<br/>personas · rutina · repeticiones"]
+    S --> S1["Enlaces compartidos<br/>crear · permisos · revocar"]
