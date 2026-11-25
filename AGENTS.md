@@ -29,7 +29,13 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 
 # Datos y Jumbo
 
-<!-- TODO: completar con las reglas de catálogo, enlace al carrito y pruebas con Jumbo. -->
+- Los SKU de Jumbo salen solo del catálogo curado. No inventes SKU ni los busques en vivo: un solo SKU inexistente deja vacío todo el carrito.
+- Cada entrada del catálogo tiene SKU, nombre, URL de la ficha, gramaje del envase y fecha de última verificación.
+- El carrito se arma únicamente con el enlace `https://www.jumbo.cl/?sku=A,B&qty=1,2`. Está prohibido usar Playwright, scraping o la API privada de Jumbo.
+- Las cantidades del enlace se calculan a partir del gramaje del envase y de lo que necesita el menú.
+- Las pruebas del carrito se hacen siempre con carrito de invitado. Nunca ingreses credenciales de Jumbo.
+- Precio, stock y comuna están fuera de alcance: la app no los muestra ni los calcula.
+- Junto al enlace al carrito, la app muestra la lista enviada y el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles".
 
 # Git
 
@@ -64,4 +70,11 @@ Las siguientes reglas aplican en todo momento:
 
 # Tareas y Skills
 
-<!-- TODO: completar la tabla de qué skill usar para cada tarea. -->
+| Tarea                                                            | Skill                                               |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| Cualquier funcionalidad o cambio nuevo, antes de escribir código | `brainstorming`                                     |
+| Diagramas de flujo y de organización                             | `show-me`                                           |
+| Wireframes                                                       | `wireframer`                                        |
+| Componentes e interfaz                                           | `shadcn` y `frontend-design`, siguiendo `DESIGN.md` |
+| Commits                                                          | `autocommitear`                                     |
+| Revisar el avance contra la planificación                        | `revision-planificacion`                            |
