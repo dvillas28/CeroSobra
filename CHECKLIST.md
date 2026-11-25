@@ -20,7 +20,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| DIS-01 | Brainstorming y `SPEC.md` v1 | ⬜ | | |
+| DIS-01 | Brainstorming y `SPEC.md` v1 | ✅ | `SPEC.md` aprobado por el autor tras brainstorming y revisión de un agente constructor | 2026-11-24 |
 | DIS-02 | Diagrama de flujo de pantallas con IA | ⬜ | | |
 | DIS-03 | Diagrama de organización de la app | ⬜ | | |
 | DIS-04 | Moodboard | ⬜ | | |
