@@ -26,7 +26,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | DIS-03 | Diagrama de organización de la app | ✅ | `docs/diseno/organizacion/`: modelo de datos (va en el PDF) y arquitectura (opcional), generados con `show-me` | 2026-11-25 |
 | DIS-04 | Moodboard | ⬜ | | |
 | DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
-| DIS-06 | Wireframes computador y celular | ⬜ | | |
+| DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
 | DIS-07 | Textos de interfaz | ⬜ | | |
 | DIS-08 | Plan de construcción | ⬜ | | |
 | CAT-01 | Catálogo curado v1 con SKU verificados | ⬜ | | |
