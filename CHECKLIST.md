@@ -24,7 +24,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | DIS-01 | Brainstorming y `SPEC.md` v1 | ✅ | `SPEC.md` aprobado por el autor tras brainstorming y revisión de un agente constructor | 2026-11-24 |
 | DIS-02 | Diagrama de flujo de pantallas con IA | ✅ | `docs/diseno/flujo-pantallas/` (Mermaid + SVG, generado con `show-me` y revisado por el autor) | 2026-11-25 |
 | DIS-03 | Diagrama de organización de la app | ✅ | `docs/diseno/organizacion/`: modelo de datos (va en el PDF) y arquitectura (opcional), generados con `show-me` | 2026-11-25 |
-| DIS-04 | Moodboard | ⬜ | | |
+| DIS-04 | Moodboard | ✅ | `docs/MOODBOARD.md` con 8 referencias de planificadores de comida y `docs/diseno/moodboard/` (tablero HTML + PNG para el PDF), reunido y generado con IA; evidencia en `docs/evidencia-ia.md` | 2026-11-25 |
 | DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
 | DIS-06 | Wireframes computador y celular | ⬜ | | |
 | DIS-07 | Textos de interfaz | ⬜ | | |
