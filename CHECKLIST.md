@@ -22,7 +22,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
 | DIS-01 | Brainstorming y `SPEC.md` v1 | ✅ | `SPEC.md` aprobado por el autor tras brainstorming y revisión de un agente constructor | 2026-11-24 |
-| DIS-02 | Diagrama de flujo de pantallas con IA | ⬜ | | |
+| DIS-02 | Diagrama de flujo de pantallas con IA | ✅ | `docs/diseno/flujo-pantallas/` (Mermaid + SVG, generado con `show-me` y revisado por el autor) | 2026-11-25 |
 | DIS-03 | Diagrama de organización de la app | ⬜ | | |
 | DIS-04 | Moodboard | ⬜ | | |
 | DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
@@ -36,7 +36,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
 | AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build, reglas de diseño) | 2026-11-24 |
-| AGT-04 | Skill `evidencia-ia` y `docs/evidencia-ia.md` | ⬜ | | |
+| AGT-04 | `docs/evidencia-ia.md` | ✅ | `docs/evidencia-ia.md` creado con la entrada de DIS-02; se completa con cada pieza (DIS-03, DIS-04, DIS-06). Sin skill `evidencia-ia` por decisión del autor | 2026-11-25 |
 | AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
 | AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |
 
@@ -44,7 +44,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| FG-00 | Decidir si se hace el focus group | ⬜ | | |
+| FG-00 | Decidir si se hace el focus group | ✅ | Decisión del autor: se hace el dom 29 nov (FG-01 a cargo del autor) | 2026-11-25 |
 | FG-01 | Reclutar al menos 5 personas | ⬜ | | |
 | FG-02 | Preparar propuesta y prototipo | ⬜ | | |
 | FG-03 | Realizar y grabar la sesión | ⬜ | | |
