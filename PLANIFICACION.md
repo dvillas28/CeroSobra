@@ -48,7 +48,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | P2 | — | J1 (adelantada de J2) |
 | GH-02 | Estrategia de ramas en `AGENTS.md`, rama `dev` y rulesets de GitHub para `main` y `dev` | P2 | — | J1 (no prevista) |
 | DIS-02 | Diagrama de flujo de pantallas generado con IA (`show-me`) | P1 | DIS-01 | J3 |
-| DIS-03 | Diagrama de organización de la app (partes y datos) | P1 | DIS-01 | J3 |
+| DIS-03 | Diagrama de organización de la app (partes y datos) | P1 | DIS-01 | J2 (adelantada de J3) |
 | AGT-04 | `docs/evidencia-ia.md` con primeras entradas (sin skill propia, decisión del autor 2026-11-25) | P1 | DIS-02 | J2 (adelantada de J3) |
 | FG-00 | Decidir si se hace el focus group | P1 | — | J2 |
 | FG-01 | Reclutar al menos 5 personas y fijar la sesión del dom 29 nov (hora, lugar o enlace, aviso de grabación) | P1 | FG-00 | J2 |
@@ -81,8 +81,8 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | Jornada | Principales | Paralelas |
 |---|---|---|
 | J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador) |
-| J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02 (adelantada), AGT-04 (adelantada) |
-| J3 · jue 26 nov | DIS-03 | — |
+| J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02, DIS-03 y AGT-04 (adelantadas) |
+| J3 · jue 26 nov | — (libre: DIS-03 adelantada a J2) | — |
 | J4 · vie 27 nov | DIS-06 | DIS-04 |
 | J5 · sáb 28 nov | FG-02 | DIS-07, INV-03 *(4) |
 | J6 · dom 29 nov | FG-03 | DIS-05 *(4) |
