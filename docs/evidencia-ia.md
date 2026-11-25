@@ -9,7 +9,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Diagramas: flujo de pantallas (DIS-02) | Claude Code (Claude Opus 5.5) con la skill `show-me` | "Bien, comencemos con DIS-02, ocupa /show-me para los flujos de pantallas" (contexto: `SPEC.md` v1) | [`docs/diseno/flujo-pantallas/`](diseno/flujo-pantallas/README.md) | 2026-11-25 |
 | Diagramas: organización de la app (DIS-03) | Claude Code (Claude Opus 5.5) con la skill `show-me` | "Vamos con ambos, que A sea el que vaya en el PDF. B puede ir solo si sobra espacio, pero me interesa tenerlo de todos modos." (contexto: `SPEC.md` v1 y la propuesta A/B de la IA) | [`docs/diseno/organizacion/`](diseno/organizacion/README.md) | 2026-11-25 |
 | Moodboard (DIS-04) | Claude Code (Claude Opus 5.5) con búsqueda web | Encargo de la tarea DIS-04 y elección del autor: "Planificadores de comida" (contexto: `SPEC.md` v1 y el flujo de pantallas) | [`docs/MOODBOARD.md`](MOODBOARD.md) y [`docs/diseno/moodboard/`](diseno/moodboard/moodboard.png) | 2026-11-25 |
-| Wireframes (DIS-06) | _pendiente_ | | | |
+| Wireframes (DIS-06) | Claude Code (Claude Opus 5.5) con la skill `wireframer` | "Abre dos threads paralelos, uno para DIS-06 y otro para DIS-04" (contexto: `SPEC.md` v1, DIS-02, DIS-03 y el encargo que redactó el hilo coordinador). El autor eligió las 9 pantallas y el formato. | [`docs/diseno/wireframes/`](diseno/wireframes/README.md) | 2026-11-25 |
 
 ## Detalle
 
@@ -49,3 +49,17 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
   - Eat This Much quedó como contraejemplo porque pone las calorías al centro, algo que el `SPEC.md` excluye.
   - La IA revisó el render como imagen. La primera versión tenía el esquema de Ollie más bajo que los demás, porque el texto largo lo comprimía; se fijó la altura de los esquemas y se volvió a generar el PNG.
 - **Intervención del autor:** eligió la dirección. No hubo retoque a mano.
+
+### Wireframes (DIS-06)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `wireframer` (prototipo HTML con `wired-elements` e íconos de `react-doodle-icons`).
+- **Prompt del autor:** "Abre dos threads paralelos, uno para DIS-06 y otro para DIS-04".
+- **Encargo que redactó la IA coordinadora para este hilo:** wireframes de las pantallas principales en baja fidelidad, para computador y celular, tomando como base el flujo de DIS-02 y con "Mi semana" como pantalla central; sin colores finales y navegables, porque sirven de prototipo del focus group del 29 de noviembre. Pedía usar la skill `wireframer` y proponer la lista de pantallas al autor antes de generar.
+- **Decisiones del autor antes de generar** (la IA propuso la lista y el autor respondió):
+  1. Pantallas: la lista mínima (primer uso, Mi semana, menú, lista de compras, carrito listo y "Comí afuera") **más** "Cambiar plato", "Enlaces compartidos" y la vista por enlace. En total, 9.
+  2. Formato: un solo prototipo con selector "Computador / Celular", y capturas de ambos para el PDF.
+  3. No agregar las reglas visuales de la skill a `AGENTS.md`, para no confundirlas con el futuro `DESIGN.md`.
+- **Contexto que usó la IA:** `SPEC.md` v1 (secciones 5.1 a 5.7 y casos borde), `docs/diseno/flujo-pantallas/README.md` y `docs/diseno/organizacion/README.md`.
+- **Qué generó la IA:** `index.html` con las 9 pantallas navegables (incluido el estado de enlace vencido), los textos de interfaz en español de Chile con datos de ejemplo de un hogar de 3 personas, y 22 capturas (computador y celular).
+- **Iteraciones:** la IA revisó cada captura como imagen y recorrió el flujo completo en un navegador sin interfaz (primer uso → menú → lista → carrito → Mi semana → comí afuera → correr plato → enlaces → vista compartida). Correcciones: (1) `wired-combo` y `wired-spinner` de `wired-elements@3.0.0-rc.6` fallaban, así que los desplegables y el indicador de carga se dibujaron con CSS; (2) los marcadores de imagen de "Cambiar plato" no se veían; (3) "Mi semana" decía 12 productos y la lista 13; (4) el botón "Continuar" pasó a "Continuar al inicio de la semana" para nombrar la acción; (5) se ajustó el ancho de la barra lateral para que "Ajustes del hogar" no se cortara.
+- **Intervención del autor:** eligió las pantallas y el formato, revisó el resultado antes del commit y aprobó la selección de capturas para el documento de diseño. No hubo retoque a mano.
