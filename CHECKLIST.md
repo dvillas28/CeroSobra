@@ -34,7 +34,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | ⬜ | | |
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura, comandos de lint/build, diseño, datos y Jumbo, tareas y skills) | 2026-11-24 |
 | AGT-04 | Skill `evidencia-ia` y `docs/evidencia-ia.md` | ⬜ | | |
 | AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
 | AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |

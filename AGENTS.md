@@ -1,24 +1,35 @@
-# Qué estamos construyendo (NO COMPLETADO)
+# Qué estamos construyendo
 
-Estamos construyendo (su nombre sigue en PENDIENTE) una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quedé sin destino cuando los planes cambian.
+<!-- TODO: reemplazar "(su nombre sigue pendiente)" por el nombre de la app. -->
+
+Estamos construyendo (su nombre sigue pendiente) una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo lo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quede sin destino cuando los planes cambian.
 
 En el archivo de [especificaciones](SPEC.md) encontrarás información más detallada sobre la aplicación.
 
-# Stack y estructura (NO COMPLETADO)
+# Stack y estructura
 
-El stack será Next.js, shadcn, Neon y Better Auth. La estructura del repositorio sigue PENDIENTE.
+<!-- TODO: describir la estructura del repositorio (carpetas y qué va en cada una) cuando exista el proyecto Next.js (APP-01). -->
+
+El stack será Next.js, shadcn, Neon y Better Auth.
 
 # Reglas de código
 
-Debes usar commits en inglés y en formato conventional commits. Todos los textos de la interfaz deben estan en español.
+<!-- TODO: completar los comandos exactos de lint y build cuando exista el proyecto Next.js (APP-01). -->
 
-# Reglas de diseño (NO COMPLETADO)
+- Los mensajes de commit se escriben en inglés y en formato conventional commits.
+- El código, los nombres de variables, funciones, componentes y archivos se escriben en inglés.
+- Todos los textos de la interfaz se escriben en español de Chile y tratan de "tú" a la persona.
+- Cada botón nombra la acción que ejecuta (por ejemplo "Armar carrito" y no "Enviar").
+- Cada mensaje de error dice qué falta y cómo seguir (por ejemplo "Indica al menos una persona para continuar").
+- Una tarea se da por terminada solo cuando el lint y el build terminan sin errores y la funcionalidad se probó en el navegador, con el caso, los pasos, el resultado esperado y el resultado obtenido anotados en `docs/PRUEBAS.md`.
 
-PENDIENTE de completar
+# Reglas de diseño
 
-# Datos y Jumbo (NO COMPLETADO)
+<!-- TODO: completar cuando existan DESIGN.md (DIS-05) y los wireframes (DIS-06). -->
 
-PENDIENTE DE completar
+# Datos y Jumbo
+
+<!-- TODO: completar con las reglas de catálogo, enlace al carrito y pruebas con Jumbo. -->
 
 # Git
 
@@ -26,22 +37,31 @@ PENDIENTE DE completar
 
 La estrategia de ramas es la siguiente:
 
-- `main` será la rama principal y la que se encuentre desplegada en todo momento en Vercel. Todo el código que ingrese a esa rama debe ser a través de Pull Requests desde la rama `dev`.
-- `dev` será la rama de desarrollo y la que ocuparemos la mayoría del tiempo. Todo el código que ingrese a esta rama debe provenir de: 1. commits directos hacia esta rama, o 2. Pull Requests, dependiendo de lo que solicité el autor.
-- Ramas: Una funcionalidad por rama. El formato de nombre de estas será: `tipo/nombre-descriptivo`, donde `tipo` corresponde al tipo de cambio (feat para funcionalidad, fix y hotfix para corregir bugs, chore para aspectos de deploy, etc).
+- `main` es la rama principal y la que está desplegada en Vercel. Todo el código que ingresa a `main` llega por Pull Request desde la rama `dev`.
+- `dev` es la rama de desarrollo y la que se usa la mayor parte del tiempo. El código ingresa a `dev` por commits directos o por Pull Request, según lo que pida el autor. Si el autor no lo indica, trabaja en una rama de funcionalidad y abre un Pull Request hacia `dev`.
+- Cada rama de funcionalidad contiene una sola funcionalidad, sale de `dev` y vuelve a `dev` por Pull Request.
+- El nombre de cada rama sigue el formato `tipo/nombre-descriptivo`, donde `tipo` es uno de los tipos de conventional commits: `feat` (funcionalidad), `fix` (corrección), `hotfix` (corrección urgente), `docs` (documentación), `refactor` (reestructuración sin cambio de comportamiento), `test` (pruebas) o `chore` (configuración, dependencias y despliegue).
+- Las ramas `hotfix/...` siguen el mismo camino que las demás: salen de `dev`, vuelven a `dev` por Pull Request y llegan a `main` con el Pull Request de `dev` hacia `main`.
+- Antes de cada commit, confirma con `git branch --show-current` que no estás en `main`. Si lo estás, no commitees y avisa al autor.
+- No abras ni mergees Pull Requests hacia `main` sin que el autor lo pida, porque cada merge a `main` despliega en Vercel.
+- Después del plazo de entrega (domingo 6 de diciembre de 2026, 22:00, hora de Chile) no se hace ningún merge a `main`.
 
-## Como hacer commits
+## Cómo hacer commits
 
-Todos los commits deben realizarse siguiendo la skill `autocommitear`. Y se debe dejar en manos del autor la autorización de pushear al repositorio remoto en GitHub.
+Todos los commits deben realizarse siguiendo la skill `autocommitear`. El push al repositorio remoto en GitHub se hace solo con autorización del autor.
 
-# Esta prohibido
+# Está prohibido
 
 Las siguientes reglas aplican en todo momento:
 
-- Esta absolutamente prohibido subir secretos en el repositorio y en el chat.
-- No se debe desplegar en Vercel sin que yo lo pida.
-- No debes tocar `node_modules` o directorios de librerías instaladas por el usuario.
+- Está prohibido subir secretos al repositorio. Antes de cada commit, revisa `git diff --cached`; si aparece un archivo `.env` o un valor con forma de clave, contraseña o token, no commitees y avisa al autor.
+- Las variables de entorno se documentan solo por su nombre en `.env.example`, nunca con su valor.
+- Está prohibido pedir o escribir secretos en el chat. Si el autor pega un secreto en el chat, no lo uses ni lo repitas, y avisa al autor que debe rotarlo.
+- No se debe desplegar en Vercel sin que el autor lo pida.
+- No debes modificar `node_modules` ni los directorios de librerías instaladas por el autor.
+- No debes modificar las skills de terceros en `.agents/skills/` (las registradas en `skills-lock.json`).
+- No debes cambiar decisiones registradas en `SPEC.md` sin preguntar antes al autor.
 
 # Tareas y Skills
 
-PENDIENTE
+<!-- TODO: completar la tabla de qué skill usar para cada tarea. -->
