@@ -48,6 +48,9 @@ La estrategia de ramas es la siguiente:
 - Cada rama de funcionalidad contiene una sola funcionalidad, sale de `dev` y vuelve a `dev` por Pull Request.
 - El nombre de cada rama sigue el formato `tipo/nombre-descriptivo`, donde `tipo` es uno de los tipos de conventional commits: `feat` (funcionalidad), `fix` (corrección), `hotfix` (corrección urgente), `docs` (documentación), `refactor` (reestructuración sin cambio de comportamiento), `test` (pruebas) o `chore` (configuración, dependencias y despliegue).
 - Las ramas `hotfix/...` siguen el mismo camino que las demás: salen de `dev`, vuelven a `dev` por Pull Request y llegan a `main` con el Pull Request de `dev` hacia `main`.
+- Los Pull Requests de `dev` hacia `main` se integran solo con **Merge commit** (`gh pr merge --merge`), para conservar en `main` el historial de commits de `dev`.
+- Los Pull Requests hacia `dev` se integran solo con **Squash and merge** (`gh pr merge --squash`), para que cada funcionalidad quede como un único commit en `dev`.
+- El título de cada Pull Request hacia `dev` sigue el formato conventional commits en inglés, porque se convierte en el mensaje del commit al hacer squash.
 - Antes de cada commit, confirma con `git branch --show-current` que no estás en `main`. Si lo estás, no commitees y avisa al autor.
 - No abras ni mergees Pull Requests hacia `main` sin que el autor lo pida, porque cada merge a `main` despliega en Vercel.
 - Después del plazo de entrega (domingo 6 de diciembre de 2026, 22:00, hora de Chile) no se hace ningún merge a `main`.
