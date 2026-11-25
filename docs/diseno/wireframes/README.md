@@ -7,7 +7,9 @@
 
 ## Cómo abrirlo
 
-Abre [`index.html`](index.html) en el navegador (necesita internet para la letra y los componentes `wired-elements`). Es un prototipo clickeable: se navega con los botones y enlaces de cada pantalla, como en la app.
+**En línea:** [versión publicada para recibir opiniones](https://claude.ai/artifact/EUgkGccgu8Vu2SvwbNuqXu). Es privada: se comparte desde el menú Compartir de la página, y quienes la abran necesitan una cuenta de claude.ai. Los comentarios se dejan en la misma página. Los enlaces directos usan el formato `#lista` o `#lista-celular`.
+
+**En local:** abre [`index.html`](index.html) en el navegador (necesita internet para la letra y los componentes `wired-elements`). Es un prototipo clickeable: se navega con los botones y enlaces de cada pantalla, como en la app.
 
 - **Barra gris de arriba:** no es parte de la app. Sirve para saltar a cualquier pantalla y para cambiar entre **Computador** y **Celular**.
 - **Enlace directo a una pantalla:** `index.html#semana/celular`, `index.html#lista/computador`, `index.html#onboarding/paso2/computador`, `index.html#compartida/celular`.
