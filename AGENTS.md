@@ -33,6 +33,8 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 - Cada entrada del catálogo tiene SKU, nombre, URL de la ficha, gramaje del envase y fecha de última verificación.
 - El carrito se arma únicamente con el enlace `https://www.jumbo.cl/?sku=A,B&qty=1,2`. Está prohibido usar Playwright, scraping o la API privada de Jumbo.
 - Las cantidades del enlace se calculan a partir del gramaje del envase y de lo que necesita el menú.
+- El catálogo vive en `data/catalog.json`. Para curarlo o volver a verificarlo se pueden leer las fichas públicas de Jumbo con los scripts de `scripts/catalog/` (una petición por segundo). La app nunca lee páginas de Jumbo.
+- Los productos a granel se registran en g con el tramo de venta como envase: `qty=1` es un tramo (por ejemplo, 500 g de camote).
 - Las pruebas del carrito se hacen siempre con carrito de invitado. Nunca ingreses credenciales de Jumbo.
 - Precio, stock y comuna están fuera de alcance: la app no los muestra ni los calcula.
 - Junto al enlace al carrito, la app muestra la lista enviada y el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles".

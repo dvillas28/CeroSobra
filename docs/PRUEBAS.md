@@ -19,3 +19,15 @@ Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en e
 | 8 | Errores de JavaScript | Recargar y recorrer los casos 1 a 7 | Consola sin errores | ✅ Consola vacía |
 
 La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2SvwbNuqXu, versión 2) recibió los mismos cambios con el mismo script.
+
+## 2026-11-26 · Catálogo curado v1 con carrito de invitado (CAT-01)
+
+- **Qué se probó:** los 81 SKU de `data/catalog.json` y el significado de `qty` en productos a granel, en el navegador de vista previa con perfil incógnito (carrito de invitado, sin cuenta). Antes de cada caso se borraron el almacenamiento y las cookies del sitio, y al terminar se dejó el carrito vacío.
+- **Lint y build:** no aplican, porque todavía no existe el proyecto Next.js (APP-01). Los scripts se probaron ejecutándolos: `node scripts/catalog/verify.mjs` (81/81 coinciden con su ficha) y `node scripts/catalog/coverage.mjs` (sin errores).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Todos los SKU del catálogo | Abrir el enlace que imprime `verify.mjs` (81 SKU, `qty=1` cada uno) | El carrito carga los 81 productos; un agotado puede aparecer como "no disponible" | ✅ "81 productos (81 unidades)", sin productos no disponibles |
+| 2 | Granel con `qty=1` | Abrir `/?sku=18784,10583&qty=1,1` (camote a granel, tramo de 0,5 kg; trutro, tramo de 0,85 kg) | Saber si `qty=1` es un tramo o 1 kg | ✅ Camote 500 g y trutro 850 g: `qty=1` es un tramo |
+| 3 | Granel con `qty=3` | Abrir `/?sku=18784&qty=3` | 3 tramos = 1,5 kg | ✅ Camote 1.5 kg |
+
