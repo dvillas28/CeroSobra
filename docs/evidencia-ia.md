@@ -108,5 +108,10 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
   - La IA advirtió que la investigación leyó los SKU con `curl` mientras `AGENTS.md` prohíbe el scraping. Propuso permitir solo una ficha a la vez, a mano, y prohibir los listados en lote.
   - Agregó que cada SKU nuevo se pruebe solo en un carrito de invitado limpio, porque un SKU inexistente vacía el carrito completo.
   - Marcó como ficticio el SKU de los ejemplos para que no se copie al catálogo.
-- **Pendiente:** los nombres de los campos son provisorios hasta que CAT-01 fije el formato del catálogo.
+  - Cuando CAT-01 fijó el formato de `data/catalog.json`, la IA leyó el diseño, los scripts y las pruebas de esa rama y ajustó las dos skills:
+    - usó los nombres de campo definitivos;
+    - cambió el procedimiento de curación a los scripts `search.mjs`, `verify.mjs` y `coverage.mjs`;
+    - pasó la prueba a un enlace de varios SKU, con división en mitades si el carrito llega vacío;
+    - agregó la regla del granel en tramos;
+    - cambió el SKU ficticio de los ejemplos por entradas reales del catálogo.
 - **Intervención del autor:** tomó las decisiones de arriba. No hubo retoque a mano.

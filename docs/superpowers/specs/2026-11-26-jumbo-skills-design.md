@@ -78,6 +78,12 @@ El autor eligió **A**.
 
 La redacción, el ejemplo hipotético de cada skill (por ejemplo, arroz de 1 kg para tres comidas) y el orden interno de las secciones, siempre dentro del estilo de `revision-planificacion`.
 
-## Pendiente
+## Actualización tras CAT-01 (2026-11-26)
 
-Ajustar los nombres de los campos de `catalogo-sku-jumbo`, y cómo se leen en `enlace-carrito-jumbo`, cuando CAT-01 fije el formato del catálogo.
+CAT-01 fijó el formato en `data/catalog.json` (rama `feat/catalog-v1`) y cambió tres cosas de este diseño:
+
+1. **Campos:** `code`, `staple` y `verifiedAt` reemplazan a los nombres provisorios. Además, `unit` es `g`, `ml` o `unit`, y las etiquetas quedan en inglés.
+2. **Lectura de fichas:** el autor decidió en CAT-01 que, para curar, el agente lee las fichas con los scripts de `scripts/catalog/`, a una petición por segundo, y lo dejó escrito en `AGENTS.md`. Esto reemplaza la decisión 1 de este diseño ("una ficha a la vez y a mano"). La prueba en carrito de invitado se hace con el enlace que imprime `verify.mjs`, con los SKU nuevos o con todos, y no SKU por SKU. Si el carrito llega vacío, se divide la lista en mitades.
+3. **Granel:** `packageSize` es el tramo de venta y `qty=1` es un tramo. La fórmula de envases no cambia.
+
+Los ejemplos de las dos skills usan entradas reales del catálogo, en vez del SKU ficticio.

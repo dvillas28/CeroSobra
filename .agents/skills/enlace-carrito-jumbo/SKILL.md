@@ -18,17 +18,17 @@ No usarla para agregar o verificar productos del catálogo (para eso está `cata
 
 ## Datos de entrada
 
-- **Catálogo curado:** por cada producto, `sku`, `productName`, `url`, `packageSize` y `unit` (`g`, `ml` o `unidad`). Los nombres son provisorios hasta que CAT-01 fije el formato; si el catálogo ya existe, se usan los suyos.
-- **Ingredientes del menú:** por cada comida, código de catálogo y cantidad por porción base (1,0×), en la unidad de esa entrada del catálogo.
+- **Catálogo curado** (`data/catalog.json`): por cada entrada, `code`, `sku`, `productName`, `url`, `packageSize`, `unit` (`g`, `ml` o `unit`), `staple` y `verifiedAt`. Los campos completos están en la skill `catalogo-sku-jumbo`.
+- **Ingredientes del menú:** por cada comida, `code` del catálogo y cantidad por porción base (1,0×), en la unidad de esa entrada del catálogo.
 - **Factores de porción** de quienes comen cada comida.
-- **Lo que ya hay:** productos marcados "ya lo tengo" (los básicos vienen marcados) y lo que hay en casa en la semana activa (§5.6).
+- **Lo que ya hay:** productos marcados "ya lo tengo" (los que tienen `staple: true` vienen marcados) y lo que hay en casa en la semana activa (§5.6).
 
 ## Reglas del cálculo
 
 1. **Necesidad por comida** = cantidad por porción base × suma de los factores de quienes comen esa comida.
 2. **Necesidad por producto** = suma de la necesidad de todas las comidas que lo usan, en la unidad del catálogo. Nunca se mezclan unidades: si una cantidad no viene en la unidad de la entrada, es un error de validación, no algo que se convierte a ojo.
 3. **Descontar lo que ya hay:** un producto marcado "ya lo tengo" no va al enlace, pero conserva su destino en la lista. Lo que hay en casa se resta de la necesidad; generar el enlace otra vez no vuelve a pedir lo ya comprado.
-4. **Envases** = `ceil(necesidad restante / packageSize)`. Si da 0 o menos, el producto no va al enlace.
+4. **Envases** = `ceil(necesidad restante / packageSize)`. Si da 0 o menos, el producto no va al enlace. La fórmula es la misma para granel: su `packageSize` ya es el tramo de venta y en el enlace `qty=1` es un tramo (el camote a granel, `500` `g`: `qty=3` pide 1,5 kg; confirmado en `docs/PRUEBAS.md`).
 5. **Sobrante** = envases × `packageSize` − necesidad restante. Si es mayor que 0, la lista muestra "te sobrarán ~X" con la unidad del catálogo.
 6. **Más de 12 envases se acepta.** Jumbo no los limita en el carrito; la app no debe confiar en que Jumbo corrija una cantidad excesiva, así que revisa que el cálculo sea razonable.
 
@@ -40,10 +40,11 @@ https://www.jumbo.cl/?sku=<SKU1>,<SKU2>,…&qty=<CANT1>,<CANT2>,…
 
 - `sku` y `qty` tienen el mismo largo y el mismo orden: la cantidad *i* corresponde al SKU *i*.
 - Un SKU aparece una sola vez; si dos comidas usan el mismo producto, se suman antes (regla 2).
-- Solo SKU del catálogo curado verificado. Un SKU que no esté en el catálogo detiene la generación con un error; nunca se omite en silencio ni se reemplaza por otro.
+- Solo SKU de entradas de `data/catalog.json` con `sku` y `verifiedAt`. Un SKU que no esté en el catálogo detiene la generación con un error; nunca se omite en silencio ni se reemplaza por otro.
 - Cantidades enteras mayores que 0, sin decimales ni espacios.
 - Sin `seller` ni `action`: no se sabe qué hacen y no se necesitan.
 - **Un solo SKU inexistente deja vacío todo el carrito** (`docs/investigacion/jumbo-carrito-por-url.md`, §1.3 bis). Por eso la validación de los SKU contra el catálogo es obligatoria y no un detalle.
+- El largo no es problema: un enlace con los 81 SKU del catálogo v1 cargó completo ("81 productos (81 unidades)").
 
 ## Qué muestra la app junto al enlace
 
@@ -72,6 +73,7 @@ Al terminar, volver a borrar las cookies y el almacenamiento del sitio.
 | 4 | Un producto con más de 12 envases | El carrito muestra la cantidad completa |
 | 5 | Un producto marcado "ya lo tengo" | No aparece en el enlace ni en el carrito, pero sigue en la lista con su destino |
 | 6 | Se genera el enlace otra vez sin cambios en el menú | No pide de nuevo lo ya comprado |
+| 7 | Un producto a granel con 3 tramos (camote, `qty=3`) | El carrito muestra 1,5 kg |
 
 - No se prueba a propósito un SKU inexistente: ese caso ya está documentado y la validación lo impide.
 - Anotar cada caso en `docs/PRUEBAS.md` con los pasos, el resultado esperado y el obtenido, como exige `AGENTS.md`.
@@ -93,12 +95,19 @@ Para una demostración o para comparar con lo que genera la app:
 3. **Lo que quedó fuera** del enlace y por qué ("ya lo tengo", ya está en casa o necesidad 0).
 4. **El resultado de las pruebas**, ya anotado en `docs/PRUEBAS.md`.
 
-## Ejemplo hipotético
+## Ejemplo
 
-El SKU `12345` es ficticio y no debe copiarse al catálogo; `6697` es la leche verificada en la investigación. El catálogo tiene arroz de 1 kg (`sku` `12345`, `1000 g`) y leche entera de 1 L (`sku` `6697`, `1000 ml`). El menú usa arroz el lunes en el almuerzo (80 g por porción, 3 personas con factor 1,0) y el jueves en la cena (80 g, 2 personas con factores 1,0 y 0,5), y leche en 5 desayunos que suman 1.300 ml. Nada está marcado "ya lo tengo".
+Con entradas reales del catálogo v1: `arroz` (SKU `1628`, `1000` `g`), `leche` (SKU `6697`, `1000` `ml`) y `camote` a granel (SKU `18784`, tramo de `500` `g`). Las cantidades del menú son hipotéticas:
+
+- el arroz va el lunes en el almuerzo (80 g por porción, 3 personas con factor 1,0) y el jueves en la cena (80 g, 2 personas con factores 1,0 y 0,5);
+- la leche va en 5 desayunos que suman 1.300 ml;
+- el camote, en un plato que necesita 1.200 g.
+
+Nada está marcado "ya lo tengo". El cálculo queda así:
 
 - Arroz: 80 × 3 + 80 × 1,5 = 360 g → `ceil(360 / 1000)` = 1 envase; "te sobrarán ~640 g".
 - Leche: 1.300 ml → `ceil(1300 / 1000)` = 2 envases; "te sobrarán ~700 ml".
-- Enlace: `https://www.jumbo.cl/?sku=12345,6697&qty=1,2`.
+- Camote: 1.200 g → `ceil(1200 / 500)` = 3 tramos (1,5 kg); "te sobrarán ~300 g".
+- Enlace: `https://www.jumbo.cl/?sku=1628,6697,18784&qty=1,2,3`.
 
-Si después se marca la leche como "ya lo tengo", el enlace queda `https://www.jumbo.cl/?sku=12345&qty=1` y la leche sigue en la lista con sus destinos.
+Si después se marca la leche como "ya lo tengo", el enlace queda `https://www.jumbo.cl/?sku=1628,18784&qty=1,3` y la leche sigue en la lista con sus destinos.
