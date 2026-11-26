@@ -268,9 +268,9 @@
         <p class="muted" style="margin:4px 0 16px">Usa un alias, no hace falta el nombre real. La porción de cada persona ajusta las cantidades de la lista.</p>
         <div class="main-side">
           <div class="box stack">
-            <div class="row between"><span class="text-md"><i data-i="user"></i> Persona 1</span><span class="a2 text-sm"><i data-i="delete"></i> Quitar</span></div>
+            <div class="row between"><span class="text-md"><i data-i="user"></i> Persona 1</span><span class="a2 text-sm"><i data-i="delete"></i> Quitar persona</span></div>
             <div class="grid-2">
-              <div><label class="lbl">Alias</label><wired-input value="Cami" placeholder="Ej.: Cami, Papá, Flo"></wired-input></div>
+              <div><label class="lbl">Alias</label><wired-input id="alias-1" value="Cami" placeholder="Ej.: Cami, Papá, Flo"></wired-input></div>
               <div><label class="lbl">Tramo de edad</label>
                 <span class="fake-select" data-opts="Niño o niña|Adolescente|Adulto|Adulto mayor">Adulto</span></div>
             </div>
@@ -326,6 +326,7 @@
             <button class="btn-secondary" style="width:100%"><i data-i="userAdd"></i> Agregar persona</button>
           </div>
         </div>
+        <p class="text-sm" id="ob-alias-error" style="display:none;margin-top:14px"><i data-i="caution"></i> Escribe un alias para cada persona para continuar.</p>
         <div class="row" style="margin-top:20px;justify-content:flex-end">
           <button class="btn-primary btn-block-m" data-ob-go="2">Continuar a la rutina <i data-i="arrowRight"></i></button>
         </div>
@@ -347,7 +348,7 @@
         <div class="only-m stack">
           <div class="daypick" id="m-daypick"></div>
           <div class="box stack" id="m-day"></div>
-          <p class="text-xs muted"><i data-i="clock"></i> Rápido: hasta 20 min · Normal: hasta 45 min.</p>
+          <p class="text-xs muted"><i data-i="clock"></i> Rápido: hasta 20 min · Normal: hasta 45 min · Sin apuro: sin límite.</p>
         </div>
 
         <div class="row" style="margin-top:20px;justify-content:space-between">
@@ -449,7 +450,7 @@
             <a data-go="enlaces">Administrar enlaces</a>
           </div>
           <button class="btn-secondary owner-only only-m btn-block-m" data-go="onboarding" data-ob="3"><i data-i="sync"></i> Armar semana siguiente</button>
-          <p class="shared-only text-xs muted"><i data-i="lock"></i> "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace.</p>
+          <p class="shared-only text-xs muted"><i data-i="lock"></i> "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami.</p>
           <p class="shared-only text-xs"><span class="a2" data-go="vencido">(Prototipo) Ver enlace vencido</span> · <span class="a2" data-shared-exit>(Prototipo) Salir de la vista compartida</span></p>
         </div>
       </div>
@@ -559,7 +560,7 @@
             <hr class="sk">
             <button class="btn-primary owner-only" style="width:100%" data-go="carrito"><i data-i="cart"></i> Armar carrito en Jumbo</button>
             <p class="text-xs muted owner-only">Abre tu carrito en jumbo.cl. Precio y stock los ves allá.</p>
-            <p class="shared-only text-xs muted"><i data-i="lock"></i> Armar el carrito no está habilitado en este enlace.</p>
+            <p class="shared-only text-xs muted"><i data-i="lock"></i> Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami.</p>
           </div>
           <div class="note"><i data-i="info"></i><span class="text-sm">"Te sobrarán" es lo que queda del envase después del menú. El menú intenta usar envases completos.</span></div>
         </div>
@@ -819,7 +820,9 @@ document.addEventListener('click', e => {
     go(t.dataset.go);
   } else if (t.dataset.nav) go(t.dataset.nav);
   else if (t.hasAttribute('data-back')) back();
-  else if (t.dataset.obGo) { setObStep(+t.dataset.obGo); updateHash(); redraw(); $('.content').scrollTop = 0; }
+  else if (t.dataset.obGo) {
+    if (+t.dataset.obGo === 2 && obStep === 1 && !(($('#alias-1').value || '').trim())) { $('#ob-alias-error').style.display = ''; return; }
+    setObStep(+t.dataset.obGo); updateHash(); redraw(); $('.content').scrollTop = 0; }
   else if (t.hasAttribute('data-shared-enter')) enterShared();
   else if (t.hasAttribute('data-shared-exit')) exitShared();
   else if (t.dataset.pick) { go('menu'); toast('Cambiaste a ' + t.dataset.pick + ': la lista se recalculó'); }
@@ -843,6 +846,7 @@ function setObStep(n) {
     s.classList.toggle('on', k === n); s.classList.toggle('done', k < n);
   });
   $('#gen-loading').style.display = 'none'; $('#gen-actions').style.display = '';
+  $('#ob-alias-error').style.display = 'none';
 }
 $('#toggle-body').addEventListener('click', () => { const b = $('#body-data'); b.style.display = b.style.display === 'none' ? '' : 'none'; redraw(); });
 function renderRoutine() {
@@ -874,6 +878,8 @@ document.addEventListener('click', e => {
   if (c) { const cur = TIMES.findIndex(t => c.textContent.trim() === t); const nxt = TIMES[(cur + 1) % 3]; c.lastChild.textContent = (c.querySelector('i') ? ' ' : '') + nxt; }
   const fs = e.target.closest('.fake-select');
   if (fs) { const o = fs.dataset.opts.split('|'); const k = o.indexOf(fs.textContent.trim()); fs.textContent = o[(k + 1) % o.length]; fs.classList.remove('ph'); }
+  const cp = e.target.closest('button');
+  if (cp && cp.textContent.trim() === 'Copiar enlace') toast(cp.closest('#screen-carrito') ? 'Copiaste el enlace del carrito.' : 'Copiaste el enlace. Compártelo con tu casa.');
   const sp = e.target.closest('#start-pick .chip'); if (sp) $$('#start-pick .chip').forEach(x => x.classList.toggle('dark', x === sp));
 });
 $('#btn-generate').addEventListener('click', () => {

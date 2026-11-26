@@ -1,0 +1,215 @@
+# Textos de interfaz (DIS-07)
+
+- **Versión:** v1, 2026-11-26. Se revisa después del focus group (FG-04) y cuando se elija el nombre de la app.
+- **Fuentes:** [wireframes](wireframes/README.md) (DIS-06), [`SPEC.md`](../../SPEC.md) (secciones 5 y 7) y las reglas de [`AGENTS.md`](../../AGENTS.md).
+- **Uso:** es la referencia de los textos para el prototipo del focus group y para la app (APP-01 en adelante). Si la app necesita un texto que no está aquí, se agrega a este documento con las mismas reglas.
+
+## Reglas
+
+1. **Español de Chile y trato de "tú".** Se usan palabras de la casa ("come harto", "correr un plato", "ya lo tengo"), sin tecnicismos ni anglicismos.
+2. **Cada botón nombra la acción que ejecuta:** verbo + objeto ("Armar carrito en Jumbo", "Correr plato", "Revocar enlace"). No se usan "Enviar", "Aceptar", "OK" ni "Continuar" sin decir a dónde.
+3. **Cada mensaje de error dice qué falta y cómo seguir.** Tiene dos partes: lo que pasó o falta, y la acción que lo resuelve ("Marca al menos a una persona para continuar").
+4. **Un permiso no habilitado también dice cómo seguir:** a quién pedírselo.
+5. **Sin precios, stock ni comuna.** Cuando haga falta, se dice que se ven en Jumbo.
+6. **Nombres de personas:** siempre el alias que eligió el hogar. Los ejemplos usan Cami, Seba y Flo.
+7. **El nombre de la app** queda como `[Nombre]` hasta que se decida.
+
+## Textos fijos
+
+| Texto | Dónde aparece | Por qué no cambia |
+|---|---|---|
+| **Revisa tu carrito: Jumbo puede omitir productos no disponibles.** | Carrito listo, junto al enlace | Lo exige `AGENTS.md` |
+| **Si el carrito llega vacío o falta algo, agrégalo desde su ficha.** | Carrito listo, sobre la lista enviada | Es el plan B de `SPEC.md §7` |
+| **Abre tu carrito en jumbo.cl. Precio y stock los ves allá.** | Lista de compras, bajo "Armar carrito en Jumbo" | Deja claro que la app no muestra precio ni stock |
+| **Ningún enlace muestra los datos del cuerpo ni permite editar personas, rutina o tu cuenta.** | Crear enlace | Es la regla 8 de `SPEC.md §6` |
+
+> `SPEC.md §5.5` dice "Jumbo puede **marcar productos como** no disponibles" y `AGENTS.md` dice "Jumbo puede **omitir** productos no disponibles". La app usa el texto de `AGENTS.md`. La diferencia se anota para corregir `SPEC.md` en FG-04, con permiso del autor.
+
+## Navegación
+
+| Elemento | Computador | Celular |
+|---|---|---|
+| Pantalla central | Mi semana | Mi semana |
+| Menú | Menú | Menú |
+| Lista | Lista de compras | Lista |
+| Ajustes | Ajustes del hogar | Ajustes |
+| Cuenta | Mi cuenta | (ícono de persona) |
+| Vista compartida | Entraste con un enlace compartido | enlace compartido · Salir |
+| Pasos del armado | 1 Menú —— 2 Lista de compras —— 3 Carrito en Jumbo | igual |
+
+## Textos por pantalla
+
+### 1. Primer uso
+
+| Elemento | Texto |
+|---|---|
+| Ayuda superior | Configura tu hogar una vez: después solo armas la semana |
+| Pasos | 1 Personas —— 2 Rutina —— 3 Inicio de la semana |
+| **Paso 1** · Título | ¿Quiénes comen en tu casa? |
+| Ayuda | Usa un alias, no hace falta el nombre real. La porción de cada persona ajusta las cantidades de la lista. |
+| Campos | Alias (ej.: Cami, Papá, Flo) · Tramo de edad (Niño o niña, Adolescente, Adulto, Adulto mayor) · ¿Cuánto come? (Come poco, Normal, Come harto) |
+| Resultado de la porción | Su porción es **normal (1,0×)**. Puedes ajustarla a mano. |
+| Enlace | Calcular la porción con sus datos (opcional) |
+| Datos del cuerpo | Peso (kg) · Altura (cm) · Edad · Sexo · Actividad física |
+| Consentimiento | Acepto guardar estos datos en la cuenta, a nombre del hogar |
+| Ayuda del consentimiento | Sin tu consentimiento, el cálculo se hace en este navegador y solo se guarda la porción. Nadie que entre con un enlace compartido ve estos datos. |
+| Restricciones | Vegetariano · Vegano · Sin gluten · Sin lactosa · Sin cerdo |
+| Alergias | Maní · Frutos secos · Mariscos · Pescado · Huevo · Soya |
+| Alimentos que no come | Busca un ingrediente, ej.: champiñones |
+| Botones | **Quitar persona** · **Editar** · **Agregar persona** · **Calcular porción** · **Continuar a la rutina** |
+| **Paso 2** · Título | ¿Quién come en casa cada día? |
+| Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Lo configuras una vez; si un día cambia el plan, usa "Comí afuera". |
+| Tiempo para cocinar | Toca el tiempo para cambiarlo: rápido (hasta 20 min), normal (hasta 45 min) o sin apuro. |
+| Botones | **Volver a personas** · **Continuar al inicio de la semana** |
+| **Paso 3** · Título | ¿Desde qué día armamos la semana? |
+| Ayuda | El menú cubre 7 días desde la fecha que elijas. Las comidas que ya pasaron no se incluyen. |
+| Campos | Primer día · Máximo de veces que se repite un plato en la semana |
+| Resumen | Tu semana · lun 30 nov – dom 6 dic · 11 comidas en casa · 3 almuerzos sin nadie en casa · 1 plato pendiente de la semana pasada |
+| Cargando | Armando tu menú con lo que hay en el catálogo… |
+| Botones | **Volver a la rutina** · **Armar menú de la semana** |
+| Confirmación | Tu menú está listo. Revísalo y cambia lo que no te guste. |
+
+### 2. Mi semana
+
+| Elemento | Texto |
+|---|---|
+| Título | Mi semana |
+| Subtítulo | lun 30 nov – dom 6 dic · quedan 9 comidas |
+| Comida de hoy | Hoy · miércoles 2 · cena · Usa: spaghetti, carne molida, salsa de tomate, cebolla. Todo ya está en casa. |
+| Plato pendiente | **Charquicán** quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el viernes 4 en la cena. |
+| Secciones | Lo que queda de la semana · Compra de la semana · En casa · Resto de la casa |
+| Compra | Carrito armado el dom 29 nov · 13 productos. Si cambias un plato, el carrito nuevo trae solo lo que falta. |
+| En casa | Sobra de envases: arroz ~350 g, lentejas ~450 g, huevos ~4. La próxima semana el menú intentará usarlos. |
+| Etiquetas | pendiente · mismo plato |
+| Botones y enlaces | **Comí afuera** · **Cambiar plato** · **Armar semana siguiente** · Ver lista de compras · Ver lo que enviaste a Jumbo · Administrar enlaces |
+| Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
+| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
+
+### 3. Menú semanal
+
+| Elemento | Texto |
+|---|---|
+| Título | Menú de la semana |
+| Subtítulo | lun 30 nov – dom 6 dic · 11 comidas en casa |
+| Comida vacía | Nadie almuerza en casa · Nadie cena en casa |
+| Ayuda | "Mismo plato": se repite como máximo 2 veces en la semana. Cada cambio recalcula la lista y los destinos. |
+| Botones | **Cambiar plato** · **Ver lista de compras** |
+
+### 4. Cambiar plato
+
+| Elemento | Texto |
+|---|---|
+| Título | Cambiar plato |
+| Subtítulo | Jueves 3, cena · hoy está: **Zapallitos italianos rellenos** |
+| Reglas de la comida | normal · hasta 45 min · comen Cami, Seba, Flo · sin lactosa (Cami) · sin champiñones (Flo) |
+| Sección | Del recetario de tu hogar |
+| Detalle de cada plato | 40 min · ya está 1 vez en el menú (máx. 2) · Aprovecha: papas y arvejas que te sobran · Hay que comprar: porotos, tallarines |
+| Plato con IA | ¿Ninguno te convence? La IA propone un plato nuevo con ingredientes del catálogo que cumpla las reglas de esta comida. |
+| Cargando | Buscando un plato que cumpla las reglas de esta comida… |
+| Aviso | Al cambiar el plato se recalcula la lista. Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta. |
+| Botones | **Volver** · **Usar este plato** · **Generar plato nuevo con IA** |
+| Confirmación | Cambiaste a Charquicán: la lista se recalculó |
+
+### 5. Lista de compras
+
+| Elemento | Texto |
+|---|---|
+| Título | Lista de compras |
+| Ayuda | Cada producto dice para qué comida es. Marca lo que ya tienes y no irá al carrito. |
+| Secciones | Para comprar · Básicos de la despensa · Ya en casa por un plato pendiente |
+| Básicos | Vienen marcados como "ya lo tengo". Desmárcalos si se te acabaron. |
+| Pendiente | Charquicán (vie 4, cena): zapallo camote, choclo y posta para cocer. Se descontaron solos. |
+| Producto | Arroz grado 2 · 1 kg · → lun cena, mar cena, jue almuerzo · ×1 · Te sobrarán ~350 g |
+| Casilla | Ya lo tengo |
+| Producto marcado | Ya lo tienes · no va al carrito |
+| Resumen | 13 productos van al carrito · 5 marcados como "ya lo tengo" |
+| Ayuda de sobrantes | "Te sobrarán" es lo que queda del envase después del menú. El menú intenta usar envases completos. |
+| Botón | **Armar carrito en Jumbo** |
+| Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
+
+### 6. Carrito listo
+
+| Elemento | Texto |
+|---|---|
+| Título | Tu carrito está listo |
+| Ayuda | Abre el enlace para ver los productos en tu carrito de Jumbo. Ahí confirmas y pagas. |
+| Aviso | **Revisa tu carrito: Jumbo puede omitir productos no disponibles.** |
+| Lista | Lista enviada (13 productos) · para lun cena, mar cena · Ver ficha |
+| Compra guardada | Guardamos tu compra. Si cambias un plato durante la semana, el próximo carrito traerá solo lo que falta. |
+| Botones | **Abrir carrito en Jumbo** · **Copiar enlace** · **Ir a Mi semana** · Volver a la lista |
+| Confirmación al copiar | Copiaste el enlace del carrito. |
+
+### 7. Comí afuera
+
+| Elemento | Texto |
+|---|---|
+| Título | Comí afuera |
+| Pregunta | ¿Quiénes comieron afuera? |
+| Ayuda | Si marcas a todos, el plato queda pendiente y sus ingredientes se guardan para otra comida. Si marcas solo a algunos, el plato se cocina igual. |
+| Botón | **Marcar comí afuera** |
+| Confirmación (algunos) | Listo. Seba comió afuera: el plato se cocina igual para el resto. |
+| **Plato pendiente** · Título | El plato quedó pendiente |
+| Texto | Nadie comió **Tallarines con salsa boloñesa** en casa. Sus ingredientes ya están en casa, así que no se vuelven a comprar. |
+| Perecible | Lleva carne molida, que es perecible. Te conviene correrlo a una comida cercana. |
+| Pregunta | ¿A qué comida lo corres? |
+| Opciones | Jueves 3, cena (los platos que siguen se corren una comida) · Sábado 5, cena (Tortilla de papas pasa a la semana siguiente) · A la semana siguiente |
+| Ayuda | Solo aparecen las comidas donde cabe por tiempo para cocinar. |
+| Botones | **Correr plato** · **Decidir después** |
+| Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena |
+
+### 8. Enlaces compartidos (Ajustes del hogar)
+
+| Elemento | Texto |
+|---|---|
+| Título | Ajustes del hogar |
+| Pestañas | Personas · Rutina · Enlaces compartidos |
+| Ayuda | Comparte la semana con el resto de la casa sin que creen una cuenta. Tú eliges qué puede hacer cada enlace. |
+| Campos | ¿Para quién es? (solo lo ves tú) · Qué puede hacer quien lo abra · Dura |
+| Permisos | Ver el menú y la lista (siempre) · Marcar "Comí afuera" · Marcar "Ya lo tengo" · Cambiar un plato · Armar el carrito en Jumbo |
+| Lista de enlaces | Tus enlaces · activo · vencido · revocado · vence el mar 1 dic · Puede: comí afuera, ya lo tengo |
+| Botones | **Crear enlace** · **Copiar enlace** · **Revocar enlace** · Ver como lo ve la casa |
+| Confirmaciones | Creaste el enlace. Cópialo y compártelo con tu casa. · Revocaste el enlace: quien lo abra verá que ya no está activo |
+
+### 9. Vista por enlace compartido y enlace vencido
+
+| Elemento | Texto |
+|---|---|
+| Al entrar | Estás viendo la semana como el resto de la casa |
+| Enlace vencido · Título | Este enlace ya no está activo |
+| Texto | Venció o lo revocó quien te lo compartió. Pídele un enlace nuevo para ver el menú de la semana. |
+
+## Mensajes de error y estados sin pantalla
+
+Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita. Salen de las validaciones de cada formulario y de los casos borde de `SPEC.md §7`.
+
+| Situación | Mensaje | Botón o salida |
+|---|---|---|
+| Comí afuera sin marcar a nadie | Marca al menos a una persona para continuar. | (el mismo botón) |
+| Hogar sin personas | Agrega al menos una persona para continuar. | **Agregar persona** |
+| Persona sin alias | Escribe un alias para cada persona para continuar. | — |
+| Alias repetido | Ya hay una persona llamada Cami. Usa otro alias para distinguirlas. | — |
+| Datos del cuerpo incompletos | Completa peso, altura, edad, sexo y actividad para calcular la porción, o elige cuánto come. | **Calcular porción** |
+| Dato del cuerpo fuera de rango | Revisa el peso: escribe un número entre 2 y 300 kg. | — |
+| Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
+| El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
+| La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
+| Sin conexión con la IA | No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo. | **Volver a armar el menú** |
+| Todo marcado como "ya lo tengo" | Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo. | (botón del carrito desactivado) |
+| Plato pendiente que no cabe en la semana | Tallarines con salsa boloñesa no cabe en ninguna comida que queda. Pasará a la semana siguiente y entrará primero. | **Ir a Mi semana** |
+| Crear enlace sin decir para quién | Escribe para quién es el enlace, así lo reconoces después. | — |
+| Duración del enlace no válida | Elige cuántos días dura el enlace, entre 1 y 30. | — |
+| Retirar el consentimiento | Borramos los datos del cuerpo de Flo. Su porción queda en 0,6×. | — |
+| Registro con correo ya usado | Ese correo ya tiene una cuenta. Inicia sesión con él. | **Iniciar sesión** |
+| Contraseña corta | Usa una contraseña de al menos 8 caracteres. | — |
+| Inicio de sesión fallido | El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo. | **Iniciar sesión** |
+| Error inesperado | Algo falló y no guardamos el cambio. Vuelve a intentarlo en un momento. | **Reintentar** |
+
+## Cambios aplicados al prototipo
+
+Al revisar los wireframes contra estas reglas, se cambió lo siguiente en `wireframes/index.html` y en la versión publicada:
+
+1. **"Quitar" → "Quitar persona"**, para que el botón diga qué quita.
+2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a Cami".
+3. **La ayuda de la rutina en celular** ahora incluye "sin apuro", igual que en computador.
+4. **El paso 1 del primer uso valida el alias.** Si un alias queda vacío, aparece "Escribe un alias para cada persona para continuar" y no avanza.
+5. **"Copiar enlace" muestra una confirmación** ("Copiaste el enlace del carrito." / "Copiaste el enlace. Compártelo con tu casa.").
