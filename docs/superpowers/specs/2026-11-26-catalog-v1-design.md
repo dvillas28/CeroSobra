@@ -64,8 +64,8 @@ Un arreglo de entradas con estos campos (nombres en inglés, como pide `AGENTS.m
 | `alternatives` | `[]` en la v1 | alternativas |
 | `verifiedAt` | Fecha `YYYY-MM-DD` de la última verificación | fecha |
 
-### 3. Script de verificación · `scripts/verify-catalog.mjs`
-Node sin dependencias. Por cada entrada pide la ficha (`url`), lee el JSON-LD `Product` y compara el SKU y el nombre con el catálogo. Si coinciden, actualiza `verifiedAt`. Si no, la marca como fallida y no toca nada. Hace una petición por segundo, con un User-Agent genérico. Al final imprime el enlace de prueba con todos los SKU. La skill AGT-05 lo usa para volver a verificar.
+### 3. Scripts · `scripts/catalog/`
+`search.mjs` lista candidatos desde la búsqueda y `coverage.mjs` revisa que platos y catálogo se cubran entre sí. `verify.mjs` (Node sin dependencias): por cada entrada pide la ficha (`url`), lee el JSON-LD `Product` y compara el SKU y el nombre con el catálogo. Si coinciden, actualiza `verifiedAt`. Si no, la marca como fallida y no toca nada. Hace una petición por segundo, con un User-Agent genérico. Al final imprime el enlace de prueba con todos los SKU. La skill AGT-05 lo usa para volver a verificar.
 
 ### 4. Pruebas con carrito de invitado (`docs/PRUEBAS.md`)
 1. **Todos los SKU en un enlace:** cargan todos (los agotados aparecen como "no disponibles", lo que es válido). Si llega vacío, se divide la lista en mitades hasta encontrar el SKU malo.
@@ -77,7 +77,7 @@ En "Datos y Jumbo": leer fichas con `curl` está permitido solo para curar o vol
 ## Queda al constructor
 
 - La lista exacta de platos e ingredientes, y qué producto elegir para cada ingrediente: marca común, envase típico de hogar (arroz 1 kg, leche 1 L, aceite 1 L) y la unidad que corresponda.
-- **Granel** *(decisión del agente)*: `unit: "g"` y `packageSize` igual al tramo de venta (`unitMultiplier` × 1000, por ejemplo 500 g), a confirmar con la prueba 2. Si `qty=1` resulta ser 1 kg, se usa 1000.
+- **Granel** *(decisión del agente)*: `unit: "g"` y `packageSize` igual al tramo de venta (`unitMultiplier` × 1000, por ejemplo 500 g). **Confirmado el 2026-11-26:** `qty=1` es un tramo (`docs/PRUEBAS.md`).
 - **Etiqueta `animal`** *(decisión del agente)*: marca lo de origen animal que no cubren las demás etiquetas (miel, gelatina), para que el filtro vegano sea determinista. `meat` incluye el pollo; el pescado va en `fish`.
 - De dónde sale el gramaje cuando la ficha no lo trae en un campo: del nombre del producto ("Arroz Grado 2 1 kg"), revisado a mano.
 
