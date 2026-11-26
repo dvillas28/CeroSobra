@@ -11,6 +11,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Moodboard (DIS-04) | Claude Code (Claude Opus 5.5) con búsqueda web | Encargo de la tarea DIS-04 y elección del autor: "Planificadores de comida" (contexto: `SPEC.md` v1 y el flujo de pantallas) | [`docs/MOODBOARD.md`](MOODBOARD.md) y [`docs/diseno/moodboard/`](diseno/moodboard/moodboard.png) | 2026-11-25 |
 | Wireframes (DIS-06) | Claude Code (Claude Opus 5.5) con la skill `wireframer` | "Abre dos threads paralelos, uno para DIS-06 y otro para DIS-04" (contexto: `SPEC.md` v1, DIS-02, DIS-03 y el encargo que redactó el hilo coordinador). El autor eligió las 9 pantallas y el formato. | [`docs/diseno/wireframes/`](diseno/wireframes/README.md) | 2026-11-25 |
 | Textos de interfaz (DIS-07) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Revisa Linear ¿en que podemos trabajar hoy?" y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-focus-group-kit-design.md` | [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) | 2026-11-26 |
+| Skills adicionales `catalogo-sku-jumbo` y `enlace-carrito-jumbo` (AGT-05 y AGT-06) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | Encargo de AGT-05 y AGT-06 y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-jumbo-skills-design.md` | [`.agents/skills/catalogo-sku-jumbo/`](../.agents/skills/catalogo-sku-jumbo/SKILL.md) y [`.agents/skills/enlace-carrito-jumbo/`](../.agents/skills/enlace-carrito-jumbo/SKILL.md) | 2026-11-26 |
 
 ## Detalle
 
@@ -92,3 +93,25 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 - **Iteraciones:** la IA descubrió que la verdura a granel se vende en tramos (`unitMultiplier`) y lo confirmó con carrito de invitado (`qty=1` = un tramo). El script de cobertura detectó que la crema de zapallo decía ser sin gluten aunque usa bebida de avena, etiquetada con `gluten` por precaución, y se corrigió. Los 81 SKU se probaron en un solo enlace (`docs/PRUEBAS.md`).
 - **Intervención del autor:** autorizó leer las fichas, eligió el enfoque y aprobó el diseño. No revisó producto por producto.
 
+### Skills adicionales `catalogo-sku-jumbo` y `enlace-carrito-jumbo` (AGT-05 y AGT-06)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `brainstorming`.
+- **Por qué son adicionales:** el mínimo de 2 skills propias lo cubren `autocommitear` y `revision-planificacion`, escritas en el proyecto 2 (el profesor confirmó que cuentan). Estas dos se escribieron con IA para dejar a los agentes las reglas de Jumbo que salieron de la investigación.
+- **Prompt del autor:** encargo de AGT-05 y AGT-06 con la propuesta inicial de cada skill, las fuentes que había que leer (`AGENTS.md`, `SPEC.md` §5.8, `docs/investigacion/jumbo-carrito-por-url.md` y el enunciado) y las reglas de trabajo.
+- **Decisiones del autor durante la conversación:**
+  1. Aceptó que la usuaria principal de `enlace-carrito-jumbo` sea el agente que programa y prueba la función "Armar carrito en Jumbo", con una sección corta para armar un enlace a mano ("me parece correcto").
+  2. Eligió el enfoque A: dos skills independientes, cada una en un solo `SKILL.md` ("sii vamos con A nomas").
+  3. Aprobó el diseño corto y las decisiones que propuso la IA ("todo aprobado").
+- **Contexto que usó la IA:** `AGENTS.md` (sección "Datos y Jumbo"), `SPEC.md` (§5.5, §5.8, §6 y §7), la investigación del carrito por URL, el formato de skills del enunciado y las dos skills propias existentes como referencia de estilo.
+- **Qué generó la IA:** los dos `SKILL.md`, sus symlinks en `.claude/skills/` y el diseño corto.
+- **Iteraciones:**
+  - La IA advirtió que la investigación leyó los SKU con `curl` mientras `AGENTS.md` prohíbe el scraping. Propuso permitir solo una ficha a la vez, a mano, y prohibir los listados en lote.
+  - Agregó que cada SKU nuevo se pruebe solo en un carrito de invitado limpio, porque un SKU inexistente vacía el carrito completo.
+  - Marcó como ficticio el SKU de los ejemplos para que no se copie al catálogo.
+  - Cuando CAT-01 fijó el formato de `data/catalog.json`, la IA leyó el diseño, los scripts y las pruebas de esa rama y ajustó las dos skills:
+    - usó los nombres de campo definitivos;
+    - cambió el procedimiento de curación a los scripts `search.mjs`, `verify.mjs` y `coverage.mjs`;
+    - pasó la prueba a un enlace de varios SKU, con división en mitades si el carrito llega vacío;
+    - agregó la regla del granel en tramos;
+    - cambió el SKU ficticio de los ejemplos por entradas reales del catálogo.
+- **Intervención del autor:** tomó las decisiones de arriba. No hubo retoque a mano.
