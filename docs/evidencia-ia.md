@@ -73,3 +73,12 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 - **Qué generó la IA:** un inventario de los textos por pantalla, los mensajes de error y estados que todavía no tienen pantalla (casos borde y validaciones), y 5 cambios al prototipo local y publicado.
 - **Iteraciones:** la IA revisó cada texto contra las reglas: botones que nombran su acción y errores que dicen qué falta y cómo seguir. También detectó que `SPEC.md` y `AGENTS.md` redactan distinto el aviso del carrito; la app usa el de `AGENTS.md` y la corrección del `SPEC.md` queda para FG-04. Probó los cambios en el navegador (`docs/PRUEBAS.md`).
 - **Intervención del autor:** aprobó el diseño corto. Los textos se revisan en el focus group.
+
+### Material del focus group (FG-02)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `brainstorming`.
+- **Decisiones del autor durante la conversación:** sesión presencial; grabar sin mostrar caras ("Prefiero que las personas no aparezcan en camara (al menos sus caras)"); seguir con 3 participantes y asumir la pérdida de puntaje; que los participantes naveguen el artefacto en su celular ("tambien estaba pensando en compartirles el artefacto de Claude para que ellos mismos pudieran navegar por los wireframes"). Eligió el enfoque A (kit en documentos, sin diapositivas).
+- **Contexto que usó la IA:** sección 2.3 y rúbrica del enunciado, `SPEC.md §9` (dudas para el focus group) y el README de los wireframes.
+- **Qué generó la IA:** `docs/focus-group/` con la propuesta, la pauta, el consentimiento, la checklist de grabación y el mensaje para participantes.
+- **Iteraciones:** la IA advirtió que grabar solo audio arriesgaba los criterios "archivo de video" y "≥5 personas", y citó la frase del enunciado ("deben verse o escucharse") que permite grabar sin caras. Las preguntas de `SPEC.md §9`, que eran de sí o no, se reescribieron como preguntas abiertas que piden ejemplos reales.
+- **Intervención del autor:** tomó las cuatro decisiones de arriba y aprobó el diseño corto.

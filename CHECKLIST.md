@@ -48,7 +48,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 |---|---|---|---|---|
 | FG-00 | Decidir si se hace el focus group | ✅ | Decisión del autor: se hace el dom 29 nov (FG-01 a cargo del autor) | 2026-11-25 |
 | FG-01 | Reclutar al menos 5 personas | ⬜ | | |
-| FG-02 | Preparar propuesta y prototipo | ⬜ | | |
+| FG-02 | Preparar propuesta y prototipo | 🟡 | `docs/focus-group/`: propuesta, pauta con preguntas abiertas, consentimiento, checklist de grabación y mensaje para participantes; prototipo publicado con los textos de DIS-07. Falta: hora y lugar (FG-01) y prueba de grabación con el equipo real (autor) | 2026-11-26 |
 | FG-03 | Realizar y grabar la sesión | ⬜ | | |
 | FG-04 | Reporte y cambios al `SPEC.md` | ⬜ | | |
 
