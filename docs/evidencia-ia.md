@@ -10,6 +10,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Diagramas: organización de la app (DIS-03) | Claude Code (Claude Opus 5.5) con la skill `show-me` | "Vamos con ambos, que A sea el que vaya en el PDF. B puede ir solo si sobra espacio, pero me interesa tenerlo de todos modos." (contexto: `SPEC.md` v1 y la propuesta A/B de la IA) | [`docs/diseno/organizacion/`](diseno/organizacion/README.md) | 2026-11-25 |
 | Moodboard (DIS-04) | Claude Code (Claude Opus 5.5) con búsqueda web | Encargo de la tarea DIS-04 y elección del autor: "Planificadores de comida" (contexto: `SPEC.md` v1 y el flujo de pantallas) | [`docs/MOODBOARD.md`](MOODBOARD.md) y [`docs/diseno/moodboard/`](diseno/moodboard/moodboard.png) | 2026-11-25 |
 | Wireframes (DIS-06) | Claude Code (Claude Opus 5.5) con la skill `wireframer` | "Abre dos threads paralelos, uno para DIS-06 y otro para DIS-04" (contexto: `SPEC.md` v1, DIS-02, DIS-03 y el encargo que redactó el hilo coordinador). El autor eligió las 9 pantallas y el formato. | [`docs/diseno/wireframes/`](diseno/wireframes/README.md) | 2026-11-25 |
+| Textos de interfaz (DIS-07) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Revisa Linear ¿en que podemos trabajar hoy?" y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-focus-group-kit-design.md` | [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) | 2026-11-26 |
 
 ## Detalle
 
@@ -63,3 +64,12 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 - **Qué generó la IA:** `index.html` con las 9 pantallas navegables (incluido el estado de enlace vencido), los textos de interfaz en español de Chile con datos de ejemplo de un hogar de 3 personas, y 22 capturas (computador y celular).
 - **Iteraciones:** la IA revisó cada captura como imagen y recorrió el flujo completo en un navegador sin interfaz (primer uso → menú → lista → carrito → Mi semana → comí afuera → correr plato → enlaces → vista compartida). Correcciones: (1) `wired-combo` y `wired-spinner` de `wired-elements@3.0.0-rc.6` fallaban, así que los desplegables y el indicador de carga se dibujaron con CSS; (2) los marcadores de imagen de "Cambiar plato" no se veían; (3) "Mi semana" decía 12 productos y la lista 13; (4) el botón "Continuar" pasó a "Continuar al inicio de la semana" para nombrar la acción; (5) se ajustó el ancho de la barra lateral para que "Ajustes del hogar" no se cortara.
 - **Intervención del autor:** eligió las pantallas y el formato, revisó el resultado antes del commit y aprobó la selección de capturas para el documento de diseño. No hubo retoque a mano.
+
+### Textos de interfaz (DIS-07)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `brainstorming`.
+- **Prompts del autor:** "Revisa Linear ¿en que podemos trabajar hoy?", "Bien, vamos con eso" y, tras el diseño corto, "estoy de acuerdo".
+- **Contexto que usó la IA:** los textos ya escritos en el prototipo (DIS-06), `SPEC.md` (secciones 5 y 7) y las reglas de interfaz de `AGENTS.md`.
+- **Qué generó la IA:** un inventario de los textos por pantalla, los mensajes de error y estados que todavía no tienen pantalla (casos borde y validaciones), y 5 cambios al prototipo local y publicado.
+- **Iteraciones:** la IA revisó cada texto contra las reglas: botones que nombran su acción y errores que dicen qué falta y cómo seguir. También detectó que `SPEC.md` y `AGENTS.md` redactan distinto el aviso del carrito; la app usa el de `AGENTS.md` y la corrección del `SPEC.md` queda para FG-04. Probó los cambios en el navegador (`docs/PRUEBAS.md`).
+- **Intervención del autor:** aprobó el diseño corto. Los textos se revisan en el focus group.

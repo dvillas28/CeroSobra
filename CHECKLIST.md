@@ -29,7 +29,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | DIS-04 | Moodboard | ✅ | `docs/MOODBOARD.md` con 8 referencias de planificadores de comida y `docs/diseno/moodboard/` (tablero HTML + PNG para el PDF), reunido y generado con IA; evidencia en `docs/evidencia-ia.md` | 2026-11-25 |
 | DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
 | DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
-| DIS-07 | Textos de interfaz | ⬜ | | |
+| DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
 | DIS-08 | Plan de construcción | ⬜ | | |
 | CAT-01 | Catálogo curado v1 con SKU verificados | ⬜ | | |
 

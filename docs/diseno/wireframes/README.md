@@ -3,6 +3,7 @@
 - **Versión:** v1, 2026-11-25. Se actualiza después del focus group (FG-04).
 - **Fuentes:** [`SPEC.md`](../../../SPEC.md) (secciones 5.1 a 5.7 y casos borde), [flujo de pantallas](../flujo-pantallas/README.md) (DIS-02) y [modelo de datos](../organizacion/README.md) (DIS-03).
 - **Cómo se hizo:** generado con IA (Claude Code, skill `wireframer`) y revisado por el autor. Ver [`docs/evidencia-ia.md`](../../evidencia-ia.md).
+- **Textos:** desde el 2026-11-26 siguen [`textos-interfaz.md`](../textos-interfaz.md) (DIS-07). Las capturas son de la v1 y no muestran 5 cambios menores de texto (ver "Cambios aplicados al prototipo" en ese documento); ninguna de las capturas elegidas para el PDF cambia.
 - **Baja fidelidad:** escala de grises, letra a mano y bordes dibujados. No hay colores finales ni sistema visual, porque `DESIGN.md` se hace después del focus group. El nombre y el logo de la app quedan como `[Nombre]` y `logo`.
 
 ## Cómo abrirlo
