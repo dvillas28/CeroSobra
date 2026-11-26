@@ -31,7 +31,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
 | DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
 | DIS-08 | Plan de construcción | ⬜ | | |
-| CAT-01 | Catálogo curado v1 con SKU verificados | ⬜ | | |
+| CAT-01 | Catálogo curado v1 con SKU verificados | ✅ | `data/catalog.json` (81 entradas verificadas en su ficha), `docs/catalogo/platos-base.md` (36 platos) y `scripts/catalog/` (search, verify, coverage); probado con carrito de invitado (81/81 productos; granel `qty=1` = un tramo) en `docs/PRUEBAS.md`. PR #11, commit `c1868aa` | 2026-11-26 |
 
 ## Preparación del agente
 
@@ -39,8 +39,8 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 |---|---|---|---|---|
 | AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build, reglas de diseño) | 2026-11-24 |
 | AGT-04 | `docs/evidencia-ia.md` | ✅ | `docs/evidencia-ia.md` creado con la entrada de DIS-02; se completa con cada pieza (DIS-03, DIS-04, DIS-06). Sin skill `evidencia-ia` por decisión del autor | 2026-11-25 |
-| AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
-| AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |
+| AGT-05 | Skill `catalogo-sku-jumbo` | ✅ | `.agents/skills/catalogo-sku-jumbo/SKILL.md`, alineada con `data/catalog.json` y `scripts/catalog/`; skill adicional escrita con IA (el mínimo de 2 propias lo cubre AGT-02, confirmado por el profesor); registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
+| AGT-06 | Skill `enlace-carrito-jumbo` | ✅ | `.agents/skills/enlace-carrito-jumbo/SKILL.md` (cálculo de envases y granel, formato del enlace, 7 casos con carrito de invitado); skill adicional escrita con IA; registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
 
 ## Focus group
 
