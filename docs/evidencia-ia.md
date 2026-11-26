@@ -82,3 +82,13 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 - **Qué generó la IA:** `docs/focus-group/` con la propuesta, la pauta, el consentimiento, la checklist de grabación y el mensaje para participantes.
 - **Iteraciones:** la IA advirtió que grabar solo audio arriesgaba los criterios "archivo de video" y "≥5 personas", y citó la frase del enunciado ("deben verse o escucharse") que permite grabar sin caras. Las preguntas de `SPEC.md §9`, que eran de sí o no, se reescribieron como preguntas abiertas que piden ejemplos reales.
 - **Intervención del autor:** tomó las cuatro decisiones de arriba y aprobó el diseño corto.
+
+### Catálogo curado v1 (CAT-01)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `brainstorming`.
+- **Prompts del autor:** "Revisa las tareas de Linear y la rama dev, ¿que podemos avanzar/adelantar?"; ante la duda de si leer las fichas con `curl` contaba como scraping: "Si, vamos con lo primero nomas. Scrapea lo más que se pueda"; eligió el enfoque A ("vamos con A, pero me gusta igual B a lo mejor la podemos ver despues") y aprobó el diseño ("dale nomas").
+- **Contexto que usó la IA:** `SPEC.md` (§3, §5.4, §5.5, §5.8, §6), la investigación del carrito por enlace y las reglas de "Datos y Jumbo" de `AGENTS.md`.
+- **Qué generó la IA:** el diseño (`docs/superpowers/specs/2026-11-26-catalog-v1-design.md`), 36 platos base (`docs/catalogo/platos-base.md`), el catálogo de 81 entradas (`data/catalog.json`) y tres scripts en `scripts/catalog/` (buscar candidatos, verificar contra la ficha y revisar la cobertura).
+- **Iteraciones:** la IA descubrió que la verdura a granel se vende en tramos (`unitMultiplier`) y lo confirmó con carrito de invitado (`qty=1` = un tramo). El script de cobertura detectó que la crema de zapallo decía ser sin gluten aunque usa bebida de avena, etiquetada con `gluten` por precaución, y se corrigió. Los 81 SKU se probaron en un solo enlace (`docs/PRUEBAS.md`).
+- **Intervención del autor:** autorizó leer las fichas, eligió el enfoque y aprobó el diseño. No revisó producto por producto.
+
