@@ -59,14 +59,14 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`), en baja fidelidad para el focus group | P1 | DIS-02 | J2 (adelantada de J4) |
 | DIS-07 | Textos de interfaz (botones, errores, aviso "revisa tu carrito") | P1 | DIS-06 | J3 (adelantada de J5) |
 | CAT-01 | Catálogo curado v1 (ingrediente, SKU, URL, gramaje, alternativas, fecha de verificación) | P1 | DIS-01 | J3 (adelantada de J7 *(6)) |
-| AGT-05 | Skill adicional `catalogo-sku-jumbo` | P2 | CAT-01 | J4 (adelantada de J7 *(6); redactada en J3) |
+| AGT-05 | Skill adicional `catalogo-sku-jumbo` | P2 | CAT-01 | J3 (adelantada de J7 *(6)) |
 | FG-02 | Preparar el focus group: propuesta concreta, prototipo clickeable, preguntas abiertas, consentimiento y prueba de grabación | P1 | DIS-01, DIS-06, FG-01 | J5 (adelantada a J3; el material quedó listo en J3 y la logística vuelve a J5) |
 | FG-03 | Realizar y grabar el focus group el dom 29 nov (3 personas juntas por decisión del autor, consentimiento, grabación sin caras, extracto ≤ 7 min) | P1 | FG-02 | J6 |
 | DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-05, DIS-06 | J8 *(7) |
 | FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J7 |
 | APP-01 | Proyecto Next.js + shadcn con el sistema de diseño | P2 | DIS-05, DIS-08 | J8 (base sin `DESIGN.md` adelantada a J5) |
 | APP-02 | Datos del hogar y menú semanal con IA (salida JSON validada por código) | P2 | APP-01, FG-04 | J9 |
-| AGT-06 | Skill adicional `enlace-carrito-jumbo` | P2 | CAT-01 | J4 (adelantada de J9; redactada en J3) |
+| AGT-06 | Skill adicional `enlace-carrito-jumbo` | P2 | CAT-01 | J3 (adelantada de J9) |
 | APP-03 | Lista de compras, enlace al carrito de Jumbo y plan B por producto | P2 | APP-02, CAT-01 | J10 |
 | DB-01 | Base de datos conectada al flujo principal (credenciales solo en variables de entorno) | P2 | APP-02 | J10 |
 | APP-04 | Responsive y prueba con al menos 1 persona real, con registro en `docs/PRUEBAS.md` | P2 | APP-03 | J11 |
@@ -83,8 +83,8 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 |---|---|---|
 | J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador), INV-03 (adelantada) |
 | J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02, DIS-03, AGT-04, DIS-04 y DIS-06 (adelantadas) |
-| J3 · jue 26 nov | FG-02 (adelantada; material listo, logística pendiente), CAT-01 (adelantada) ✅ | DIS-07 (adelantada) ✅, AGT-05 y AGT-06 (adelantadas; redactadas) |
-| J4 · vie 27 nov | FG-01 *(2) — fijar hora y lugar y confirmar a las 3 personas; DIS-05 (adelantada) — `DESIGN.md` v1 a partir del moodboard y los wireframes | AGT-05 y AGT-06 (adelantadas) — integrar el PR de `docs/jumbo-skills` a `dev` |
+| J3 · jue 26 nov | FG-02 (adelantada; material listo, logística pendiente), CAT-01 (adelantada) ✅ | DIS-07 (adelantada) ✅, AGT-05 y AGT-06 (adelantadas) ✅ |
+| J4 · vie 27 nov | FG-01 *(2) — fijar hora y lugar y confirmar a las 3 personas; DIS-05 (adelantada) — `DESIGN.md` v1 a partir del moodboard y los wireframes | — |
 | J5 · sáb 28 nov | FG-02 — completar hora y lugar en `docs/focus-group/mensaje-participantes.md` y enviarlo | APP-01 (base adelantada) — Next.js + shadcn con lint y build, sin `DESIGN.md`; resolver los TODO de AGT-03 que dependen del proyecto |
 | J6 · dom 29 nov | FG-03 (prueba de grabación de 1 minuto al comenzar, según `docs/focus-group/grabacion.md`) | — |
 | J7 · lun 30 nov | FG-04 | — (holgura) |
@@ -100,7 +100,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Focus group el dom 29 nov (ajuste 2026-11-24):** se adelantó FG-03 de J7 a J6. Los wireframes (DIS-06) se hacen en baja fidelidad sin esperar el sistema de diseño, que pasa después del focus group para incorporar lo aprendido. Si al jueves 26 no hay 5 personas confirmadas, volver a evaluar la fecha.
 - **Adelanto (revisión J2, 2026-11-25):** DIS-04 y DIS-06 se cerraron en J2 e INV-03 en J1. FG-02 y DIS-07 se adelantan a J3, y J4 y J5 quedan como holgura antes del focus group. FG-01 sigue abierta y es la que decide si se mantiene el dom 29 nov.
 - **Revisión J3 (2026-11-26):** DIS-07 cerrada. FG-02 queda iniciada: el material (`docs/focus-group/`) está listo y faltan la hora, el lugar y la prueba de grabación. FG-01 sigue abierta y pasa a J4 *(2). **Decisión del autor:** el focus group se hace igual el dom 29 nov con 3 personas, presencial y grabado sin mostrar caras. Se pierden los 6 puntos de "≥5 personas" (criterio sin nota parcial); el autor lo compensa con los bonus. Si se suman 2 personas antes del domingo, se recuperan sin cambiar el material.
-- **Revisión J3, continuación (2026-11-26):** CAT-01 se cerró en J3 (PR #11). AGT-05 y AGT-06 se redactaron en J3 y se cierran en J4 al integrar su PR. **Decisión del autor:** el profesor confirmó que las skills del proyecto 2 cuentan como propias, así que `autocommitear` y `revision-planificacion` (AGT-02) cubren el mínimo de 2 y estas dos quedan como skills adicionales escritas con IA. La base de APP-01 (sin `DESIGN.md`) se adelanta a J5; APP-01 se cierra en J8 al aplicar el sistema de diseño, así que su dependencia de DIS-05 y DIS-08 no cambia. J7 queda con FG-04 y holgura. **Decisión del autor:** DIS-05 se adelanta a J4 como `DESIGN.md` v1, antes del focus group; los ajustes que salgan del focus group se aplican junto con FG-04 en J7. Esto reemplaza lo dicho en el ajuste del 2026-11-24 ("el sistema de diseño pasa después del focus group").
+- **Revisión J3, continuación (2026-11-26):** CAT-01 se cerró en J3 (PR #11). AGT-05 y AGT-06 también se cerraron en J3 (PR #12). **Decisión del autor:** el profesor confirmó que las skills del proyecto 2 cuentan como propias, así que `autocommitear` y `revision-planificacion` (AGT-02) cubren el mínimo de 2 y estas dos quedan como skills adicionales escritas con IA. La base de APP-01 (sin `DESIGN.md`) se adelanta a J5; APP-01 se cierra en J8 al aplicar el sistema de diseño, así que su dependencia de DIS-05 y DIS-08 no cambia. J7 queda con FG-04 y holgura. **Decisión del autor:** DIS-05 se adelanta a J4 como `DESIGN.md` v1, antes del focus group; los ajustes que salgan del focus group se aplican junto con FG-04 en J7. Esto reemplaza lo dicho en el ajuste del 2026-11-24 ("el sistema de diseño pasa después del focus group").
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle el domingo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
