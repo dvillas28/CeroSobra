@@ -3,6 +3,7 @@
 Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y capacidad. El **avance** y su evidencia se registran en [`CHECKLIST.md`](CHECKLIST.md). Se revisa con la skill `revision-planificacion`.
 
 - **Proyecto:** carrito de supermercado automático (menú semanal → lista de compras → enlace al carrito de Jumbo).
+- **Linear:** proyecto [P3 IIC103G](https://linear.app/daniel-villasenor/project/p3-iic103g-4a9d9a9d8ffa) (team `DAN`). Un issue por tarea, cuya fecha límite es la de su jornada y cuyas relaciones "blocked by" salen de la columna "Depende de".
 - **Entrega:** domingo 6 de diciembre de 2026, **22:00** (hora de Chile), en Canvas.
 - **Alcance de puntaje:** 4 entregables obligatorios + focus group + 4 bonus (app, base de datos, GitHub, Vercel). El focus group está **por confirmar**.
 - **Creado:** 2026-11-24.

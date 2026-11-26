@@ -2,6 +2,8 @@
 
 Fuente de verdad del **avance**. Una tarea se marca como completada solo con evidencia verificable (commit, archivo, enlace o resultado). El plan, las fechas y las dependencias están en [`PLANIFICACION.md`](PLANIFICACION.md).
 
+Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.app/daniel-villasenor/project/p3-iic103g-4a9d9a9d8ffa), con el mismo ID al inicio del título. La skill `revision-planificacion` mantiene Linear al día con este archivo. Si no coinciden, manda este archivo.
+
 **Estados:** ✅ completada · 🟡 iniciada · ⬜ no iniciada · ⛔ bloqueada
 
 ## Preparación
