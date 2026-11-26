@@ -52,14 +52,14 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | AGT-04 | `docs/evidencia-ia.md` con primeras entradas (sin skill propia, decisión del autor 2026-11-25) | P1 | DIS-02 | J2 (adelantada de J3) |
 | FG-00 | Decidir si se hace el focus group | P1 | — | J2 |
 | FG-01 | Reclutar al menos 5 personas y fijar la sesión del dom 29 nov (hora, lugar o enlace, aviso de grabación) | P1 | FG-00 | J2 |
-| DIS-04 | Moodboard reunido o generado con IA (`docs/MOODBOARD.md`) | P1 | DIS-01 | J4 |
+| DIS-04 | Moodboard reunido o generado con IA (`docs/MOODBOARD.md`) | P1 | DIS-01 | J2 (adelantada de J4) |
 | DIS-05 | Sistema de diseño `DESIGN.md` (`frontend-design`) | P1 | DIS-04 | J6 *(4) |
-| INV-03 | Revisar los términos de uso de Jumbo | P2 | INV-02 | J5 *(4) |
-| DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`), en baja fidelidad para el focus group | P1 | DIS-02 | J4 |
-| DIS-07 | Textos de interfaz (botones, errores, aviso "revisa tu carrito") | P1 | DIS-06 | J5 |
+| INV-03 | Revisar los términos de uso de Jumbo | P2 | INV-02 | J1 (adelantada de J5) |
+| DIS-06 | Wireframes de pantallas principales, computador y celular (`wireframer`), en baja fidelidad para el focus group | P1 | DIS-02 | J2 (adelantada de J4) |
+| DIS-07 | Textos de interfaz (botones, errores, aviso "revisa tu carrito") | P1 | DIS-06 | J3 (adelantada de J5) |
 | CAT-01 | Catálogo curado v1 (ingrediente, SKU, URL, gramaje, alternativas, fecha de verificación) | P1 | DIS-01 | J7 *(6) |
 | AGT-05 | Skill propia `catalogo-sku-jumbo` | P2 | CAT-01 | J7 *(6) |
-| FG-02 | Preparar el focus group: propuesta concreta, prototipo clickeable, preguntas abiertas, consentimiento y prueba de grabación | P1 | DIS-01, DIS-06, FG-01 | J5 |
+| FG-02 | Preparar el focus group: propuesta concreta, prototipo clickeable, preguntas abiertas, consentimiento y prueba de grabación | P1 | DIS-01, DIS-06, FG-01 | J3 (adelantada de J5) |
 | FG-03 | Realizar y grabar el focus group el dom 29 nov (≥ 5 personas juntas, consentimiento, extracto ≤ 7 min) | P1 | FG-02 | J6 |
 | DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-05, DIS-06 | J8 *(7) |
 | FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J7 |
@@ -80,11 +80,11 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 
 | Jornada | Principales | Paralelas |
 |---|---|---|
-| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador) |
-| J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02, DIS-03 y AGT-04 (adelantadas) |
-| J3 · jue 26 nov | — (libre: DIS-03 adelantada a J2) | — |
-| J4 · vie 27 nov | DIS-06 | DIS-04 |
-| J5 · sáb 28 nov | FG-02 | DIS-07, INV-03 *(4) |
+| J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador), INV-03 (adelantada) |
+| J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02, DIS-03, AGT-04, DIS-04 y DIS-06 (adelantadas) |
+| J3 · jue 26 nov | FG-02 (adelantada) | DIS-07 (adelantada) |
+| J4 · vie 27 nov | — (libre: DIS-06 y DIS-04 adelantadas a J2) | — |
+| J5 · sáb 28 nov | — (holgura antes del focus group: FG-02 y DIS-07 adelantadas a J3) | — |
 | J6 · dom 29 nov | FG-03 | DIS-05 *(4) |
 | J7 · lun 30 nov | FG-04, CAT-01 *(6) | AGT-05 *(6) |
 | J8 · mar 1 dic | APP-01 | DIS-08 *(7), AGT-03 *(2) |
@@ -97,6 +97,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 ## Riesgos
 
 - **Focus group el dom 29 nov (ajuste 2026-11-24):** se adelantó FG-03 de J7 a J6. Los wireframes (DIS-06) se hacen en baja fidelidad sin esperar el sistema de diseño, que pasa después del focus group para incorporar lo aprendido. Si al jueves 26 no hay 5 personas confirmadas, volver a evaluar la fecha.
+- **Adelanto (revisión J2, 2026-11-25):** DIS-04 y DIS-06 se cerraron en J2 e INV-03 en J1. FG-02 y DIS-07 se adelantan a J3, y J4 y J5 quedan como holgura antes del focus group. FG-01 sigue abierta y es la que decide si se mantiene el dom 29 nov.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** si se descarta, FG-01 a FG-04 salen del plan y se pierden ~33 puntos (20 del entregable + 13 del documento). Si se hace, la sesión depende de la disponibilidad de 5 personas.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
