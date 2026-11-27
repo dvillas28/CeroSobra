@@ -25,7 +25,12 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 
 # Reglas de diseño
 
-<!-- TODO: completar cuando existan DESIGN.md (DIS-05) y los wireframes (DIS-06). -->
+- La interfaz sigue [`DESIGN.md`](DESIGN.md) (colores, tipografía, radio, espaciado, íconos y componentes) y la estructura de pantallas de los [wireframes](docs/diseno/wireframes/README.md). Si falta una regla, se agrega a `DESIGN.md` antes de usarla en el código.
+- Los colores se usan solo a través de los tokens de `DESIGN.md` (por ejemplo `bg-primary` o `text-destino`), nunca con valores hex escritos en un componente.
+- Todo texto cumple contraste AA. Mostaza y tomate nunca se usan como color de texto.
+- Cada pantalla tiene un solo botón principal.
+- La app no muestra calorías, macros, precios, ofertas ni stock.
+- Los textos de la interfaz salen de [`docs/diseno/textos-interfaz.md`](docs/diseno/textos-interfaz.md).
 
 # Datos y Jumbo
 

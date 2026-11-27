@@ -12,6 +12,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Wireframes (DIS-06) | Claude Code (Claude Opus 5.5) con la skill `wireframer` | "Abre dos threads paralelos, uno para DIS-06 y otro para DIS-04" (contexto: `SPEC.md` v1, DIS-02, DIS-03 y el encargo que redactó el hilo coordinador). El autor eligió las 9 pantallas y el formato. | [`docs/diseno/wireframes/`](diseno/wireframes/README.md) | 2026-11-25 |
 | Textos de interfaz (DIS-07) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Revisa Linear ¿en que podemos trabajar hoy?" y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-focus-group-kit-design.md` | [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) | 2026-11-26 |
 | Skills adicionales `catalogo-sku-jumbo` y `enlace-carrito-jumbo` (AGT-05 y AGT-06) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | Encargo de AGT-05 y AGT-06 y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-jumbo-skills-design.md` | [`.agents/skills/catalogo-sku-jumbo/`](../.agents/skills/catalogo-sku-jumbo/SKILL.md) y [`.agents/skills/enlace-carrito-jumbo/`](../.agents/skills/enlace-carrito-jumbo/SKILL.md) | 2026-11-26 |
+| Sistema de diseño (DIS-05) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `frontend-design` | "Vamos con DIS-05" y aprobación del diseño corto `docs/superpowers/specs/2026-11-27-design-system-design.md` | [`DESIGN.md`](../DESIGN.md) | 2026-11-27 |
 
 ## Detalle
 
@@ -115,3 +116,20 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
     - agregó la regla del granel en tramos;
     - cambió el SKU ficticio de los ejemplos por entradas reales del catálogo.
 - **Intervención del autor:** tomó las decisiones de arriba. No hubo retoque a mano.
+
+### Sistema de diseño (DIS-05)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y las skills de terceros `brainstorming` y `frontend-design`.
+- **Prompt del autor:** "Vamos con DIS-05", con el encargo de hacer la v1 antes del focus group.
+- **Decisiones del autor** (la IA preguntó o propuso y el autor respondió):
+  1. La IA señaló que la clase M20 pide un solo acento y una sola tipografía, y que el moodboard propone 5 colores y 2 tipografías. El autor aclaró que lo de la clase era un ejemplo, así que se mantuvo la propuesta del moodboard.
+  2. El sistema no se muestra en el focus group: solo se entrega `DESIGN.md`, y el focus group sigue con el prototipo en baja fidelidad.
+  3. Enfoque A: escribir `DESIGN.md` con `frontend-design`, con el bloque CSS para shadcn, en vez de partir de un preset de shadcn/create.
+- **Contexto que usó la IA:** `docs/MOODBOARD.md`, `docs/diseno/wireframes/` (README e `index.html`), `docs/diseno/textos-interfaz.md`, `SPEC.md` (sección 5) y los resúmenes de las clases M19 y M20.
+- **Qué generó la IA:** `DESIGN.md` (principios, color con contraste medido, tipografía, forma y espacio, íconos, movimiento, reglas por componente, qué no se hace y el bloque para `globals.css`) y el diseño corto.
+- **Iteraciones:**
+  - La IA midió el contraste de la paleta del moodboard. Mostaza sobre papel (2,08:1) y tomate sobre papel (4,07:1) no alcanzan AA para texto, así que mostaza quedó solo como fondo suave y se agregó un tomate oscuro (`#A8432F`, 5,59:1) para el texto. El borde de los campos se oscureció a `#7F8B82` (3,32:1) para cumplir el mínimo de 3:1 de los controles.
+  - La skill `frontend-design` advierte que el fondo crema con títulos serif y acento terracota es un patrón típico de páginas generadas con IA. Como la paleta viene del moodboard aprobado, se mantuvo, pero el acento es hierba y no tomate, Fraunces se usa suave y solo en títulos y nombres de platos, y la etiqueta de destino es el único elemento con color fuerte.
+  - La primera versión del bloque CSS definía `--font-sans: var(--font-sans)`, una referencia circular. Se corrigió con variables propias para cada fuente (`--font-atkinson` y `--font-fraunces`).
+  - Un script volvió a calcular los 14 pares de la tabla de contraste y coincidieron con lo escrito. Se confirmó que Fraunces (con el eje `SOFT`) y Atkinson Hyperlegible Next están en Google Fonts.
+- **Intervención del autor:** tomó las decisiones de arriba y aprobó el diseño corto. No hubo retoque a mano.
