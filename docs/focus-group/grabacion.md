@@ -9,7 +9,7 @@ El enunciado pide un **archivo de video de 7 minutos como máximo**, donde **"de
 - **Computador:** el prototipo abierto, el navegador en pantalla completa (F11) y el zoom al 125 % para que se lea en el video.
 - **Cargadores** y espacio libre en ambos celulares: una hora de video en 1080p ocupa varios GB.
 
-## El día antes
+## Antes de que lleguen (en la tarde)
 
 - [ ] Abrir el [prototipo publicado](https://claude.ai/artifact/EUgkGccgu8Vu2SvwbNuqXu) en el computador de la sesión y revisar que cargan la letra y los dibujos. Necesita internet.
 - [ ] Confirmar que las 3 personas recibieron el [mensaje](mensaje-participantes.md) y pueden abrir el enlace.
