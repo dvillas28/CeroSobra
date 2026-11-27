@@ -1,13 +1,13 @@
 # Mensaje para participantes
 
-Para enviar por WhatsApp o correo el viernes 27 o el sábado 28. Completa la hora y el lugar.
+Para enviar por WhatsApp o correo el viernes 27, antes de la sesión. Hora y lugar completados (FG-01).
 
 ---
 
 ¡Hola! Gracias por ayudarme con el focus group 🙌
 
-📅 **Domingo 29 de noviembre, [hora]**
-📍 **[lugar]**
+📅 **Hoy, viernes 27 de noviembre, a las 19:00**
+📍 **En mi casa**
 ⏱️ Dura unos 40 minutos.
 
 Vamos a conversar sobre una app que estoy diseñando para un ramo: arma el menú de la semana de tu casa y la lista de compras, y te dice para qué comida es cada producto, para no comprar cosas que después nadie usa.
