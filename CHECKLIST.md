@@ -27,7 +27,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | DIS-02 | Diagrama de flujo de pantallas con IA | ✅ | `docs/diseno/flujo-pantallas/` (Mermaid + SVG, generado con `show-me` y revisado por el autor) | 2026-11-25 |
 | DIS-03 | Diagrama de organización de la app | ✅ | `docs/diseno/organizacion/`: modelo de datos (va en el PDF) y arquitectura (opcional), generados con `show-me` | 2026-11-25 |
 | DIS-04 | Moodboard | ✅ | `docs/MOODBOARD.md` con 8 referencias de planificadores de comida y `docs/diseno/moodboard/` (tablero HTML + PNG para el PDF), reunido y generado con IA; evidencia en `docs/evidencia-ia.md` | 2026-11-25 |
-| DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
+| DIS-05 | Sistema de diseño `DESIGN.md` | ✅ | `DESIGN.md` v1 (paleta y tipografía del moodboard con contraste AA medido, reglas por componente y bloque CSS para shadcn), escrito con `frontend-design` y aprobado por el autor; registro en `docs/evidencia-ia.md`. Se revisa en FG-04 | 2026-11-27 |
 | DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
 | DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
 | DIS-08 | Plan de construcción | ⬜ | | |
@@ -37,7 +37,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build, reglas de diseño) | 2026-11-24 |
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build; reglas de diseño completadas con DIS-05) | 2026-11-24 |
 | AGT-04 | `docs/evidencia-ia.md` | ✅ | `docs/evidencia-ia.md` creado con la entrada de DIS-02; se completa con cada pieza (DIS-03, DIS-04, DIS-06). Sin skill `evidencia-ia` por decisión del autor | 2026-11-25 |
 | AGT-05 | Skill `catalogo-sku-jumbo` | ✅ | `.agents/skills/catalogo-sku-jumbo/SKILL.md`, alineada con `data/catalog.json` y `scripts/catalog/`; skill adicional escrita con IA (el mínimo de 2 propias lo cubre AGT-02, confirmado por el profesor); registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
 | AGT-06 | Skill `enlace-carrito-jumbo` | ✅ | `.agents/skills/enlace-carrito-jumbo/SKILL.md` (cálculo de envases y granel, formato del enlace, 7 casos con carrito de invitado); skill adicional escrita con IA; registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |

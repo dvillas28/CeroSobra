@@ -84,7 +84,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | J1 · mar 24 nov | INV-01, INV-02 | AGT-01, AGT-02, PLN-01, GH-01 (adelantada), GH-02, AGT-03 (borrador), INV-03 (adelantada) |
 | J2 · mié 25 nov | DIS-01 | FG-00, FG-01, DIS-02, DIS-03, AGT-04, DIS-04 y DIS-06 (adelantadas) |
 | J3 · jue 26 nov | FG-02 (adelantada; material listo, logística pendiente), CAT-01 (adelantada) ✅ | DIS-07 (adelantada) ✅, AGT-05 y AGT-06 (adelantadas) ✅ |
-| J4 · vie 27 nov | FG-01 *(2) — fijar hora y lugar y confirmar a las 3 personas; DIS-05 (adelantada) — `DESIGN.md` v1 a partir del moodboard y los wireframes | — |
+| J4 · vie 27 nov | FG-01 *(2) — fijar hora y lugar y confirmar a las 3 personas; DIS-05 (adelantada) ✅ — `DESIGN.md` v1 a partir del moodboard y los wireframes | — |
 | J5 · sáb 28 nov | FG-02 — completar hora y lugar en `docs/focus-group/mensaje-participantes.md` y enviarlo | APP-01 (base adelantada) — Next.js + shadcn con lint y build, sin `DESIGN.md`; resolver los TODO de AGT-03 que dependen del proyecto |
 | J6 · dom 29 nov | FG-03 (prueba de grabación de 1 minuto al comenzar, según `docs/focus-group/grabacion.md`) | — |
 | J7 · lun 30 nov | FG-04 | — (holgura) |
