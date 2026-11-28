@@ -44,3 +44,22 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 3 | Celular sin scroll horizontal | Cambiar a iPhone SE | El contenido cabe a lo ancho | ✅ Sin desborde |
 | 4 | Errores en la consola | Recargar y revisar la consola y la red | Sin errores; todas las peticiones con 200 | ✅ Solo el aviso de HMR conectado |
 | 5 | Catálogo en su nueva ruta | `node scripts/catalog/coverage.mjs` desde la raíz | Lee `web/data/catalog.json` y entrega la cobertura | ✅ |
+
+## 2026-11-28 · Sistema de diseño aplicado a la app (APP-01, cierre)
+
+- **Qué se probó:** una ruta temporal (`/design-check`, borrada después de la prueba) con un título de sección, un nombre de plato, los cuatro botones y una etiqueta de destino, más la página inicial. Se usó el navegador de vista previa en computador (1280 × 800) y en celular (375 × 667), y se leyeron los estilos calculados.
+- **Lint, typecheck y build:** sin errores ni advertencias del proyecto, ejecutados desde `web/`.
+
+| # | Caso | Pasos | Resultado esperado (`DESIGN.md`) | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Fondo y texto | Leer `body` | Papel `#FAF7F0` y tinta `#1F2A24`, Atkinson Hyperlegible Next | ✅ `rgb(250,247,240)` y `rgb(31,42,36)`, Atkinson cargada |
+| 2 | Botón principal | Leer "Armar carrito en Jumbo" | Hierba `#3E7C59`, texto papel en 700, 44 px de alto, radio 8 px | ✅ |
+| 3 | Botón secundario | Leer "Cambiar plato" | Hoja `#FFFDF8`, borde de campo `#7F8B82`, texto tinta | ✅ |
+| 4 | Enlace | Leer "Ver ficha" | Texto hierba oscura `#2F6347` subrayado, sin fondo | ✅ |
+| 5 | Destructivo | Leer "Quitar persona" | Hoja, borde y texto tomate oscuro `#A8432F` | ✅ |
+| 6 | Foco visible | Enfocar el botón principal con teclado | Anillo de 2 px en hierba con 2 px de separación | ✅ `0 0 0 2px` papel + `0 0 0 4px` hierba |
+| 7 | Etiqueta de destino | Leer "lun cena" | Fondo brote `#E4EFE7`, texto hierba oscura, radio 4 px | ✅ |
+| 8 | Títulos y platos | Leer `h2` y `.text-dish` | Fraunces con `SOFT 50`; 24 px y 20 px | ✅ |
+| 9 | Título de pantalla en celular | Página inicial a 375 px | Fraunces 600, 28/34 px; margen lateral de 16 px; sin scroll horizontal | ✅ |
+| 10 | Título de pantalla en computador | Página inicial a 1280 px | 32/38 px; margen lateral de 32 px; ancho máximo de 1120 px | ✅ |
+| 11 | Consola | Revisar la consola y la red | Sin errores; todas las peticiones con 200 | ✅ |

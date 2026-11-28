@@ -88,7 +88,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | J5 · sáb 28 nov | FG-04 (adelantada) ✅ — reporte y `SPEC.md` v2 | APP-01 (base adelantada) — Next.js + shadcn con lint y build, sin `DESIGN.md`; resolver los TODO de AGT-03 que dependen del proyecto |
 | J6 · dom 29 nov | — (holgura) | — |
 | J7 · lun 30 nov | — (holgura) | — |
-| J8 · mar 1 dic | APP-01 — aplicar `DESIGN.md` y cerrar | DIS-08 *(7), AGT-03 *(2) |
+| J8 · mar 1 dic | APP-01 ✅ (cerrada en J5) | DIS-08 *(7), AGT-03 *(2) |
 | J9 · mié 2 dic | APP-02 | — |
 | J10 · jue 3 dic | APP-03, DB-01 | — |
 | J11 · vie 4 dic | APP-04, VC-01 | APP-05 |
@@ -103,6 +103,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Revisión J3, continuación (2026-11-26):** CAT-01 se cerró en J3 (PR #11). AGT-05 y AGT-06 también se cerraron en J3 (PR #12). **Decisión del autor:** el profesor confirmó que las skills del proyecto 2 cuentan como propias, así que `autocommitear` y `revision-planificacion` (AGT-02) cubren el mínimo de 2 y estas dos quedan como skills adicionales escritas con IA. La base de APP-01 (sin `DESIGN.md`) se adelanta a J5; APP-01 se cierra en J8 al aplicar el sistema de diseño, así que su dependencia de DIS-05 y DIS-08 no cambia. J7 queda con FG-04 y holgura. **Decisión del autor:** DIS-05 se adelanta a J4 como `DESIGN.md` v1, antes del focus group; los ajustes que salgan del focus group se aplican junto con FG-04 en J7. Esto reemplaza lo dicho en el ajuste del 2026-11-24 ("el sistema de diseño pasa después del focus group").
 - **Revisión J4 (2026-11-27):** FG-01 cerrada con 3 personas confirmadas. **Decisión del autor:** el focus group se adelanta del dom 29 nov (J6) a hoy vie 27 nov (J4), 19:00, en su casa. FG-02 pasa a J4 (enviar el mensaje y la prueba de grabación antes de la sesión), FG-03 a J4 y FG-04 a J5. J6 y J7 quedan como holgura. APP-02 sigue en J9, así que nada más se mueve.
 - **Revisión J5 (2026-11-28):** FG-04 cerrada (PR #17). **Decisión del autor:** APP-01 deja de depender de DIS-08, porque crear el proyecto y aplicar `DESIGN.md` no usan ninguna decisión del plan de construcción. La dependencia pasa a APP-02, que es donde empiezan las decisiones abiertas de `SPEC.md` §10 (tablas, rutas, componentes y formato del JSON del menú). Las jornadas no cambian.
+- **Revisión J5, continuación (2026-11-28):** APP-01 se cerró completa en J5, con `DESIGN.md` aplicado. **Decisión del autor:** la app vive en `web/` y el catálogo pasó a `web/data/catalog.json`, para separar el código de la documentación. J8 queda con DIS-08 y AGT-03.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
