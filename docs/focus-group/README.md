@@ -23,3 +23,4 @@ Material para la sesión presencial del **viernes 27 de noviembre de 2026, 19:00
 
 - El video completo y el extracto de 7 minutos como máximo **no se suben al repositorio**: se entregan por Canvas.
 - Las notas de la hoja de la pauta, los comentarios que dejen en el artefacto y lo que se cambie en `SPEC.md` van al reporte de FG-04.
+- **Reporte:** [`reporte.md`](reporte.md) (FG-04, 2026-11-28).

@@ -13,6 +13,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Textos de interfaz (DIS-07) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Revisa Linear ¿en que podemos trabajar hoy?" y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-focus-group-kit-design.md` | [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) | 2026-11-26 |
 | Skills adicionales `catalogo-sku-jumbo` y `enlace-carrito-jumbo` (AGT-05 y AGT-06) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | Encargo de AGT-05 y AGT-06 y aprobación del diseño corto `docs/superpowers/specs/2026-11-26-jumbo-skills-design.md` | [`.agents/skills/catalogo-sku-jumbo/`](../.agents/skills/catalogo-sku-jumbo/SKILL.md) y [`.agents/skills/enlace-carrito-jumbo/`](../.agents/skills/enlace-carrito-jumbo/SKILL.md) | 2026-11-26 |
 | Sistema de diseño (DIS-05) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `frontend-design` | "Vamos con DIS-05" y aprobación del diseño corto `docs/superpowers/specs/2026-11-27-design-system-design.md` | [`DESIGN.md`](../DESIGN.md) | 2026-11-27 |
+| Reporte del focus group y `SPEC.md` v2 (FG-04) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Vamos con las tareas de Linear de hoy" y aprobación de la clasificación de observaciones y del diseño corto `docs/superpowers/specs/2026-11-28-fg-04-design.md` | [`docs/focus-group/reporte.md`](focus-group/reporte.md) y [`SPEC.md`](../SPEC.md) v2 | 2026-11-28 |
 
 ## Detalle
 
@@ -133,3 +134,15 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
   - La primera versión del bloque CSS definía `--font-sans: var(--font-sans)`, una referencia circular. Se corrigió con variables propias para cada fuente (`--font-atkinson` y `--font-fraunces`).
   - Un script volvió a calcular los 14 pares de la tabla de contraste y coincidieron con lo escrito. Se confirmó que Fraunces (con el eje `SOFT`) y Atkinson Hyperlegible Next están en Google Fonts.
 - **Intervención del autor:** tomó las decisiones de arriba y aprobó el diseño corto. No hubo retoque a mano.
+
+### Reporte del focus group y SPEC v2 (FG-04)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y la skill de terceros `brainstorming`.
+- **Prompt del autor:** "Vamos con las tareas de Linear de hoy".
+- **Contexto que usó la IA:** la hoja de notas de `docs/focus-group/pauta.md`, la transcripción de la sesión (fuera del repositorio), `SPEC.md` v1 (§9, dudas para el focus group) y la rúbrica del enunciado.
+- **Qué generó la IA:** `docs/focus-group/reporte.md`, los cambios de `SPEC.md` v2, los textos nuevos de `docs/diseno/textos-interfaz.md` y el diseño corto.
+- **Iteraciones:**
+  - La IA clasificó las 17 observaciones en cambios a la v1, cambios solo de texto y observaciones que quedan fuera. El autor aprobó la clasificación sin cambios.
+  - Al leer la transcripción, la IA encontró tres observaciones que no estaban en la hoja de notas (menú denso en el celular, compra el mismo día y compra dos veces por semana) y una respuesta sobre los permisos del enlace compartido. Las sumó al reporte.
+  - El reporte dice qué dudas de la v1 no se alcanzaron a probar y anota como limitación que el moderador explicó el alcance en vez de preguntar.
+- **Intervención del autor:** aprobó la clasificación y el diseño corto. No hubo retoque a mano.

@@ -1,8 +1,8 @@
 # SPEC — Carrito de supermercado con destino
 
-- **Versión:** v1 (brainstorming del 2026-11-24). Se actualiza después del focus group (FG-04).
+- **Versión:** v2 (2026-11-28), con los cambios del focus group (FG-04). La v1 salió del brainstorming del 2026-11-24.
 - **Proyecto:** Proyecto 3 IIC103G, individual. Entrega el 2026-12-06 a las 22:00.
-- **Fuentes:** [investigación del carrito de Jumbo](docs/investigacion/jumbo-carrito-por-url.md), [resumen del enunciado](docs/enunciado/Proyecto3_Enunciado_IIC103G_2026-2.resumen.md).
+- **Fuentes:** [investigación del carrito de Jumbo](docs/investigacion/jumbo-carrito-por-url.md), [resumen del enunciado](docs/enunciado/Proyecto3_Enunciado_IIC103G_2026-2.resumen.md), [reporte del focus group](docs/focus-group/reporte.md).
 
 ## 1. Intención
 
@@ -21,7 +21,7 @@ La app le quita esa incertidumbre: arma un menú semanal para su hogar, compra s
 - El carrito de Jumbo queda armado con un clic, en la sesión de la propia persona.
 - Cuando el plan cambia ("comí afuera"), lo comprado se reasigna en vez de perderse.
 
-**Criterio de éxito:** al terminar la semana queda muy poco en el refri o en la despensa sin haberse usado.
+**Criterio de éxito:** al terminar la semana queda muy poco en el refri o en la despensa sin haberse usado. Además, con el hogar ya configurado, armar la semana y llegar al carrito toma menos que llenar el carrito a mano en jumbo.cl (focus group, 24:15).
 
 **No objetivos**
 
@@ -100,9 +100,10 @@ La app le quita esa incertidumbre: arma un menú semanal para su hogar, compra s
 
 ### 5.3 Rutina y tiempo para cocinar
 
-- Grilla semanal de 14 comidas (almuerzo y cena × 7 días).
+- Grilla semanal de 14 comidas (almuerzo y cena × 7 días). Cada día muestra su fecha ("lun 30 nov"), no solo el nombre del día.
 - **Por persona:** qué comidas hace en casa (por ejemplo, "almuerzo lunes a viernes: no").
 - **Por hogar:** tiempo disponible en cada comida: **rápido** (hasta 20 min), **normal** (hasta 45 min) o **sin apuro**.
+- **Invitados por comida:** un número (0 por defecto) en cada comida de la semana, sin alias, edad ni restricciones. Cada invitado suma una porción normal (1,0×). Se fija al armar la semana y se puede cambiar durante ella; no queda en la rutina.
 - La rutina se configura una vez. Las excepciones se cubren con "comí afuera" (5.6).
 
 ### 5.4 Menú semanal
@@ -110,16 +111,18 @@ La app le quita esa incertidumbre: arma un menú semanal para su hogar, compra s
 1. El servidor le pide a la IA un menú para las comidas de la semana, entregándole: el catálogo (código, nombre, envase), las restricciones de las personas que comen en cada comida, el tiempo disponible de cada comida, el máximo de repeticiones y la indicación de preferir ingredientes que aprovechen envases completos.
 2. La IA devuelve JSON: por cada comida, un plato con nombre, tiempo estimado y lista de ingredientes (código de catálogo + cantidad para una porción base de 1,0×, **en la unidad de esa entrada del catálogo**: g, ml o unidad).
 3. El código **valida** (sección 6). Si falla, reintenta pidiendo corregir lo que no pasó.
-4. El código calcula las cantidades: cantidad por porción base × suma de los factores de quienes comen esa comida.
+4. El código calcula las cantidades: cantidad por porción base × (suma de los factores de quienes comen esa comida + número de invitados).
 5. Cada plato aceptado se guarda en el **recetario** del hogar.
 
 La persona puede **cambiar un plato**: la app ofrece primero platos del recetario que cumplan las reglas de esa comida y, si no hay o la persona lo pide, genera uno nuevo con la IA. Cada cambio recalcula la lista y los destinos.
 
 Los platos repetidos se permiten hasta el máximo configurado y se muestran como "mismo plato".
 
+**Repetir el menú de la semana pasada:** al armar una semana nueva, la persona puede partir del menú anterior en vez de pedir uno a la IA. Cada plato vuelve a la misma comida (lunes almuerzo → lunes almuerzo) y pasa por las reglas de la sección 6 con la rutina actual; si uno no las cumple, esa comida queda para cambiar el plato. Es el camino corto para la semana que se repite. Los platos pendientes entran primero, igual que en un menú nuevo.
+
 ### 5.5 Lista de compras y carrito
 
-- La lista agrupa por producto del catálogo. Cada producto muestra:
+- La lista agrupa por producto del catálogo, y los productos se ordenan en secciones según su **categoría** (5.8), para saber a qué pasillo ir. Cada producto muestra:
   - las comidas de destino ("Arroz 1 kg → lunes almuerzo, jueves cena");
   - la cantidad de envases, redondeada hacia arriba;
   - si sobra parte de un envase, el aviso "te sobrarán ~800 ml".
@@ -131,6 +134,7 @@ Los platos repetidos se permiten hasta el máximo configurado y se muestran como
   - el aviso "Revisa tu carrito: Jumbo puede marcar productos como no disponibles";
   - un enlace a la ficha de cada producto en Jumbo, que sirve de plan B si el carrito llega vacío.
 - Al generar el enlace, la app registra lo comprado para esa semana.
+- **"Imprimir lista":** la lista se puede imprimir o guardar como PDF (desde el navegador), agrupada por categoría y con la cantidad de envases, para comprar en cualquier tienda. No incluye SKU ni enlaces.
 
 ### 5.6 Seguimiento durante la semana
 
@@ -158,6 +162,7 @@ Los platos repetidos se permiten hasta el máximo configurado y se muestran como
 
 Por cada entrada:
 - ingrediente;
+- categoría (por ejemplo, abarrotes, frutas y verduras, carnes, lácteos), para agrupar la lista;
 - nombre del producto en Jumbo;
 - SKU;
 - URL de la ficha;
@@ -210,15 +215,17 @@ Si el plazo obliga a recortar, se construye en este orden, para que el recorrido
 - Alternativas por ingrediente cuando un producto no está disponible.
 - Reasignar porciones sobrantes cuando solo algunos comen afuera.
 - Recuperar la contraseña por correo (si el servicio de correo gratuito lo complica).
+- Marcar los feriados en la grilla de la semana (focus group, 07:40).
+- Recetas propias del hogar (focus group, 17:30).
 
-## 9. Dudas para llevar al focus group
+## 9. Lo que respondió el focus group
 
-- ¿Les sirve ver para qué comida es cada producto, o es ruido?
-- ¿Volverían a la app a mitad de semana para marcar "comí afuera"?
-- ¿Prefieren declarar la porción o calcularla con sus datos? ¿Darían peso y altura?
-- ¿Usarían "ya lo tengo" o preferirían registrar la despensa al principio?
-- ¿Compartirían el hogar por enlace con el resto de la casa? ¿Con qué permisos?
-- ¿El tiempo para cocinar en tres niveles calza con su semana?
+La sesión del 2026-11-27 respondió parte de las dudas de la v1. El detalle está en el [reporte](docs/focus-group/reporte.md).
+
+- **Para qué comida es cada producto:** no se cuestionó; pidieron agrupar la lista y poder imprimirla (5.5).
+- **Porción:** prefieren pocos datos; para los invitados basta un número (5.3).
+- **Enlace compartido:** sí, con un acceso controlado, como los permisos por defecto de 5.7.
+- **Siguen sin validar:** volver a mitad de semana para "comí afuera", "ya lo tengo" frente a la despensa y los tres tiempos para cocinar. Se prueban en APP-04.
 
 ## 10. Decisiones que quedan al constructor
 
