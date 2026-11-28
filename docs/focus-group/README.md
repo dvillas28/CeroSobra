@@ -9,6 +9,7 @@ Material para la sesión presencial del **viernes 27 de noviembre de 2026, 19:00
 | [`consentimiento.md`](consentimiento.md) | Texto para leer en voz alta al comenzar la grabación | Minuto 0 de la sesión |
 | [`propuesta.md`](propuesta.md) | La idea en una página: problema, para quién, qué hace y qué dudas hay | Al comienzo, después del consentimiento |
 | [`pauta.md`](pauta.md) | Temas y preguntas abiertas por pantalla, y una hoja para tomar notas | Durante la sesión |
+| [`extracto.md`](extracto.md) | Cortes propuestos para el extracto de 7 minutos como máximo | Después de la sesión, al editar el video |
 
 ## Datos de la sesión
 
