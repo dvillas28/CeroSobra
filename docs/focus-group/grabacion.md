@@ -11,19 +11,19 @@ El enunciado pide un **archivo de video de 7 minutos como máximo**, donde **"de
 
 ## Antes de que lleguen (en la tarde)
 
-- [ ] Abrir el [prototipo publicado](https://claude.ai/artifact/EUgkGccgu8Vu2SvwbNuqXu) en el computador de la sesión y revisar que cargan la letra y los dibujos. Necesita internet.
-- [ ] Confirmar que las 3 personas recibieron el [mensaje](mensaje-participantes.md) y pueden abrir el enlace.
-- [ ] Imprimir o tener en otra pantalla la [pauta](pauta.md) y el [consentimiento](consentimiento.md).
+- [x] Abrir el [prototipo publicado](https://claude.ai/artifact/EUgkGccgu8Vu2SvwbNuqXu) en el computador de la sesión y revisar que cargan la letra y los dibujos. Necesita internet.
+- [x] Confirmar que las 3 personas recibieron el [mensaje](mensaje-participantes.md) y pueden abrir el enlace.
+- [x] Imprimir o tener en otra pantalla la [pauta](pauta.md) y el [consentimiento](consentimiento.md).
 
 ## Antes de empezar (prueba de 1 minuto)
 
-- [ ] Ubicar la cámara y encuadrar: se ve la pantalla completa, no se ven caras.
-- [ ] Bajar el brillo de la pantalla si en el video se ve "quemada" (blanca y sin texto legible).
-- [ ] Silenciar las notificaciones del computador y de ambos celulares (modo "No molestar").
-- [ ] **Grabar 1 minuto de prueba:** cada persona dice una frase desde su asiento mientras alguien navega el prototipo.
-- [ ] Ver la prueba: ¿se escucha a las 3 personas? ¿se lee el título de la pantalla? Si no, acercar la cámara o el celular de audio y repetir.
-- [ ] Borrar la prueba y empezar a grabar en las dos fuentes.
-- [ ] Dar un **aplauso fuerte** al empezar: ayuda a sincronizar el video con el audio de respaldo si hay que juntarlos.
+- [x] Ubicar la cámara y encuadrar: se ve la pantalla completa, no se ven caras.
+- [x] Bajar el brillo de la pantalla si en el video se ve "quemada" (blanca y sin texto legible).
+- [x] Silenciar las notificaciones del computador y de ambos celulares (modo "No molestar").
+- [x] **Grabar 1 minuto de prueba:** cada persona dice una frase desde su asiento mientras alguien navega el prototipo.
+- [x] Ver la prueba: ¿se escucha a las 3 personas? ¿se lee el título de la pantalla? Si no, acercar la cámara o el celular de audio y repetir.
+- [x] Borrar la prueba y empezar a grabar en las dos fuentes.
+- [x] Dar un **aplauso fuerte** al empezar: ayuda a sincronizar el video con el audio de respaldo si hay que juntarlos.
 
 ## Durante la sesión
 
