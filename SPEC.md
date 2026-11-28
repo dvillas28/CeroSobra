@@ -131,7 +131,7 @@ Los platos repetidos se permiten hasta el máximo configurado y se muestran como
 - **Botón "Armar carrito en Jumbo":** genera `https://www.jumbo.cl/?sku=…&qty=…` con los productos no marcados.
 - Junto al botón, la app muestra siempre:
   - la lista exacta que envía;
-  - el aviso "Revisa tu carrito: Jumbo puede marcar productos como no disponibles";
+  - el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles";
   - un enlace a la ficha de cada producto en Jumbo, que sirve de plan B si el carrito llega vacío.
 - Al generar el enlace, la app registra lo comprado para esa semana.
 - **"Imprimir lista":** la lista se puede imprimir o guardar como PDF (desde el navegador), agrupada por categoría y con la cantidad de envases, para comprar en cualquier tienda. No incluye SKU ni enlaces.
@@ -173,7 +173,7 @@ Por cada entrada:
 - alternativas (extensión);
 - fecha de última verificación.
 
-Se verifica en la ficha de cada producto (no en el listado de búsqueda) antes de usarlo en la app. El catálogo todavía no existe (tarea CAT-01). *Decisión del agente:* la v1 apunta a ~80 entradas que cubran platos caseros comunes, y crece si hay tiempo; el menú solo puede ser tan variado como el catálogo.
+Se verifica en la ficha de cada producto (no en el listado de búsqueda) antes de usarlo en la app. El catálogo v1 está en `data/catalog.json` con 81 entradas verificadas (CAT-01, 2026-11-26) y crece si hay tiempo; el menú solo puede ser tan variado como el catálogo.
 
 ### 5.9 Orden de construcción
 

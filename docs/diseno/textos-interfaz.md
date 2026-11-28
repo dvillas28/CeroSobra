@@ -23,7 +23,7 @@
 | **Abre tu carrito en jumbo.cl. Precio y stock los ves allá.** | Lista de compras, bajo "Armar carrito en Jumbo" | Deja claro que la app no muestra precio ni stock |
 | **Ningún enlace muestra los datos del cuerpo ni permite editar personas, rutina o tu cuenta.** | Crear enlace | Es la regla 8 de `SPEC.md §6` |
 
-> `SPEC.md §5.5` dice "Jumbo puede **marcar productos como** no disponibles" y `AGENTS.md` dice "Jumbo puede **omitir** productos no disponibles". La app usa el texto de `AGENTS.md`. La diferencia se anota para corregir `SPEC.md` en FG-04, con permiso del autor.
+> `SPEC.md §5.5` decía "Jumbo puede **marcar productos como** no disponibles". Se corrigió en FG-04 (2026-11-28), con permiso del autor, para usar el mismo texto de `AGENTS.md`: "Jumbo puede **omitir** productos no disponibles".
 
 ## Navegación
 
