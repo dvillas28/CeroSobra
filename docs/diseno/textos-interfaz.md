@@ -1,6 +1,6 @@
 # Textos de interfaz (DIS-07)
 
-- **Versión:** v1, 2026-11-26. Se revisa después del focus group (FG-04) y cuando se elija el nombre de la app.
+- **Versión:** v2, 2026-11-28, con los cambios del [focus group](../focus-group/reporte.md) (FG-04). Se revisa de nuevo cuando se elija el nombre de la app.
 - **Fuentes:** [wireframes](wireframes/README.md) (DIS-06), [`SPEC.md`](../../SPEC.md) (secciones 5 y 7) y las reglas de [`AGENTS.md`](../../AGENTS.md).
 - **Uso:** es la referencia de los textos para el prototipo del focus group y para la app (APP-01 en adelante). Si la app necesita un texto que no está aquí, se agrega a este documento con las mismas reglas.
 
@@ -23,7 +23,7 @@
 | **Abre tu carrito en jumbo.cl. Precio y stock los ves allá.** | Lista de compras, bajo "Armar carrito en Jumbo" | Deja claro que la app no muestra precio ni stock |
 | **Ningún enlace muestra los datos del cuerpo ni permite editar personas, rutina o tu cuenta.** | Crear enlace | Es la regla 8 de `SPEC.md §6` |
 
-> `SPEC.md §5.5` dice "Jumbo puede **marcar productos como** no disponibles" y `AGENTS.md` dice "Jumbo puede **omitir** productos no disponibles". La app usa el texto de `AGENTS.md`. La diferencia se anota para corregir `SPEC.md` en FG-04, con permiso del autor.
+> `SPEC.md §5.5` decía "Jumbo puede **marcar productos como** no disponibles". Se corrigió en FG-04 (2026-11-28), con permiso del autor, para usar el mismo texto de `AGENTS.md`: "Jumbo puede **omitir** productos no disponibles".
 
 ## Navegación
 
@@ -57,16 +57,21 @@
 | Alergias | Maní · Frutos secos · Mariscos · Pescado · Huevo · Soya |
 | Alimentos que no come | Busca un ingrediente, ej.: champiñones |
 | Botones | **Quitar persona** · **Editar** · **Agregar persona** · **Calcular porción** · **Continuar a la rutina** |
+| Confirmación al agregar | Agregaste a Flo a tu casa. |
 | **Paso 2** · Título | ¿Quién come en casa cada día? |
 | Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Lo configuras una vez; si un día cambia el plan, usa "Comí afuera". |
 | Tiempo para cocinar | Toca el tiempo para cambiarlo: rápido (hasta 20 min), normal (hasta 45 min) o sin apuro. |
+| Comidas que cubre | Planificamos almuerzo y cena. El desayuno y la once no entran en la lista. |
+| Días | lun 30 nov · mar 1 dic · … (cada día con su fecha) |
 | Botones | **Volver a personas** · **Continuar al inicio de la semana** |
 | **Paso 3** · Título | ¿Desde qué día armamos la semana? |
 | Ayuda | El menú cubre 7 días desde la fecha que elijas. Las comidas que ya pasaron no se incluyen. |
-| Campos | Primer día · Máximo de veces que se repite un plato en la semana |
+| Campos | Primer día · Máximo de veces que se repite un plato en la semana · Invitados por comida |
+| Invitados | ¿Vienen invitados? Suma cuántos en cada comida. Cada uno cuenta como una porción normal. |
+| Repetir semana | Usa el menú de la semana pasada para no armarlo de nuevo. Los platos que no calcen con la rutina de esta semana quedan para cambiar. |
 | Resumen | Tu semana · lun 30 nov – dom 6 dic · 11 comidas en casa · 3 almuerzos sin nadie en casa · 1 plato pendiente de la semana pasada |
 | Cargando | Armando tu menú con lo que hay en el catálogo… |
-| Botones | **Volver a la rutina** · **Armar menú de la semana** |
+| Botones | **Volver a la rutina** · **Armar menú de la semana** · **Repetir el menú de la semana pasada** |
 | Confirmación | Tu menú está listo. Revísalo y cambia lo que no te guste. |
 
 ### 2. Mi semana
@@ -75,6 +80,7 @@
 |---|---|
 | Título | Mi semana |
 | Subtítulo | lun 30 nov – dom 6 dic · quedan 9 comidas |
+| Qué hacer hoy | Abre Mi semana antes de cocinar: te dice qué toca hoy y qué ingredientes usa. Si alguien come afuera, márcalo aquí y el plato no se pierde. |
 | Comida de hoy | Hoy · miércoles 2 · cena · Usa: spaghetti, carne molida, salsa de tomate, cebolla. Todo ya está en casa. |
 | Plato pendiente | **Charquicán** quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el viernes 4 en la cena. |
 | Secciones | Lo que queda de la semana · Compra de la semana · En casa · Resto de la casa |
@@ -102,7 +108,7 @@
 | Título | Cambiar plato |
 | Subtítulo | Jueves 3, cena · hoy está: **Zapallitos italianos rellenos** |
 | Reglas de la comida | normal · hasta 45 min · comen Cami, Seba, Flo · sin lactosa (Cami) · sin champiñones (Flo) |
-| Sección | Del recetario de tu hogar |
+| Sección | Del recetario de tu hogar · 36 platos (el número real del recetario) |
 | Detalle de cada plato | 40 min · ya está 1 vez en el menú (máx. 2) · Aprovecha: papas y arvejas que te sobran · Hay que comprar: porotos, tallarines |
 | Plato con IA | ¿Ninguno te convence? La IA propone un plato nuevo con ingredientes del catálogo que cumpla las reglas de esta comida. |
 | Cargando | Buscando un plato que cumpla las reglas de esta comida… |
@@ -117,6 +123,7 @@
 | Título | Lista de compras |
 | Ayuda | Cada producto dice para qué comida es. Marca lo que ya tienes y no irá al carrito. |
 | Secciones | Para comprar · Básicos de la despensa · Ya en casa por un plato pendiente |
+| Categorías dentro de "Para comprar" | Abarrotes · Frutas y verduras · Carnes y pescados · Lácteos y huevos · Congelados (ejemplo; los nombres salen del campo `category` del catálogo en APP-03) |
 | Básicos | Vienen marcados como "ya lo tengo". Desmárcalos si se te acabaron. |
 | Pendiente | Charquicán (vie 4, cena): zapallo camote, choclo y posta para cocer. Se descontaron solos. |
 | Producto | Arroz grado 2 · 1 kg · → lun cena, mar cena, jue almuerzo · ×1 · Te sobrarán ~350 g |
@@ -125,6 +132,8 @@
 | Resumen | 13 productos van al carrito · 5 marcados como "ya lo tengo" |
 | Ayuda de sobrantes | "Te sobrarán" es lo que queda del envase después del menú. El menú intenta usar envases completos. |
 | Botón | **Armar carrito en Jumbo** |
+| Enlace secundario | Imprimir lista |
+| Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
 | Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
 
 ### 6. Carrito listo
@@ -203,6 +212,18 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Contraseña corta | Usa una contraseña de al menos 8 caracteres. | — |
 | Inicio de sesión fallido | El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo. | **Iniciar sesión** |
 | Error inesperado | Algo falló y no guardamos el cambio. Vuelve a intentarlo en un momento. | **Reintentar** |
+
+## Cambios después del focus group (v2)
+
+Salen del [reporte del focus group](../focus-group/reporte.md). No se aplican al prototipo, que queda como evidencia de lo que vio el grupo; se usan en la app.
+
+1. **Confirmación al agregar a una persona**, porque el grupo no sabía si había quedado sumada (05:28).
+2. **"Planificamos almuerzo y cena"** en la rutina, porque preguntaron por el desayuno y los líquidos (06:57, 09:38).
+3. **Fecha en cada día** de la grilla (07:40).
+4. **Invitados por comida** y **"Repetir el menú de la semana pasada"** en el paso 3 (08:38, 09:43).
+5. **"Qué hacer hoy"** en Mi semana, porque el uso día a día no quedó claro (15:08).
+6. **Cantidad de platos del recetario** en Cambiar plato, porque creían que había pocos (19:45).
+7. **Categorías e "Imprimir lista"** en la lista de compras (28:02, 28:17). "Imprimir lista" es un enlace secundario, porque el botón principal de la pantalla sigue siendo "Armar carrito en Jumbo".
 
 ## Cambios aplicados al prototipo
 
