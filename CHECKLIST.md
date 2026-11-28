@@ -56,13 +56,14 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| APP-01 | Proyecto Next.js + shadcn | ⬜ | | |
+| APP-01 | Proyecto Next.js + shadcn | ✅ | Proyecto en `web/`: Next.js 16 + shadcn (`base-nova`, Base UI, `lucide-react`) y Tailwind v4. `DESIGN.md` aplicado: tokens de color y radio en `web/app/globals.css`, Fraunces y Atkinson Hyperlegible Next con `next/font`, escala tipográfica y variantes de `Button`; solo tema claro. Lint, typecheck y build sin errores; pruebas en `docs/PRUEBAS.md`. El catálogo pasó a `web/data/catalog.json` y `AGENTS.md` tiene la estructura y los comandos | 2026-11-28 |
 | APP-02 | Datos del hogar y menú semanal con IA | ⬜ | | |
 | APP-03 | Lista de compras y enlace al carrito de Jumbo | ⬜ | | |
 | APP-04 | Responsive y prueba con una persona real | ⬜ | | |
 | APP-05 | Instrucciones de instalación y ejecución | ⬜ | | |
 | DB-01 | Base de datos conectada | ⬜ | | |
 | VC-01 | Despliegue en Vercel | ⬜ | | |
+| APP-06 | Modo oscuro (P3, si sobra tiempo) | ⬜ | | |
 
 ## Entrega
 

@@ -97,6 +97,7 @@ Fraunces se usa con `SOFT` en 50 y peso 500 o 600, para que se lea cálida y no 
 | `body` | 16 / 24 px | Atkinson 400 | Texto, campos y botones (botones en 700) |
 | `small` | 14 / 20 px | Atkinson 400 o 700 | Etiquetas, envase, tiempo, ayudas bajo un campo |
 
+- En el código, la escala está en `web/app/globals.css` como utilidades `text-display`, `text-title`, `text-dish` y `text-body-lg`; `body` y `small` son `text-base` y `text-sm` de Tailwind. Los `h1`, `h2` y `h3` usan Fraunces por defecto.
 - El tamaño mínimo es 14 px y solo para texto de apoyo. Nada que haya que leer para decidir va bajo 16 px.
 - Las cantidades ("2 envases", "~800 ml") usan cifras tabulares (`font-variant-numeric: tabular-nums`) para que se alineen en la lista.
 - No se usan mayúsculas sostenidas en etiquetas ni se destaca una sola palabra de un título con otro color o en cursiva.
@@ -172,7 +173,7 @@ Cada componente parte del de shadcn indicado y cambia solo lo que dice aquí. Lo
 | Principal (`default`) | Fondo hierba, texto papel en Atkinson 700, alto 44 px, radio md | "Armar carrito en Jumbo", "Armar menú de la semana" |
 | Secundario (`outline`) | Fondo hoja, borde de campo, texto tinta; hover en brote | "Cambiar plato", "Comí afuera", "Agregar persona" |
 | Enlace (`link`) | Texto hierba oscura subrayado, sin fondo | "Ver ficha", "Calcular la porción con sus datos (opcional)" |
-| Destructivo (`destructive`) | Fondo hoja, borde y texto tomate oscuro; siempre pide confirmación | "Revocar enlace", "Quitar persona" |
+| Destructivo (`destructive`) | Fondo hoja, borde y texto tomate oscuro; hover en tomate suave; siempre pide confirmación | "Revocar enlace", "Quitar persona" |
 
 - Un solo botón principal por pantalla (principio 3).
 - El texto nombra la acción (verbo + objeto). Un botón con ícono solo lleva `aria-label`.

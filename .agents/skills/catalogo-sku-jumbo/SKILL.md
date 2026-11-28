@@ -1,11 +1,11 @@
 ---
 name: catalogo-sku-jumbo
-description: Agrega, vuelve a verificar o retira entradas del catálogo curado de Jumbo (data/catalog.json) con los scripts de scripts/catalog/, leyendo cada SKU desde el JSON-LD de la ficha del producto y probando el enlace con carrito de invitado, nunca con credenciales, Playwright ni la API privada. Usar cuando se pida agregar un producto o ingrediente al catálogo, volver a verificarlo antes de una entrega o investigar un carrito de Jumbo que llegó vacío.
+description: Agrega, vuelve a verificar o retira entradas del catálogo curado de Jumbo (web/data/catalog.json) con los scripts de scripts/catalog/, leyendo cada SKU desde el JSON-LD de la ficha del producto y probando el enlace con carrito de invitado, nunca con credenciales, Playwright ni la API privada. Usar cuando se pida agregar un producto o ingrediente al catálogo, volver a verificarlo antes de una entrega o investigar un carrito de Jumbo que llegó vacío.
 ---
 
 # Catálogo curado de SKU de Jumbo
 
-Procedimiento para mantener `data/catalog.json`, del que salen todos los SKU de la app. Cada SKU se confirma en la ficha del producto y en un carrito de invitado, porque **un solo SKU inexistente deja vacío el carrito completo** de todos los usuarios (`docs/investigacion/jumbo-carrito-por-url.md`, §1.3 bis).
+Procedimiento para mantener `web/data/catalog.json`, del que salen todos los SKU de la app. Cada SKU se confirma en la ficha del producto y en un carrito de invitado, porque **un solo SKU inexistente deja vacío el carrito completo** de todos los usuarios (`docs/investigacion/jumbo-carrito-por-url.md`, §1.3 bis).
 
 ## Cuándo usarla
 
@@ -18,7 +18,7 @@ No usarla para armar el enlace al carrito (para eso está `enlace-carrito-jumbo`
 
 ## Campos de cada entrada
 
-`data/catalog.json` es un arreglo de entradas con estos campos (`SPEC.md` §5.8 y `docs/superpowers/specs/2026-11-26-catalog-v1-design.md`):
+`web/data/catalog.json` es un arreglo de entradas con estos campos (`SPEC.md` §5.8 y `docs/superpowers/specs/2026-11-26-catalog-v1-design.md`):
 
 | Campo | Qué contiene | De dónde sale |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Scripts de Node sin dependencias en `scripts/catalog/`. Todos hacen **una petici
 ### 1. Fijar el alcance
 
 - ¿Se agregan entradas, se vuelve a verificar el catálogo o se investiga un carrito vacío?
-- Leer `data/catalog.json` y `docs/catalogo/platos-base.md` para no duplicar un `code`, un ingrediente o un SKU.
+- Leer `web/data/catalog.json` y `docs/catalogo/platos-base.md` para no duplicar un `code`, un ingrediente o un SKU.
 
 ### 2. Elegir el producto (solo entradas nuevas)
 
@@ -77,7 +77,7 @@ Scripts de Node sin dependencias en `scripts/catalog/`. Todos hacen **una petici
 
 ### 3. Agregar la entrada
 
-- Escribir la entrada en `data/catalog.json` con `code`, `ingredient`, `url`, `packageSize`, `unit`, `tags`, `perishable`, `staple` y `alternatives: []`.
+- Escribir la entrada en `web/data/catalog.json` con `code`, `ingredient`, `url`, `packageSize`, `unit`, `tags`, `perishable`, `staple` y `alternatives: []`.
 - Dejar `sku` y `productName` en `null`, para que salgan de la ficha, y no escribir `verifiedAt`.
 - Completar `tags` con los ingredientes y advertencias de la ficha. Si la ficha no los trae, anotarlo en el resumen en vez de suponer que el producto no tiene alérgenos.
 

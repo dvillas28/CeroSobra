@@ -18,7 +18,7 @@ No usarla para agregar o verificar productos del catálogo (para eso está `cata
 
 ## Datos de entrada
 
-- **Catálogo curado** (`data/catalog.json`): por cada entrada, `code`, `sku`, `productName`, `url`, `packageSize`, `unit` (`g`, `ml` o `unit`), `staple` y `verifiedAt`. Los campos completos están en la skill `catalogo-sku-jumbo`.
+- **Catálogo curado** (`web/data/catalog.json`): por cada entrada, `code`, `sku`, `productName`, `url`, `packageSize`, `unit` (`g`, `ml` o `unit`), `staple` y `verifiedAt`. Los campos completos están en la skill `catalogo-sku-jumbo`.
 - **Ingredientes del menú:** por cada comida, `code` del catálogo y cantidad por porción base (1,0×), en la unidad de esa entrada del catálogo.
 - **Factores de porción** de quienes comen cada comida.
 - **Lo que ya hay:** productos marcados "ya lo tengo" (los que tienen `staple: true` vienen marcados) y lo que hay en casa en la semana activa (§5.6).
@@ -40,7 +40,7 @@ https://www.jumbo.cl/?sku=<SKU1>,<SKU2>,…&qty=<CANT1>,<CANT2>,…
 
 - `sku` y `qty` tienen el mismo largo y el mismo orden: la cantidad *i* corresponde al SKU *i*.
 - Un SKU aparece una sola vez; si dos comidas usan el mismo producto, se suman antes (regla 2).
-- Solo SKU de entradas de `data/catalog.json` con `sku` y `verifiedAt`. Un SKU que no esté en el catálogo detiene la generación con un error; nunca se omite en silencio ni se reemplaza por otro.
+- Solo SKU de entradas de `web/data/catalog.json` con `sku` y `verifiedAt`. Un SKU que no esté en el catálogo detiene la generación con un error; nunca se omite en silencio ni se reemplaza por otro.
 - Cantidades enteras mayores que 0, sin decimales ni espacios.
 - Sin `seller` ni `action`: no se sabe qué hacen y no se necesitan.
 - **Un solo SKU inexistente deja vacío todo el carrito** (`docs/investigacion/jumbo-carrito-por-url.md`, §1.3 bis). Por eso la validación de los SKU contra el catálogo es obligatoria y no un detalle.

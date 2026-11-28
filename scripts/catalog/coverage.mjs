@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Checks that docs/catalogo/platos-base.md and data/catalog.json cover each other,
+// Checks that docs/catalogo/platos-base.md and web/data/catalog.json cover each other,
 // and counts how many base dishes fit each restriction of the closed list (SPEC.md §5.2).
 // Usage: node scripts/catalog/coverage.mjs
 
 import { readFile } from "node:fs/promises";
 
 const root = new URL("../../", import.meta.url);
-const catalog = JSON.parse(await readFile(new URL("data/catalog.json", root), "utf8"));
+const catalog = JSON.parse(await readFile(new URL("web/data/catalog.json", root), "utf8"));
 const md = await readFile(new URL("docs/catalogo/platos-base.md", root), "utf8");
 
 const byCode = new Map(catalog.map((e) => [e.code, e]));
