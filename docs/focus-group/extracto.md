@@ -36,10 +36,12 @@ Si un corte queda mal o quieres cambiar alguno, estos caben en el margen:
 
 En **07:00**, **07:20** y **10:47** el moderador nombra a un participante o dice su parentesco. Ninguno de los cortes de arriba los incluye. Si mueves un borde, revisa que no entren. El consentimiento promete que no se van a escuchar sus nombres.
 
-## Cómo armarlo en Canva
+## Cómo se armó
 
-1. Sube el video completo y arrastra el clip a la línea de tiempo una vez por corte (10 veces).
-2. En cada clip, recorta el inicio y el final a los minutos de la tabla. Los minutos de la transcripción pueden correrse 1 o 2 segundos: escucha cada borde y corta entre frases.
-3. Revisa que la duración total en la línea de tiempo sea 7:00 o menos.
-4. Descarga en MP4 con el nombre `focus-group-extracto.mp4`.
-5. Ve el extracto completo con audífonos: se tiene que escuchar a las personas y leer la pantalla.
+Canva no aceptó la grabación completa (2,26 GB en HEVC), así que el extracto se armó en el computador con `ffmpeg`, sin subir el video a ningún servicio:
+
+1. Se cortaron los 10 tramos de la tabla, se unieron en orden y se convirtieron a H.264 (`-preset veryfast -crf 23`) con audio AAC.
+2. Resultado: `docs/focus-group/privado/focus-group.mp4`, de 6:20 y 73 MB, en 1080p.
+3. El autor lo vio completo y lo aprobó el 2026-11-27: se escucha a las personas, se lee la pantalla y no se escucha ningún nombre.
+
+Si hay que mover un borde, se cambia el minuto en la tabla y se vuelve a generar con el mismo método.
