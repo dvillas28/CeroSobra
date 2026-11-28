@@ -63,6 +63,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | APP-05 | Instrucciones de instalación y ejecución | ⬜ | | |
 | DB-01 | Base de datos conectada | ⬜ | | |
 | VC-01 | Despliegue en Vercel | ⬜ | | |
+| APP-06 | Modo oscuro (P3, si sobra tiempo) | ⬜ | | |
 
 ## Entrega
 
