@@ -2,6 +2,8 @@
 
 Fuente de verdad del **avance**. Una tarea se marca como completada solo con evidencia verificable (commit, archivo, enlace o resultado). El plan, las fechas y las dependencias están en [`PLANIFICACION.md`](PLANIFICACION.md).
 
+Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.app/daniel-villasenor/project/p3-iic103g-4a9d9a9d8ffa), con el mismo ID al inicio del título. La skill `revision-planificacion` mantiene Linear al día con este archivo. Si no coinciden, manda este archivo.
+
 **Estados:** ✅ completada · 🟡 iniciada · ⬜ no iniciada · ⛔ bloqueada
 
 ## Preparación
@@ -15,39 +17,40 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 | AGT-02 | Skills propias `autocommitear` y `revision-planificacion` | ✅ | commits `20ff323` y `866fd2a` | 2026-11-24 |
 | PLN-01 | Crear `PLANIFICACION.md` y `CHECKLIST.md` | ✅ | commit `0329669` | 2026-11-24 |
 | GH-01 | Dar acceso al repo a `naquiroz`, `edipizarro` y `olguitab` | ✅ | Invitaciones de colaborador enviadas a los 3 (Settings → Collaborators, pendientes de aceptar; se verifica en ENT-03) | 2026-11-24 |
+| GH-02 | Estrategia de ramas, rama `dev` y rulesets de GitHub | ✅ | Sección Git de `AGENTS.md` (commit `d6decaa`); rama `dev` en `origin`; rulesets `main` (solo merge commit) y `dev` (solo squash, bypass admin) activos; rebase desactivado | 2026-11-24 |
 
 ## Diseño
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
 | DIS-01 | Brainstorming y `SPEC.md` v1 | ✅ | `SPEC.md` aprobado por el autor tras brainstorming y revisión de un agente constructor | 2026-11-24 |
-| DIS-02 | Diagrama de flujo de pantallas con IA | ⬜ | | |
-| DIS-03 | Diagrama de organización de la app | ⬜ | | |
-| DIS-04 | Moodboard | ⬜ | | |
-| DIS-05 | Sistema de diseño `DESIGN.md` | ⬜ | | |
-| DIS-06 | Wireframes computador y celular | ⬜ | | |
-| DIS-07 | Textos de interfaz | ⬜ | | |
+| DIS-02 | Diagrama de flujo de pantallas con IA | ✅ | `docs/diseno/flujo-pantallas/` (Mermaid + SVG, generado con `show-me` y revisado por el autor) | 2026-11-25 |
+| DIS-03 | Diagrama de organización de la app | ✅ | `docs/diseno/organizacion/`: modelo de datos (va en el PDF) y arquitectura (opcional), generados con `show-me` | 2026-11-25 |
+| DIS-04 | Moodboard | ✅ | `docs/MOODBOARD.md` con 8 referencias de planificadores de comida y `docs/diseno/moodboard/` (tablero HTML + PNG para el PDF), reunido y generado con IA; evidencia en `docs/evidencia-ia.md` | 2026-11-25 |
+| DIS-05 | Sistema de diseño `DESIGN.md` | ✅ | `DESIGN.md` v1 (paleta y tipografía del moodboard con contraste AA medido, reglas por componente y bloque CSS para shadcn), escrito con `frontend-design` y aprobado por el autor; registro en `docs/evidencia-ia.md`. Se revisa en FG-04 | 2026-11-27 |
+| DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
+| DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
 | DIS-08 | Plan de construcción | ⬜ | | |
-| CAT-01 | Catálogo curado v1 con SKU verificados | ⬜ | | |
+| CAT-01 | Catálogo curado v1 con SKU verificados | ✅ | `data/catalog.json` (81 entradas verificadas en su ficha), `docs/catalogo/platos-base.md` (36 platos) y `scripts/catalog/` (search, verify, coverage); probado con carrito de invitado (81/81 productos; granel `qty=1` = un tramo) en `docs/PRUEBAS.md`. PR #11, commit `c1868aa` | 2026-11-26 |
 
 ## Preparación del agente
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura, comandos de lint/build, diseño, datos y Jumbo, tareas y skills) | 2026-11-24 |
-| AGT-04 | Skill `evidencia-ia` y `docs/evidencia-ia.md` | ⬜ | | |
-| AGT-05 | Skill `catalogo-sku-jumbo` | ⬜ | | |
-| AGT-06 | Skill `enlace-carrito-jumbo` | ⬜ | | |
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build; reglas de diseño completadas con DIS-05) | 2026-11-24 |
+| AGT-04 | `docs/evidencia-ia.md` | ✅ | `docs/evidencia-ia.md` creado con la entrada de DIS-02; se completa con cada pieza (DIS-03, DIS-04, DIS-06). Sin skill `evidencia-ia` por decisión del autor | 2026-11-25 |
+| AGT-05 | Skill `catalogo-sku-jumbo` | ✅ | `.agents/skills/catalogo-sku-jumbo/SKILL.md`, alineada con `data/catalog.json` y `scripts/catalog/`; skill adicional escrita con IA (el mínimo de 2 propias lo cubre AGT-02, confirmado por el profesor); registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
+| AGT-06 | Skill `enlace-carrito-jumbo` | ✅ | `.agents/skills/enlace-carrito-jumbo/SKILL.md` (cálculo de envases y granel, formato del enlace, 7 casos con carrito de invitado); skill adicional escrita con IA; registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
 
 ## Focus group
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| FG-00 | Decidir si se hace el focus group | ⬜ | | |
-| FG-01 | Reclutar al menos 5 personas | ⬜ | | |
-| FG-02 | Preparar propuesta y prototipo | ⬜ | | |
-| FG-03 | Realizar y grabar la sesión | ⬜ | | |
-| FG-04 | Reporte y cambios al `SPEC.md` | ⬜ | | |
+| FG-00 | Decidir si se hace el focus group | ✅ | Decisión del autor: se hace el dom 29 nov (FG-01 a cargo del autor) | 2026-11-25 |
+| FG-01 | Reclutar al menos 5 personas | ✅ | 3 personas confirmadas por el autor (meta ajustada a 3, decisión del 2026-11-26). Sesión fijada para el vie 27 nov, 19:00, en la casa del autor, presencial y grabada sin caras; hora y lugar en `docs/focus-group/mensaje-participantes.md` y `docs/focus-group/README.md` | 2026-11-27 |
+| FG-02 | Preparar propuesta y prototipo | ✅ | `docs/focus-group/`: propuesta, pauta con preguntas abiertas, consentimiento, checklist de grabación y mensaje para participantes; prototipo publicado con los textos de DIS-07. Hora y lugar completados (vie 27 nov, 19:00, casa del autor); mensaje enviado a las 3 personas y equipo preparado según `grabacion.md` (autor). Prueba de grabación de 1 minuto hecha al comenzar la sesión (checklist de `grabacion.md` completo) | 2026-11-27 |
+| FG-03 | Realizar y grabar la sesión | ✅ | Sesión del vie 27 nov con 3 personas (consentimiento grabado a las 20:28, video de 28:51). Observaciones en `docs/focus-group/pauta.md`; extracto de 6:20 armado con `ffmpeg` según `docs/focus-group/extracto.md` y aprobado por el autor. El video, el extracto y la transcripción quedan en `docs/focus-group/privado/` (ignorado por Git); el extracto se sube a Canvas con ENT-04. PR #16 | 2026-11-27 |
+| FG-04 | Reporte y cambios al `SPEC.md` | ✅ | `docs/focus-group/reporte.md` (participantes, observaciones, respuesta a las dudas de la v1, cambios, lo que no se cambió y limitaciones); `SPEC.md` v2 (fecha por día, invitados por comida, repetir el menú, lista por categoría e imprimible, criterio de tiempo del flujo); textos nuevos en `docs/diseno/textos-interfaz.md` v2; registro en `docs/evidencia-ia.md` | 2026-11-28 |
 
 ## Aplicación (bonus)
 

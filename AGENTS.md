@@ -25,7 +25,12 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 
 # Reglas de diseño
 
-<!-- TODO: completar cuando existan DESIGN.md (DIS-05) y los wireframes (DIS-06). -->
+- La interfaz sigue [`DESIGN.md`](DESIGN.md) (colores, tipografía, radio, espaciado, íconos y componentes) y la estructura de pantallas de los [wireframes](docs/diseno/wireframes/README.md). Si falta una regla, se agrega a `DESIGN.md` antes de usarla en el código.
+- Los colores se usan solo a través de los tokens de `DESIGN.md` (por ejemplo `bg-primary` o `text-destino`), nunca con valores hex escritos en un componente.
+- Todo texto cumple contraste AA. Mostaza y tomate nunca se usan como color de texto.
+- Cada pantalla tiene un solo botón principal.
+- La app no muestra calorías, macros, precios, ofertas ni stock.
+- Los textos de la interfaz salen de [`docs/diseno/textos-interfaz.md`](docs/diseno/textos-interfaz.md).
 
 # Datos y Jumbo
 
@@ -33,6 +38,8 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 - Cada entrada del catálogo tiene SKU, nombre, URL de la ficha, gramaje del envase y fecha de última verificación.
 - El carrito se arma únicamente con el enlace `https://www.jumbo.cl/?sku=A,B&qty=1,2`. Está prohibido usar Playwright, scraping o la API privada de Jumbo.
 - Las cantidades del enlace se calculan a partir del gramaje del envase y de lo que necesita el menú.
+- El catálogo vive en `data/catalog.json`. Para curarlo o volver a verificarlo se pueden leer las fichas públicas de Jumbo con los scripts de `scripts/catalog/` (una petición por segundo). La app nunca lee páginas de Jumbo.
+- Los productos a granel se registran en g con el tramo de venta como envase: `qty=1` es un tramo (por ejemplo, 500 g de camote).
 - Las pruebas del carrito se hacen siempre con carrito de invitado. Nunca ingreses credenciales de Jumbo.
 - Precio, stock y comuna están fuera de alcance: la app no los muestra ni los calcula.
 - Junto al enlace al carrito, la app muestra la lista enviada y el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles".
@@ -48,6 +55,9 @@ La estrategia de ramas es la siguiente:
 - Cada rama de funcionalidad contiene una sola funcionalidad, sale de `dev` y vuelve a `dev` por Pull Request.
 - El nombre de cada rama sigue el formato `tipo/nombre-descriptivo`, donde `tipo` es uno de los tipos de conventional commits: `feat` (funcionalidad), `fix` (corrección), `hotfix` (corrección urgente), `docs` (documentación), `refactor` (reestructuración sin cambio de comportamiento), `test` (pruebas) o `chore` (configuración, dependencias y despliegue).
 - Las ramas `hotfix/...` siguen el mismo camino que las demás: salen de `dev`, vuelven a `dev` por Pull Request y llegan a `main` con el Pull Request de `dev` hacia `main`.
+- Los Pull Requests de `dev` hacia `main` se integran solo con **Merge commit** (`gh pr merge --merge`), para conservar en `main` el historial de commits de `dev`.
+- Los Pull Requests hacia `dev` se integran solo con **Squash and merge** (`gh pr merge --squash`), para que cada funcionalidad quede como un único commit en `dev`.
+- El título de cada Pull Request hacia `dev` sigue el formato conventional commits en inglés, porque se convierte en el mensaje del commit al hacer squash.
 - Antes de cada commit, confirma con `git branch --show-current` que no estás en `main`. Si lo estás, no commitees y avisa al autor.
 - No abras ni mergees Pull Requests hacia `main` sin que el autor lo pida, porque cada merge a `main` despliega en Vercel.
 - Después del plazo de entrega (domingo 6 de diciembre de 2026, 22:00, hora de Chile) no se hace ningún merge a `main`.

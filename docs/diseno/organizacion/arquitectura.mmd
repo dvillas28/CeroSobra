@@ -1,0 +1,25 @@
+flowchart TB
+    U["Persona<br/>computador o celular"]
+    UI["App Next.js · pantallas y servidor"]
+    IA["Modelo de IA<br/>propone platos"]
+    VAL["App · validador<br/>reglas del SPEC §6"]
+    CALC["App · cálculo<br/>porciones, envases y destinos"]
+    LINK["App · generador del enlace"]
+    J["jumbo.cl<br/>carrito de la persona"]
+    AUTH["Better Auth<br/>cuentas"]
+    CAT[("Catálogo curado<br/>SKU verificados")]
+    DB[("Neon Postgres<br/>hogar, semanas, recetario")]
+
+    U -->|"1 · arma la semana"| UI
+    UI -->|"2 · pide el menú"| IA
+    IA -->|"3 · JSON de platos"| VAL
+    VAL -->|"4 · válido"| CALC
+    CALC -->|"5 · lista con destinos"| LINK
+    LINK -->|"6 · ?sku=…&qty=…"| J
+    AUTH --- UI
+    CAT --- VAL
+    CALC --- DB
+    CAT --- LINK
+
+    classDef app fill:#fdf2fb,stroke:#c026d3
+    class UI,VAL,CALC,LINK app

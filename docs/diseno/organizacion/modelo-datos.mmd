@@ -1,0 +1,55 @@
+erDiagram
+    CUENTA ||--|| HOGAR : "es dueña de"
+    HOGAR ||--|{ PERSONA : "tiene"
+    PERSONA ||--o| DATOS_CUERPO : "solo con consentimiento"
+    HOGAR ||--|{ FRANJA : "rutina: 14 comidas"
+    PERSONA }o--o{ FRANJA : "come en casa"
+    HOGAR ||--o{ SEMANA : "arma"
+    SEMANA ||--|{ COMIDA : "hasta 14"
+    COMIDA }o--|| PLATO : "sirve"
+    COMIDA }o--o{ PERSONA : "comen / comió afuera"
+    HOGAR ||--o{ PLATO : "recetario"
+    PLATO ||--|{ INGREDIENTE : "lleva"
+    INGREDIENTE }o--|| PRODUCTO : "del catálogo"
+    SEMANA ||--|{ ITEM_LISTA : "lista de compras"
+    ITEM_LISTA }o--|| PRODUCTO : "es"
+    ITEM_LISTA }o--|{ COMIDA : "destino"
+    SEMANA ||--o{ COMPRA : "enlaces generados"
+    HOGAR ||--o{ ENLACE_COMPARTIDO : "comparte"
+
+    PERSONA {
+        texto alias
+        lista restricciones
+        numero factor_porcion
+    }
+    FRANJA {
+        texto dia
+        texto almuerzo_o_cena
+        texto tiempo_disponible
+    }
+    COMIDA {
+        texto estado "por cocinar, cocinada o pendiente"
+    }
+    PLATO {
+        texto nombre
+        numero minutos
+    }
+    INGREDIENTE {
+        numero cantidad_base "por porción 1,0x"
+    }
+    PRODUCTO {
+        texto sku
+        numero envase
+        lista etiquetas
+        bool perecible
+        fecha verificado
+    }
+    ITEM_LISTA {
+        numero envases
+        bool ya_lo_tengo
+        numero sobrante
+    }
+    ENLACE_COMPARTIDO {
+        lista permisos
+        fecha vence
+    }

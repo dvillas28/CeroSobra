@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframes DIS-06</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<script type="module">
+  // Solo los componentes que usa el prototipo (el paquete completo registra wired-item dos veces).
+  const v = 'https://unpkg.com/wired-elements@3.0.0-rc.6/lib/';
+  for (const c of ['card', 'checkbox', 'input', 'radio', 'radio-group', 'search-input']) import(`${v}wired-${c}.js?module`);
+</script>
+<script src="icons.js"></script>
+<style>
+  :root {
+    --ink: #333;
+    --muted: #777;
+    --faint: #bbb;
+    --paper: #fff;
+    --link: #4a6a96;
+    --sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --sketch-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }
+  body {
+    margin: 0;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 18px;
+    color: var(--ink);
+    background-color: #fafafa;
+    background-image: radial-gradient(#d7d7d7 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  h1, h2, h3, p { margin: 0; font-weight: normal; }
+  i[data-i] { display: inline-flex; vertical-align: -0.18em; font-style: normal; }
+  .text-xs   { font-size: 14px; line-height: 1.4; }
+  .text-sm   { font-size: 18px; line-height: 1.5; }
+  .text-base { font-size: 22px; line-height: 1.5; }
+  .text-md   { font-size: 28px; line-height: 1.3; }
+  .text-lg   { font-size: 35px; line-height: 1.2; }
+  .text-xl   { font-size: 44px; line-height: 1.1; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .stack > * + * { margin-top: 14px; }
+  .stack-sm > * + * { margin-top: 6px; }
+  .stack-sm > a, .stack-sm > .a2 { display: block; }
+  .grow { flex: 1; }
+
+  /* ---------- Barra del prototipo (fuera del wireframe) ---------- */
+  .proto-bar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    padding: 8px 16px; background: #eee; border-bottom: 2px dashed #999;
+    font-size: 16px;
+  }
+  .proto-bar b { font-weight: normal; text-decoration: underline; }
+  .proto-bar select { font-family: inherit; font-size: 16px; padding: 2px 6px; }
+  .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: var(--sketch); overflow: hidden; }
+  .seg button { font-family: inherit; font-size: 16px; border: 0; background: white; padding: 4px 14px; cursor: pointer; color: var(--ink); }
+  .seg button.on { background: var(--ink); color: white; }
+
+  /* ---------- Marco del dispositivo ---------- */
+  .stage { padding: 24px 16px 60px; overflow-x: auto; }
+  .frame {
+    position: relative; margin: 0 auto; background: var(--paper);
+    border: 3px solid var(--ink); border-radius: 18px 6px 16px 8px / 8px 16px 6px 18px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.08);
+  }
+  .frame.desktop { width: 1200px; min-height: 780px; display: grid; grid-template-columns: 220px 1fr; }
+  .frame.mobile { width: 390px; height: 844px; display: flex; flex-direction: column; border-radius: 40px 34px 42px 36px / 36px 42px 34px 40px; overflow: hidden; }
+  .frame.mobile::before { content: ""; display: block; height: 26px; flex: none; border-bottom: 2px solid var(--ink); background: white; }
+  .frame.desktop .only-m, .frame.mobile .only-d { display: none !important; }
+  .content { padding: 28px 36px 40px; min-width: 0; }
+  .frame.mobile .content { flex: 1; overflow-y: auto; padding: 16px 16px 24px; }
+  .frame.mobile .text-lg { font-size: 28px; }
+  .frame.mobile .text-md { font-size: 22px; }
+  .frame.mobile .text-base { font-size: 18px; }
+
+  /* Barra lateral (computador) */
+  .sidebar { border-right: 2px solid var(--ink); padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .frame.mobile .sidebar { display: none; }
+  .logo { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .logo-box { width: 36px; height: 36px; border: 2px dashed var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--ink); text-decoration: underline; cursor: pointer; border-radius: var(--sketch); border: 2px solid transparent; }
+  .nav-link.on { border-color: var(--ink); text-decoration: none; background: #f2f2f2; }
+  .sidebar .spacer { flex: 1; }
+  /* Barra superior y de pestañas (celular) */
+  .m-top { display: none; }
+  .frame.mobile .m-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; border-bottom: 2px solid var(--ink); flex: none; }
+  .tabbar { display: none; }
+  .frame.mobile .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); flex: none; background: white; }
+  .tab { display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px; font-size: 14px; cursor: pointer; color: var(--muted); }
+  .tab i { font-size: 22px; }
+  .tab.on { color: var(--ink); text-decoration: underline; }
+  /* Pantallas sin navegación de la app */
+  .frame[data-chrome="none"] { grid-template-columns: 1fr; }
+  .frame[data-chrome="none"] .sidebar, .frame[data-chrome="none"] .tabbar, .frame[data-chrome="none"] .m-top { display: none !important; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ---------- Componentes dibujados ---------- */
+  .box { border: 2px solid var(--ink); border-radius: var(--sketch); background: white; padding: 16px 18px; }
+  .box.alt { border-radius: var(--sketch-2); }
+  .box.dashed { border-style: dashed; }
+  .box.soft { border-color: #999; }
+  .note { border: 2px dashed #999; border-radius: var(--sketch-2); padding: 10px 14px; background: #f6f6f6; display: flex; gap: 10px; align-items: flex-start; }
+  .note i { font-size: 22px; flex: none; margin-top: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--ink); border-radius: 999px 40px 999px 40px / 40px 999px 40px 999px; padding: 0 10px; font-size: 15px; line-height: 1.6; background: white; white-space: nowrap; }
+  .chip.dash { border-style: dashed; color: var(--muted); }
+  .chip.dark { background: var(--ink); color: white; }
+  .chip.click { cursor: pointer; }
+  .btn-primary, .btn-secondary {
+    font-family: 'Patrick Hand', cursive; font-size: 18px; padding: 10px 24px; cursor: pointer;
+    border: 2px solid var(--ink); border-radius: var(--sketch);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-secondary { background: white; color: var(--ink); }
+  .btn-primary[disabled], .btn-secondary[disabled] { opacity: .4; cursor: not-allowed; }
+  .btn-sm { font-size: 16px; padding: 4px 14px; }
+  .frame.mobile .btn-block-m { width: 100%; }
+  a, .a { color: var(--link); text-decoration: underline; cursor: pointer; }
+  .a2 { color: var(--ink); text-decoration: underline; cursor: pointer; }
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  hr.sk { border: 0; border-top: 2px dashed #bbb; margin: 14px 0; }
+  wired-input { width: 100%; font-family: 'Patrick Hand', cursive; }
+  .fake-select { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: var(--sketch-2); background: white; cursor: pointer; }
+  .fake-select.ph { color: var(--muted); }
+  .fake-select::after { content: ""; border: 7px solid transparent; border-top: 9px solid var(--ink); margin-top: 8px; margin-left: 10px; }
+  wired-checkbox, wired-radio { font-family: 'Patrick Hand', cursive; font-size: 18px; }
+  label.lbl { display: block; font-size: 16px; margin-bottom: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .main-side { display: grid; grid-template-columns: 1fr 330px; gap: 24px; align-items: start; }
+  .frame.mobile .grid-2, .frame.mobile .grid-3, .frame.mobile .main-side { grid-template-columns: 1fr; }
+  .img-ph { border: 2px solid var(--ink); border-radius: var(--sketch-2); background:
+      linear-gradient(to top right, transparent calc(50% - 1px), #999 50%, transparent calc(50% + 1px)),
+      linear-gradient(to top left, transparent calc(50% - 1px), #999 50%, transparent calc(50% + 1px)), white;
+    display: block; width: 72px; height: 56px; flex: none; }
+  .frame.mobile .img-ph { width: 54px; height: 44px; }
+
+  /* Pasos del armado */
+  .steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; font-size: 16px; }
+  .steps .st { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .steps .st .n { width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  .steps .st.on { color: var(--ink); text-decoration: underline; }
+  .steps .st.done .n { background: var(--ink); color: white; border-color: var(--ink); }
+  .steps .sep { color: var(--faint); }
+
+  /* Comidas */
+  .meal { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1.5px dashed #ccc; }
+  .meal:last-child { border-bottom: 0; }
+  .meal .when { width: 110px; flex: none; }
+  .frame.mobile .meal .when { width: 84px; }
+  .menu-table { width: 100%; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+  .menu-table th { font-weight: normal; text-align: left; font-size: 16px; }
+  .menu-table td { vertical-align: top; }
+  .cell { border: 2px solid var(--ink); border-radius: var(--sketch); padding: 8px 10px; min-height: 128px; background: white; font-size: 16px; line-height: 1.3; }
+  .cell.empty { border-style: dashed; border-color: #aaa; color: var(--muted); display: grid; place-items: center; text-align: center; }
+  .cell .dish { font-size: 18px; margin-bottom: 4px; }
+  .cell .meta { color: var(--muted); font-size: 14px; }
+  .cell .a { white-space: nowrap; }
+
+  /* Lista de compras */
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1.5px dashed #ccc; }
+  .item:last-child { border-bottom: 0; }
+  .item .qty { width: 70px; flex: none; text-align: right; font-size: 20px; }
+  .item.have .name, .item.have .qty { color: var(--muted); text-decoration: line-through; }
+  .item .have-tag { display: none; }
+  .item.have .have-tag { display: inline-flex; }
+  .dest { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
+
+  /* Rutina */
+  .routine { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .routine th, .routine td { padding: 6px 4px; text-align: center; border-bottom: 1.5px dashed #ccc; font-weight: normal; }
+  .routine th:first-child, .routine td:first-child { text-align: left; }
+  .routine tr.group td { border-bottom: 2px solid var(--ink); padding-top: 14px; font-size: 20px; text-align: left; }
+  .daypick { display: flex; gap: 6px; flex-wrap: wrap; }
+  .daypick .chip { font-size: 17px; padding: 2px 12px; cursor: pointer; }
+
+  /* Toast */
+  .spin { display: inline-block; width: 34px; height: 34px; border: 3px dashed var(--ink); border-radius: 50% 45% 52% 48%; animation: spin 1.2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .toast { position: absolute; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink); color: white; padding: 10px 18px; border-radius: var(--sketch); display: none; z-index: 10; max-width: 90%; text-align: center; }
+  .frame.desktop .toast { bottom: 30px; }
+  .toast.show { display: block; }
+
+  /* Modo enlace compartido */
+  .frame[data-mode="shared"] .owner-only { display: none !important; }
+  .frame:not([data-mode="shared"]) .shared-only { display: none !important; }
+
+  @media (max-width: 700px) {
+    .stage { padding: 12px 0 40px; }
+    .frame.mobile { width: 100%; height: calc(100vh - 110px); border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
+    .frame.mobile::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra del prototipo: no es parte de la app, sirve para presentar y moverse entre pantallas -->
+<div class="proto-bar">
+  <span><b>Prototipo de baja fidelidad</b> · DIS-06</span>
+  <label>Pantalla
+    <select id="jump">
+      <option value="onboarding">1. Primer uso: personas y rutina</option>
+      <option value="semana">2. Mi semana</option>
+      <option value="menu">3. Menú semanal</option>
+      <option value="elegir">4. Cambiar plato</option>
+      <option value="lista">5. Lista de compras</option>
+      <option value="carrito">6. Carrito listo</option>
+      <option value="afuera">7. Comí afuera</option>
+      <option value="enlaces">8. Enlaces compartidos</option>
+      <option value="compartida">9. Vista por enlace compartido</option>
+    </select>
+  </label>
+  <span class="seg" role="group" aria-label="Dispositivo">
+    <button data-device="desktop" class="on">Computador</button>
+    <button data-device="mobile">Celular</button>
+  </span>
+  <span class="muted">Nombre de la app pendiente</span>
+</div>
+
+<div class="stage">
+<div id="frame" class="frame desktop">
+
+  <!-- Navegación (computador) -->
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-box">logo</span><span class="text-base">[Nombre]</span></div>
+    <a class="nav-link" data-nav="semana"><i data-i="home"></i> Mi semana</a>
+    <a class="nav-link" data-nav="menu"><i data-i="dish"></i> Menú</a>
+    <a class="nav-link" data-nav="lista"><i data-i="list"></i> Lista de compras</a>
+    <a class="nav-link owner-only" data-nav="enlaces"><i data-i="settings"></i> Ajustes del hogar</a>
+    <div class="spacer"></div>
+    <div class="owner-only text-xs muted">Hogar de Cami · 3 personas</div>
+    <a class="a2 owner-only text-sm"><i data-i="user"></i> Mi cuenta</a>
+    <div class="shared-only text-xs muted">Entraste con un enlace compartido</div>
+  </aside>
+
+  <!-- Barra superior (celular) -->
+  <div class="m-top">
+    <div class="row"><span class="logo-box">logo</span><span>[Nombre]</span></div>
+    <span class="owner-only a2"><i data-i="user"></i></span>
+    <span class="shared-only chip dash">enlace compartido</span>
+  </div>
+
+  <div class="content">
+
+    <!-- ===================== 1. PRIMER USO ===================== -->
+    <section class="screen" id="screen-onboarding" data-chrome="none">
+      <div class="row between" style="margin-bottom:14px">
+        <div class="row"><span class="logo-box">logo</span><span class="text-base">[Nombre]</span></div>
+        <span class="muted text-sm only-d">Configura tu hogar una vez: después solo armas la semana</span>
+      </div>
+      <div class="steps">
+        <span class="st" data-ob-step="1"><span class="n">1</span>Personas</span><span class="sep">——</span>
+        <span class="st" data-ob-step="2"><span class="n">2</span>Rutina</span><span class="sep">——</span>
+        <span class="st" data-ob-step="3"><span class="n">3</span>Inicio de la semana</span>
+      </div>
+
+      <!-- Paso 1: Personas -->
+      <div class="ob-step" data-step="1">
+        <h1 class="text-lg">¿Quiénes comen en tu casa?</h1>
+        <p class="muted" style="margin:4px 0 16px">Usa un alias, no hace falta el nombre real. La porción de cada persona ajusta las cantidades de la lista.</p>
+        <div class="main-side">
+          <div class="box stack">
+            <div class="row between"><span class="text-md"><i data-i="user"></i> Persona 1</span><span class="a2 text-sm"><i data-i="delete"></i> Quitar persona</span></div>
+            <div class="grid-2">
+              <div><label class="lbl">Alias</label><wired-input id="alias-1" value="Cami" placeholder="Ej.: Cami, Papá, Flo"></wired-input></div>
+              <div><label class="lbl">Tramo de edad</label>
+                <span class="fake-select" data-opts="Niño o niña|Adolescente|Adulto|Adulto mayor">Adulto</span></div>
+            </div>
+            <div>
+              <label class="lbl">¿Cuánto come?</label>
+              <wired-radio-group selected="normal">
+                <wired-radio name="poco">Come poco</wired-radio>
+                <wired-radio name="normal">Normal</wired-radio>
+                <wired-radio name="harto">Come harto</wired-radio>
+              </wired-radio-group>
+              <div class="note" style="margin-top:8px"><i data-i="dish"></i><span>Su porción es <b>normal (1,0×)</b>. Puedes ajustarla a mano.</span></div>
+              <p style="margin-top:6px"><span class="a" id="toggle-body"><i data-i="calc"></i> Calcular la porción con sus datos (opcional)</span></p>
+              <div id="body-data" class="box dashed stack" style="display:none;margin-top:8px">
+                <div class="grid-3">
+                  <div><label class="lbl">Peso (kg)</label><wired-input placeholder="62"></wired-input></div>
+                  <div><label class="lbl">Altura (cm)</label><wired-input placeholder="165"></wired-input></div>
+                  <div><label class="lbl">Edad</label><wired-input placeholder="34"></wired-input></div>
+                </div>
+                <div class="grid-2">
+                  <div><label class="lbl">Sexo</label><span class="fake-select ph" data-opts="Femenino|Masculino">Elige una opción</span></div>
+                  <div><label class="lbl">Actividad física</label><span class="fake-select" data-opts="Baja|Media|Alta">Media</span></div>
+                </div>
+                <wired-checkbox>Acepto guardar estos datos en la cuenta, a nombre del hogar</wired-checkbox>
+                <p class="text-xs muted"><i data-i="lock"></i> Sin tu consentimiento, el cálculo se hace en este navegador y solo se guarda la porción. Nadie que entre con un enlace compartido ve estos datos.</p>
+                <button class="btn-secondary btn-sm"><i data-i="calc"></i> Calcular porción</button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Restricciones</label>
+              <div class="row">
+                <wired-checkbox>Vegetariano</wired-checkbox><wired-checkbox>Vegano</wired-checkbox><wired-checkbox>Sin gluten</wired-checkbox><wired-checkbox checked>Sin lactosa</wired-checkbox><wired-checkbox>Sin cerdo</wired-checkbox>
+              </div>
+              <label class="lbl" style="margin-top:8px">Alergias</label>
+              <div class="row">
+                <wired-checkbox>Maní</wired-checkbox><wired-checkbox>Frutos secos</wired-checkbox><wired-checkbox>Mariscos</wired-checkbox><wired-checkbox>Pescado</wired-checkbox><wired-checkbox>Huevo</wired-checkbox><wired-checkbox>Soya</wired-checkbox>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Alimentos que no come (del catálogo)</label>
+              <wired-search-input placeholder="Busca un ingrediente, ej.: champiñones" style="width:100%"></wired-search-input>
+              <div class="row" style="margin-top:6px"><span class="chip">Betarraga <i data-i="cross"></i></span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="box alt stack-sm">
+              <div class="row between"><span><i data-i="user"></i> Seba · adulto</span><span class="a2 text-sm"><i data-i="pencil"></i> Editar</span></div>
+              <span class="text-xs muted">Come harto · porción grande (1,3×)</span>
+            </div>
+            <div class="box alt stack-sm">
+              <div class="row between"><span><i data-i="user"></i> Flo · niña</span><span class="a2 text-sm"><i data-i="pencil"></i> Editar</span></div>
+              <span class="text-xs muted">Normal · porción chica (0,6×) · no come champiñones</span>
+            </div>
+            <button class="btn-secondary" style="width:100%"><i data-i="userAdd"></i> Agregar persona</button>
+          </div>
+        </div>
+        <p class="text-sm" id="ob-alias-error" style="display:none;margin-top:14px"><i data-i="caution"></i> Escribe un alias para cada persona para continuar.</p>
+        <div class="row" style="margin-top:20px;justify-content:flex-end">
+          <button class="btn-primary btn-block-m" data-ob-go="2">Continuar a la rutina <i data-i="arrowRight"></i></button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Rutina -->
+      <div class="ob-step" data-step="2">
+        <h1 class="text-lg">¿Quién come en casa cada día?</h1>
+        <p class="muted" style="margin:4px 0 16px">Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Lo configuras una vez; si un día cambia el plan, usa "Comí afuera".</p>
+
+        <div class="box only-d">
+          <table class="routine">
+            <thead><tr><th></th><th>Lu</th><th>Ma</th><th>Mi</th><th>Ju</th><th>Vi</th><th>Sá</th><th>Do</th></tr></thead>
+            <tbody id="routine-body"></tbody>
+          </table>
+          <p class="text-xs muted" style="margin-top:8px"><i data-i="clock"></i> Toca el tiempo para cambiarlo: rápido (hasta 20 min), normal (hasta 45 min) o sin apuro.</p>
+        </div>
+
+        <div class="only-m stack">
+          <div class="daypick" id="m-daypick"></div>
+          <div class="box stack" id="m-day"></div>
+          <p class="text-xs muted"><i data-i="clock"></i> Rápido: hasta 20 min · Normal: hasta 45 min · Sin apuro: sin límite.</p>
+        </div>
+
+        <div class="row" style="margin-top:20px;justify-content:space-between">
+          <button class="btn-secondary" data-ob-go="1"><i data-i="arrowLeft"></i> Volver a personas</button>
+          <button class="btn-primary" data-ob-go="3">Continuar al inicio de la semana <i data-i="arrowRight"></i></button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Inicio de la semana -->
+      <div class="ob-step" data-step="3">
+        <h1 class="text-lg">¿Desde qué día armamos la semana?</h1>
+        <p class="muted" style="margin:4px 0 16px">El menú cubre 7 días desde la fecha que elijas. Las comidas que ya pasaron no se incluyen.</p>
+        <div class="main-side">
+          <div class="box stack">
+            <label class="lbl">Primer día</label>
+            <div class="daypick" id="start-pick">
+              <span class="chip">jue 26</span><span class="chip">vie 27</span><span class="chip">sáb 28</span><span class="chip">dom 29</span><span class="chip dark">lun 30</span>
+            </div>
+            <div><label class="lbl">Máximo de veces que se repite un plato en la semana</label>
+              <span class="fake-select" style="width:120px" data-opts="1|2|3">2</span></div>
+          </div>
+          <div class="box alt stack-sm">
+            <span class="text-md">Tu semana</span>
+            <span><i data-i="calendar"></i> lun 30 nov – dom 6 dic</span>
+            <span><i data-i="dish"></i> 11 comidas en casa</span>
+            <span class="muted"><i data-i="hide"></i> 3 almuerzos sin nadie en casa</span>
+            <span class="muted"><i data-i="flag"></i> 1 plato pendiente de la semana pasada</span>
+          </div>
+        </div>
+        <div id="gen-loading" class="center" style="display:none;margin-top:24px">
+          <span class="spin"></span>
+          <p>Armando tu menú con lo que hay en el catálogo…</p>
+        </div>
+        <div class="row" style="margin-top:20px;justify-content:space-between" id="gen-actions">
+          <button class="btn-secondary" data-ob-go="2"><i data-i="arrowLeft"></i> Volver a la rutina</button>
+          <button class="btn-primary" id="btn-generate"><i data-i="wand"></i> Armar menú de la semana</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. MI SEMANA ===================== -->
+    <section class="screen" id="screen-semana">
+      <div class="note shared-only" style="margin-bottom:14px">
+        <i data-i="link"></i>
+        <span>Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo".</span>
+      </div>
+      <div class="row between" style="margin-bottom:16px">
+        <div>
+          <h1 class="text-lg">Mi semana</h1>
+          <p class="muted"><i data-i="calendar"></i> lun 30 nov – dom 6 dic · quedan 9 comidas</p>
+        </div>
+        <button class="btn-secondary owner-only only-d" data-go="onboarding" data-ob="3"><i data-i="sync"></i> Armar semana siguiente</button>
+      </div>
+
+      <div class="main-side">
+        <div class="stack">
+          <wired-card elevation="2" style="background:white;width:100%;padding:12px 16px" class="today-card">
+            <div class="stack-sm">
+              <span class="chip dark">Hoy · miércoles 2 · cena</span>
+              <div class="row" style="align-items:flex-start">
+                <span class="img-ph"></span>
+                <div class="grow">
+                  <p class="text-md">Tallarines con salsa boloñesa</p>
+                  <p class="muted text-sm"><i data-i="clock"></i> rápido · 20 min &nbsp; <i data-i="user"></i> Cami, Seba, Flo</p>
+                </div>
+              </div>
+              <p class="text-xs muted">Usa: spaghetti, carne molida, salsa de tomate, cebolla. Todo ya está en casa.</p>
+              <div class="row">
+                <button class="btn-primary btn-sm" data-go="afuera"><i data-i="plane"></i> Comí afuera</button>
+                <button class="btn-secondary btn-sm owner-only" data-go="elegir"><i data-i="shuffle"></i> Cambiar plato</button>
+              </div>
+            </div>
+          </wired-card>
+
+          <div class="note"><i data-i="flag"></i><span><b>Charquicán</b> quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el viernes 4 en la cena.</span></div>
+
+          <div class="box">
+            <p class="text-md" style="margin-bottom:6px"><i data-i="calendar"></i> Lo que queda de la semana</p>
+            <div id="remaining"></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="box alt stack-sm">
+            <p class="text-md"><i data-i="cart"></i> Compra de la semana</p>
+            <p class="text-sm">Carrito armado el dom 29 nov · 13 productos.</p>
+            <p class="text-xs muted">Si cambias un plato, el carrito nuevo trae solo lo que falta.</p>
+            <a data-go="lista"><i data-i="list"></i> Ver lista de compras</a>
+            <a data-go="carrito" class="a2"><i data-i="cart"></i> Ver lo que enviaste a Jumbo</a>
+          </div>
+          <div class="box alt stack-sm">
+            <p class="text-md"><i data-i="drawer"></i> En casa</p>
+            <p class="text-sm">Sobra de envases: arroz ~350 g, lentejas ~450 g, huevos ~4.</p>
+            <p class="text-xs muted">La próxima semana el menú intentará usarlos.</p>
+          </div>
+          <div class="box alt stack-sm owner-only">
+            <p class="text-md"><i data-i="link"></i> Resto de la casa</p>
+            <p class="text-sm">1 enlace activo (Seba y Flo).</p>
+            <a data-go="enlaces">Administrar enlaces</a>
+          </div>
+          <button class="btn-secondary owner-only only-m btn-block-m" data-go="onboarding" data-ob="3"><i data-i="sync"></i> Armar semana siguiente</button>
+          <p class="shared-only text-xs muted"><i data-i="lock"></i> "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami.</p>
+          <p class="shared-only text-xs"><span class="a2" data-go="vencido">(Prototipo) Ver enlace vencido</span> · <span class="a2" data-shared-exit>(Prototipo) Salir de la vista compartida</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. MENÚ SEMANAL ===================== -->
+    <section class="screen" id="screen-menu">
+      <div class="steps owner-only">
+        <span class="st on"><span class="n">1</span>Menú</span><span class="sep">——</span>
+        <span class="st"><span class="n">2</span>Lista de compras</span><span class="sep">——</span>
+        <span class="st"><span class="n">3</span>Carrito en Jumbo</span>
+      </div>
+      <div class="row between" style="margin-bottom:12px">
+        <div>
+          <h1 class="text-lg">Menú de la semana</h1>
+          <p class="muted">lun 30 nov – dom 6 dic · 11 comidas en casa</p>
+        </div>
+        <div class="row owner-only only-d">
+          <button class="btn-primary" data-go="lista">Ver lista de compras <i data-i="arrowRight"></i></button>
+        </div>
+      </div>
+      <div class="only-d" id="menu-grid"></div>
+      <div class="only-m" id="menu-list"></div>
+      <p class="text-xs muted" style="margin-top:10px"><i data-i="info"></i> "Mismo plato": se repite como máximo 2 veces en la semana. Cada cambio recalcula la lista y los destinos.</p>
+      <div class="only-m owner-only" style="margin-top:14px"><button class="btn-primary btn-block-m" data-go="lista">Ver lista de compras <i data-i="arrowRight"></i></button></div>
+    </section>
+
+    <!-- ===================== 4. CAMBIAR PLATO ===================== -->
+    <section class="screen" id="screen-elegir">
+      <span class="a2 back" data-back><i data-i="arrowLeft"></i> Volver</span>
+      <h1 class="text-lg">Cambiar plato</h1>
+      <p class="muted" style="margin-bottom:10px">Jueves 3, cena · hoy está: <b>Zapallitos italianos rellenos</b></p>
+      <div class="row" style="margin-bottom:16px">
+        <span class="chip"><i data-i="clock"></i> normal · hasta 45 min</span>
+        <span class="chip"><i data-i="user"></i> comen Cami, Seba, Flo</span>
+        <span class="chip">sin lactosa (Cami)</span>
+        <span class="chip">sin champiñones (Flo)</span>
+      </div>
+      <p class="text-md" style="margin-bottom:8px"><i data-i="star"></i> Del recetario de tu hogar</p>
+      <div class="grid-3" id="recipes">
+        <div class="box stack-sm">
+          <span class="img-ph"></span>
+          <p class="text-base">Charquicán</p>
+          <p class="text-xs muted"><i data-i="clock"></i> 40 min · ya está 1 vez en el menú (máx. 2)</p>
+          <p class="text-xs"><i data-i="tick"></i> Aprovecha: papas y arvejas que te sobran</p>
+          <button class="btn-secondary btn-sm" data-pick="Charquicán">Usar este plato</button>
+        </div>
+        <div class="box stack-sm">
+          <span class="img-ph"></span>
+          <p class="text-base">Arroz con pollo</p>
+          <p class="text-xs muted"><i data-i="clock"></i> 35 min · no está en el menú</p>
+          <p class="text-xs"><i data-i="tick"></i> Aprovecha: arroz (~350 g en casa)</p>
+          <button class="btn-secondary btn-sm" data-pick="Arroz con pollo">Usar este plato</button>
+        </div>
+        <div class="box stack-sm">
+          <span class="img-ph"></span>
+          <p class="text-base">Porotos con riendas</p>
+          <p class="text-xs muted"><i data-i="clock"></i> 45 min · no está en el menú</p>
+          <p class="text-xs muted"><i data-i="cart"></i> Hay que comprar: porotos, tallarines</p>
+          <button class="btn-secondary btn-sm" data-pick="Porotos con riendas">Usar este plato</button>
+        </div>
+      </div>
+      <div class="box dashed" style="margin-top:16px">
+        <div class="row between">
+          <div><p class="text-base">¿Ninguno te convence?</p><p class="text-xs muted">La IA propone un plato nuevo con ingredientes del catálogo que cumpla las reglas de esta comida.</p></div>
+          <button class="btn-primary btn-block-m" id="btn-new-dish"><i data-i="wand"></i> Generar plato nuevo con IA</button>
+        </div>
+        <div id="new-dish" style="display:none;margin-top:12px"></div>
+      </div>
+      <div class="note" style="margin-top:16px"><i data-i="info"></i><span>Al cambiar el plato se recalcula la lista. Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta.</span></div>
+    </section>
+
+    <!-- ===================== 5. LISTA DE COMPRAS ===================== -->
+    <section class="screen" id="screen-lista">
+      <div class="steps owner-only">
+        <span class="st done"><span class="n">1</span>Menú</span><span class="sep">——</span>
+        <span class="st on"><span class="n">2</span>Lista de compras</span><span class="sep">——</span>
+        <span class="st"><span class="n">3</span>Carrito en Jumbo</span>
+      </div>
+      <div class="row between" style="margin-bottom:12px">
+        <div>
+          <h1 class="text-lg">Lista de compras</h1>
+          <p class="muted">Cada producto dice para qué comida es. Marca lo que ya tienes y no irá al carrito.</p>
+        </div>
+      </div>
+      <div class="main-side">
+        <div class="stack">
+          <div class="box">
+            <div class="row between"><p class="text-md"><i data-i="basket"></i> Para comprar</p><span class="text-xs muted only-d">Ya lo tengo</span></div>
+            <div id="list-items"></div>
+          </div>
+          <div class="box alt">
+            <p class="text-md"><i data-i="box"></i> Básicos de la despensa</p>
+            <p class="text-xs muted">Vienen marcados como "ya lo tengo". Desmárcalos si se te acabaron.</p>
+            <div id="list-basics"></div>
+          </div>
+          <div class="box alt soft">
+            <p class="text-md"><i data-i="flag"></i> Ya en casa por un plato pendiente</p>
+            <p class="text-sm">Charquicán (vie 4, cena): zapallo camote, choclo y posta para cocer. Se descontaron solos.</p>
+          </div>
+        </div>
+        <div class="stack" style="position:sticky;top:10px">
+          <div class="box stack-sm">
+            <p class="text-md">Resumen</p>
+            <p><span id="count-cart" class="text-lg">0</span> productos van al carrito</p>
+            <p class="text-sm muted"><span id="count-have">0</span> marcados como "ya lo tengo"</p>
+            <hr class="sk">
+            <button class="btn-primary owner-only" style="width:100%" data-go="carrito"><i data-i="cart"></i> Armar carrito en Jumbo</button>
+            <p class="text-xs muted owner-only">Abre tu carrito en jumbo.cl. Precio y stock los ves allá.</p>
+            <p class="shared-only text-xs muted"><i data-i="lock"></i> Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami.</p>
+          </div>
+          <div class="note"><i data-i="info"></i><span class="text-sm">"Te sobrarán" es lo que queda del envase después del menú. El menú intenta usar envases completos.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. CARRITO LISTO ===================== -->
+    <section class="screen" id="screen-carrito">
+      <div class="steps">
+        <span class="st done"><span class="n">1</span>Menú</span><span class="sep">——</span>
+        <span class="st done"><span class="n">2</span>Lista de compras</span><span class="sep">——</span>
+        <span class="st on"><span class="n">3</span>Carrito en Jumbo</span>
+      </div>
+      <h1 class="text-lg">Tu carrito está listo</h1>
+      <p class="muted" style="margin-bottom:14px">Abre el enlace para ver los productos en tu carrito de Jumbo. Ahí confirmas y pagas.</p>
+      <div class="main-side">
+        <div class="stack">
+          <wired-card elevation="3" style="background:white;width:100%;padding:14px 18px" class="cart-card">
+            <div class="stack-sm">
+              <div class="row">
+                <button class="btn-primary" id="btn-open-jumbo"><i data-i="ne"></i> Abrir carrito en Jumbo</button>
+                <button class="btn-secondary btn-sm"><i data-i="copy"></i> Copiar enlace</button>
+              </div>
+              <p class="text-xs muted" style="word-break:break-all" id="cart-url"></p>
+            </div>
+          </wired-card>
+          <div class="note"><i data-i="caution"></i><span><b>Revisa tu carrito: Jumbo puede omitir productos no disponibles.</b></span></div>
+          <div class="box">
+            <p class="text-md" style="margin-bottom:4px"><i data-i="list"></i> Lista enviada (<span id="sent-count"></span>)</p>
+            <p class="text-xs muted">Si el carrito llega vacío o falta algo, agrégalo desde su ficha.</p>
+            <div id="sent-list"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="box alt stack-sm">
+            <p class="text-md"><i data-i="tick"></i> Guardamos tu compra</p>
+            <p class="text-sm">Si cambias un plato durante la semana, el próximo carrito traerá solo lo que falta.</p>
+            <button class="btn-primary" style="width:100%" data-go="semana"><i data-i="home"></i> Ir a Mi semana</button>
+          </div>
+          <span class="a2" data-go="lista"><i data-i="arrowLeft"></i> Volver a la lista</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. COMÍ AFUERA ===================== -->
+    <section class="screen" id="screen-afuera">
+      <span class="a2 back" data-back><i data-i="arrowLeft"></i> Volver</span>
+      <div id="afuera-1" class="stack" style="max-width:620px">
+        <h1 class="text-lg"><i data-i="plane"></i> Comí afuera</h1>
+        <div class="box alt row">
+          <span class="img-ph"></span>
+          <div><p class="text-base">Tallarines con salsa boloñesa</p><p class="text-sm muted">Hoy, miércoles 2 · cena</p></div>
+        </div>
+        <div class="box stack">
+          <p class="text-md">¿Quiénes comieron afuera?</p>
+          <wired-checkbox class="who">Cami</wired-checkbox>
+          <wired-checkbox class="who">Seba</wired-checkbox>
+          <wired-checkbox class="who">Flo</wired-checkbox>
+          <p class="text-xs muted">Si marcas a todos, el plato queda pendiente y sus ingredientes se guardan para otra comida. Si marcas solo a algunos, el plato se cocina igual.</p>
+          <p class="text-sm" id="afuera-error" style="display:none"><i data-i="caution"></i> Marca al menos a una persona para continuar.</p>
+          <button class="btn-primary btn-block-m" id="btn-afuera"><i data-i="tick"></i> Marcar comí afuera</button>
+        </div>
+      </div>
+      <div id="afuera-2" class="stack" style="display:none;max-width:620px">
+        <h1 class="text-lg"><i data-i="flag"></i> El plato quedó pendiente</h1>
+        <p>Nadie comió <b>Tallarines con salsa boloñesa</b> en casa. Sus ingredientes ya están en casa, así que no se vuelven a comprar.</p>
+        <div class="note"><i data-i="snow"></i><span>Lleva carne molida, que es perecible. Te conviene correrlo a una comida cercana.</span></div>
+        <div class="box stack">
+          <p class="text-md">¿A qué comida lo corres?</p>
+          <wired-radio-group selected="jue">
+            <wired-radio name="jue">Jueves 3, cena (los platos que siguen se corren una comida)</wired-radio>
+            <wired-radio name="sab">Sábado 5, cena (Tortilla de papas pasa a la semana siguiente)</wired-radio>
+            <wired-radio name="sig">A la semana siguiente</wired-radio>
+          </wired-radio-group>
+          <p class="text-xs muted">Solo aparecen las comidas donde cabe por tiempo para cocinar.</p>
+          <div class="row">
+            <button class="btn-primary btn-block-m" id="btn-move"><i data-i="forward"></i> Correr plato</button>
+            <button class="btn-secondary btn-block-m" data-go="semana">Decidir después</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. ENLACES COMPARTIDOS ===================== -->
+    <section class="screen" id="screen-enlaces">
+      <h1 class="text-lg">Ajustes del hogar</h1>
+      <div class="row" style="margin:8px 0 18px;gap:18px">
+        <span class="a2" data-go="onboarding" data-ob="1"><i data-i="user"></i> Personas</span>
+        <span class="a2" data-go="onboarding" data-ob="2"><i data-i="calendar"></i> Rutina</span>
+        <span class="chip dark"><i data-i="link"></i> Enlaces compartidos</span>
+      </div>
+      <p class="muted" style="margin-bottom:14px">Comparte la semana con el resto de la casa sin que creen una cuenta. Tú eliges qué puede hacer cada enlace.</p>
+      <div class="main-side">
+        <div class="stack">
+          <div class="box stack">
+            <p class="text-md"><i data-i="link"></i> Crear enlace</p>
+            <div><label class="lbl">¿Para quién es? (solo lo ves tú)</label><wired-input placeholder="Ej.: Seba y Flo" id="link-name"></wired-input></div>
+            <div class="stack-sm">
+              <label class="lbl">Qué puede hacer quien lo abra</label>
+              <wired-checkbox checked disabled>Ver el menú y la lista (siempre)</wired-checkbox>
+              <wired-checkbox checked>Marcar "Comí afuera"</wired-checkbox>
+              <wired-checkbox checked>Marcar "Ya lo tengo"</wired-checkbox>
+              <wired-checkbox>Cambiar un plato</wired-checkbox>
+              <wired-checkbox>Armar el carrito en Jumbo</wired-checkbox>
+            </div>
+            <div><label class="lbl">Dura</label>
+              <span class="fake-select" style="width:160px" data-opts="1 día|7 días|14 días|30 días">7 días</span></div>
+            <div class="note"><i data-i="lock"></i><span class="text-sm">Ningún enlace muestra los datos del cuerpo ni permite editar personas, rutina o tu cuenta.</span></div>
+            <button class="btn-primary btn-block-m" id="btn-create-link"><i data-i="link"></i> Crear enlace</button>
+          </div>
+        </div>
+        <div class="stack">
+          <p class="text-md">Tus enlaces</p>
+          <div id="links" class="stack">
+            <div class="box alt stack-sm">
+              <div class="row between"><span class="text-base">Seba y Flo</span><span class="chip">activo</span></div>
+              <span class="text-sm muted">…/h/k7f2-x9qa · vence el mar 1 dic</span>
+              <span class="text-xs">Puede: comí afuera, ya lo tengo</span>
+              <div class="row"><button class="btn-secondary btn-sm"><i data-i="copy"></i> Copiar enlace</button><button class="btn-secondary btn-sm" data-revoke><i data-i="unlink"></i> Revocar enlace</button></div>
+              <a data-go="compartida" class="text-sm"><i data-i="hide"></i> Ver como lo ve la casa</a>
+            </div>
+            <div class="box alt soft stack-sm muted">
+              <div class="row between"><span class="text-base">Abuela</span><span class="chip dash">vencido</span></div>
+              <span class="text-sm">…/h/p3mz-8rtw · venció el dom 22 nov</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9b. ENLACE VENCIDO O REVOCADO ===================== -->
+    <section class="screen" id="screen-vencido" data-chrome="none">
+      <div class="center stack" style="max-width:520px;margin:60px auto">
+        <div class="row" style="justify-content:center"><span class="logo-box">logo</span><span class="text-base">[Nombre]</span></div>
+        <div style="font-size:64px"><i data-i="unlink"></i></div>
+        <h1 class="text-lg">Este enlace ya no está activo</h1>
+        <p class="muted">Venció o lo revocó quien te lo compartió. Pídele un enlace nuevo para ver el menú de la semana.</p>
+        <span class="a" data-shared-enter><i data-i="arrowLeft"></i> (Prototipo) Volver a un enlace activo</span>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- Pestañas (celular) -->
+  <nav class="tabbar">
+    <span class="tab" data-nav="semana"><i data-i="home"></i>Mi semana</span>
+    <span class="tab" data-nav="menu"><i data-i="dish"></i>Menú</span>
+    <span class="tab" data-nav="lista"><i data-i="list"></i>Lista</span>
+    <span class="tab owner-only" data-nav="enlaces"><i data-i="settings"></i>Ajustes</span>
+    <span class="tab shared-only" data-shared-exit><i data-i="cross"></i>Salir</span>
+  </nav>
+</div>
+</div>
+
+<script>
+/* ---------------- Datos de ejemplo ---------------- */
+const MENU = [
+  { day: 'Lunes 30', s: 'Lu 30', alm: null, cena: { n: 'Pollo arvejado con arroz', t: 'normal · 40 min', w: 'Cami, Seba, Flo' } },
+  { day: 'Martes 1', s: 'Ma 1', alm: { n: 'Tortilla de acelga', t: 'rápido · 20 min', w: 'Seba' }, cena: { n: 'Lentejas con arroz', t: 'normal · 45 min', w: 'Cami, Seba, Flo' } },
+  { day: 'Miércoles 2', s: 'Mi 2', alm: null, cena: { n: 'Tallarines con salsa boloñesa', t: 'rápido · 20 min', w: 'Cami, Seba, Flo', today: true } },
+  { day: 'Jueves 3', s: 'Ju 3', alm: { n: 'Lentejas con arroz', t: 'normal · 45 min', w: 'Seba', same: true }, cena: { n: 'Zapallitos italianos rellenos', t: 'normal · 45 min', w: 'Cami, Seba, Flo' } },
+  { day: 'Viernes 4', s: 'Vi 4', alm: null, cena: { n: 'Charquicán', t: 'normal · 40 min', w: 'Cami, Seba, Flo', pending: true } },
+  { day: 'Sábado 5', s: 'Sá 5', alm: { n: 'Pastel de choclo', t: 'sin apuro · 90 min', w: 'Cami, Seba, Flo' }, cena: { n: 'Tortilla de papas', t: 'normal · 30 min', w: 'Cami, Seba, Flo' } },
+  { day: 'Domingo 6', s: 'Do 6', alm: { n: 'Cazuela de vacuno', t: 'sin apuro · 80 min', w: 'Cami, Seba, Flo' }, cena: { n: 'Tallarines con salsa boloñesa', t: 'rápido · 20 min', w: 'Cami, Seba, Flo', same: true } },
+];
+const LIST = [
+  { p: 'Pechuga de pollo entera', e: 'bandeja 1 kg', q: 1, d: ['lun cena'] },
+  { p: 'Arroz grado 2', e: '1 kg', q: 1, d: ['lun cena', 'mar cena', 'jue almuerzo'], s: '~350 g' },
+  { p: 'Lentejas', e: '1 kg', q: 1, d: ['mar cena', 'jue almuerzo'], s: '~450 g' },
+  { p: 'Arvejas congeladas', e: '500 g', q: 1, d: ['lun cena', 'dom almuerzo'], s: '~150 g' },
+  { p: 'Acelga', e: '1 atado', q: 1, d: ['mar almuerzo'] },
+  { p: 'Huevos', e: '12 unidades', q: 1, d: ['mar almuerzo', 'sáb cena'], s: '~4 unidades' },
+  { p: 'Spaghetti', e: '400 g', q: 2, d: ['mié cena', 'dom cena'] },
+  { p: 'Carne molida', e: '500 g', q: 3, d: ['mié cena', 'jue cena', 'sáb almuerzo', 'dom cena'] },
+  { p: 'Salsa de tomate', e: '200 g', q: 3, d: ['mié cena', 'jue cena', 'dom cena'], s: '~100 g' },
+  { p: 'Zapallo italiano', e: '1 unidad', q: 4, d: ['jue cena'] },
+  { p: 'Choclo pastelero congelado', e: '1 kg', q: 1, d: ['sáb almuerzo'] },
+  { p: 'Papas', e: 'malla 2 kg', q: 1, d: ['sáb cena', 'dom almuerzo'], s: '~600 g' },
+  { p: 'Osobuco de vacuno', e: '1 kg', q: 1, d: ['dom almuerzo'] },
+  { p: 'Cebolla', e: 'malla 1 kg', q: 1, d: ['8 comidas'], have: true },
+];
+const BASICS = [
+  { p: 'Aceite vegetal', e: '1 L', q: 1, d: ['9 comidas'], have: true },
+  { p: 'Sal', e: '1 kg', q: 1, d: ['todas'], have: true },
+  { p: 'Comino molido', e: '15 g', q: 1, d: ['mar cena', 'sáb almuerzo'], have: true },
+  { p: 'Orégano', e: '10 g', q: 1, d: ['mié cena', 'dom cena'], have: true },
+];
+const PEOPLE = ['Cami', 'Seba', 'Flo'];
+const DAYS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+const ROUTINE = {
+  almuerzo: { Cami: [0,0,0,0,0,1,1], Seba: [0,1,0,1,0,1,1], Flo: [0,0,0,0,0,1,1], time: ['rápido','rápido','rápido','rápido','rápido','sin apuro','sin apuro'] },
+  cena: { Cami: [1,1,1,1,1,1,1], Seba: [1,1,1,1,1,1,1], Flo: [1,1,1,1,1,1,1], time: ['normal','normal','rápido','normal','normal','normal','rápido'] },
+};
+const TIMES = ['rápido', 'normal', 'sin apuro'];
+
+/* ---------------- Utilidades ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const frame = $('#frame');
+function icons(root = document) {
+  $$('i[data-i]', root).forEach(el => { if (!el.dataset.done && window.ICONS[el.dataset.i]) { el.innerHTML = window.ICONS[el.dataset.i]; el.dataset.done = 1; } });
+}
+function redraw() {
+  requestAnimationFrame(() => {
+    $$('.screen.active *').forEach(el => {
+      if (el.tagName.startsWith('WIRED-')) { try { if (el.wiredRender) el.wiredRender(true); else if (el.requestUpdate) el.requestUpdate(); } catch (err) { /* wired-elements: dibujo opcional */ } }
+    });
+  });
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---------------- Navegación ---------------- */
+const history_ = [];
+let current = null;
+function go(id, opts = {}) {
+  if (current && current !== id && !opts.noPush) history_.push(current);
+  current = id;
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + id));
+  const scr = $('#screen-' + id);
+  frame.dataset.chrome = scr.dataset.chrome || '';
+  const navKey = { elegir: 'menu', carrito: 'lista', afuera: 'semana' }[id] || id;
+  $$('[data-nav]').forEach(n => n.classList.toggle('on', n.dataset.nav === navKey));
+  $('#jump').value = (id === 'semana' && frame.dataset.mode === 'shared') ? 'compartida' : (id === 'vencido' ? 'compartida' : id);
+  if (id === 'afuera') { $('#afuera-1').style.display = ''; $('#afuera-2').style.display = 'none'; $('#afuera-error').style.display = 'none'; }
+  if (id === 'carrito') renderCart();
+  const c = $('.content'); c.scrollTop = 0; window.scrollTo(0, 0);
+  updateHash();
+  redraw();
+}
+function back() { const prev = history_.pop() || 'semana'; go(prev, { noPush: true }); }
+function setDevice(d) {
+  frame.classList.toggle('desktop', d === 'desktop');
+  frame.classList.toggle('mobile', d === 'mobile');
+  $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.device === d));
+  updateHash(); redraw();
+}
+function updateHash() {
+  const d = frame.classList.contains('mobile') ? 'celular' : 'computador';
+  const shared = frame.dataset.mode === 'shared' ? '/enlace' : '';
+  const ob = current === 'onboarding' ? '/paso' + obStep : '';
+  history.replaceState(null, '', '#' + current + ob + shared + '/' + d);
+}
+function enterShared() { frame.dataset.mode = 'shared'; go('semana'); toast('Estás viendo la semana como el resto de la casa'); }
+function exitShared() { frame.dataset.mode = ''; go('enlaces'); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-nav],[data-back],[data-ob-go],[data-shared-enter],[data-shared-exit],[data-pick],[data-revoke]');
+  if (!t) return;
+  if (t.dataset.go) {
+    if (t.dataset.go === 'compartida') { enterShared(); return; }
+    if (t.dataset.ob) setObStep(+t.dataset.ob);
+    go(t.dataset.go);
+  } else if (t.dataset.nav) go(t.dataset.nav);
+  else if (t.hasAttribute('data-back')) back();
+  else if (t.dataset.obGo) {
+    if (+t.dataset.obGo === 2 && obStep === 1 && !(($('#alias-1').value || '').trim())) { $('#ob-alias-error').style.display = ''; return; }
+    setObStep(+t.dataset.obGo); updateHash(); redraw(); $('.content').scrollTop = 0; }
+  else if (t.hasAttribute('data-shared-enter')) enterShared();
+  else if (t.hasAttribute('data-shared-exit')) exitShared();
+  else if (t.dataset.pick) { go('menu'); toast('Cambiaste a ' + t.dataset.pick + ': la lista se recalculó'); }
+  else if (t.hasAttribute('data-revoke')) {
+    const card = t.closest('.box'); card.classList.add('soft', 'muted');
+    $('.chip', card).textContent = 'revocado'; $('.chip', card).classList.add('dash');
+    $$('button, a', card).forEach(b => b.remove());
+    toast('Revocaste el enlace: quien lo abra verá que ya no está activo');
+  }
+});
+$('#jump').addEventListener('change', e => { if (e.target.value === 'compartida') { enterShared(); return; } frame.dataset.mode = ''; go(e.target.value); });
+$$('.seg button').forEach(b => b.addEventListener('click', () => setDevice(b.dataset.device)));
+
+/* ---------------- 1. Primer uso ---------------- */
+let obStep = 1;
+function setObStep(n) {
+  obStep = n;
+  $$('.ob-step').forEach(s => s.style.display = (+s.dataset.step === n) ? '' : 'none');
+  $$('[data-ob-step]').forEach(s => {
+    const k = +s.dataset.obStep;
+    s.classList.toggle('on', k === n); s.classList.toggle('done', k < n);
+  });
+  $('#gen-loading').style.display = 'none'; $('#gen-actions').style.display = '';
+  $('#ob-alias-error').style.display = 'none';
+}
+$('#toggle-body').addEventListener('click', () => { const b = $('#body-data'); b.style.display = b.style.display === 'none' ? '' : 'none'; redraw(); });
+function renderRoutine() {
+  let h = '';
+  for (const meal of ['almuerzo', 'cena']) {
+    h += `<tr class="group"><td colspan="8"><i data-i="${meal === 'almuerzo' ? 'cutlery' : 'dish'}"></i> ${meal === 'almuerzo' ? 'Almuerzo' : 'Cena'}</td></tr>`;
+    for (const p of PEOPLE) {
+      h += `<tr><td><i data-i="user"></i> ${p} come en casa</td>` + ROUTINE[meal][p].map(v => `<td><wired-checkbox ${v ? 'checked' : ''}></wired-checkbox></td>`).join('') + '</tr>';
+    }
+    h += `<tr><td class="muted"><i data-i="clock"></i> Tiempo para cocinar</td>` + ROUTINE[meal].time.map(t => `<td><span class="chip click cycle">${t}</span></td>`).join('') + '</tr>';
+  }
+  $('#routine-body').innerHTML = h;
+  $('#m-daypick').innerHTML = DAYS.map((d, i) => `<span class="chip ${i === 0 ? 'dark' : ''}" data-mday="${i}">${d}</span>`).join('');
+  renderMobileDay(0);
+}
+function renderMobileDay(i) {
+  $$('[data-mday]').forEach(c => c.classList.toggle('dark', +c.dataset.mday === i));
+  let h = `<p class="text-md">${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}</p>`;
+  for (const meal of ['almuerzo', 'cena']) {
+    h += `<div class="stack-sm"><div class="row between"><span class="text-base"><i data-i="${meal === 'almuerzo' ? 'cutlery' : 'dish'}"></i> ${meal === 'almuerzo' ? 'Almuerzo' : 'Cena'}</span><span class="chip click cycle"><i data-i="clock"></i> ${ROUTINE[meal].time[i]}</span></div>`;
+    h += `<div class="row">` + PEOPLE.map(p => `<wired-checkbox ${ROUTINE[meal][p][i] ? 'checked' : ''}>${p}</wired-checkbox>`).join('') + `</div></div>`;
+    if (meal === 'almuerzo') h += '<hr class="sk">';
+  }
+  $('#m-day').innerHTML = h; icons($('#m-day')); redraw();
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-mday]'); if (m) renderMobileDay(+m.dataset.mday);
+  const c = e.target.closest('.cycle');
+  if (c) { const cur = TIMES.findIndex(t => c.textContent.trim() === t); const nxt = TIMES[(cur + 1) % 3]; c.lastChild.textContent = (c.querySelector('i') ? ' ' : '') + nxt; }
+  const fs = e.target.closest('.fake-select');
+  if (fs) { const o = fs.dataset.opts.split('|'); const k = o.indexOf(fs.textContent.trim()); fs.textContent = o[(k + 1) % o.length]; fs.classList.remove('ph'); }
+  const cp = e.target.closest('button');
+  if (cp && cp.textContent.trim() === 'Copiar enlace') toast(cp.closest('#screen-carrito') ? 'Copiaste el enlace del carrito.' : 'Copiaste el enlace. Compártelo con tu casa.');
+  const sp = e.target.closest('#start-pick .chip'); if (sp) $$('#start-pick .chip').forEach(x => x.classList.toggle('dark', x === sp));
+});
+$('#btn-generate').addEventListener('click', () => {
+  $('#gen-actions').style.display = 'none'; $('#gen-loading').style.display = ''; redraw();
+  setTimeout(() => { go('menu'); toast('Tu menú está listo. Revísalo y cambia lo que no te guste.'); }, 1400);
+});
+
+/* ---------------- 2. Mi semana ---------------- */
+function renderRemaining() {
+  const rows = [];
+  MENU.forEach((d, i) => {
+    if (i < 2) return;
+    for (const [k, m] of [['Almuerzo', d.alm], ['Cena', d.cena]]) {
+      if (!m || m.today) continue;
+      rows.push(`<div class="meal"><div class="when"><b>${d.s}</b><br><span class="muted text-xs">${k}</span></div>
+        <div class="grow"><p>${m.n} ${m.pending ? '<span class="chip dash">pendiente</span>' : ''}${m.same ? '<span class="chip dash">mismo plato</span>' : ''}</p>
+        <p class="text-xs muted"><i data-i="user"></i> ${m.w} · ${m.t}</p>
+        <div class="row text-sm" style="margin-top:2px"><span class="a2" data-go="afuera">Comí afuera</span><span class="a2 owner-only" data-go="elegir">Cambiar plato</span></div></div></div>`);
+    }
+  });
+  $('#remaining').innerHTML = rows.join('');
+}
+
+/* ---------------- 3. Menú ---------------- */
+function cell(m, mealName) {
+  if (!m) return `<div class="cell empty"><span><i data-i="hide"></i><br>Nadie ${mealName === 'Almuerzo' ? 'almuerza' : 'cena'} en casa</span></div>`;
+  return `<div class="cell"><p class="dish">${m.n}</p>
+    ${m.same ? '<span class="chip dash">mismo plato</span>' : ''}${m.pending ? '<span class="chip dash">pendiente</span>' : ''}
+    <p class="meta"><i data-i="clock"></i> ${m.t}</p><p class="meta"><i data-i="user"></i> ${m.w}</p>
+    <span class="a text-xs owner-only" data-go="elegir"><i data-i="shuffle"></i> Cambiar plato</span></div>`;
+}
+function renderMenu() {
+  let h = '<table class="menu-table"><tr><th style="width:72px"></th>' + MENU.map(d => `<th>${d.day}</th>`).join('') + '</tr>';
+  for (const [k, key] of [['Almuerzo', 'alm'], ['Cena', 'cena']]) {
+    h += `<tr><th>${k}</th>` + MENU.map(d => `<td>${cell(d[key], k)}</td>`).join('') + '</tr>';
+  }
+  $('#menu-grid').innerHTML = h + '</table>';
+  $('#menu-list').innerHTML = MENU.map(d => `<div class="box" style="margin-bottom:10px;padding:10px 14px"><p class="text-base">${d.day}</p>` +
+    [['Almuerzo', d.alm], ['Cena', d.cena]].map(([k, m]) => m
+      ? `<div class="meal"><div class="when text-sm muted">${k}</div><div class="grow"><p>${m.n} ${m.same ? '<span class="chip dash">mismo plato</span>' : ''}${m.pending ? '<span class="chip dash">pendiente</span>' : ''}</p><p class="text-xs muted">${m.t} · ${m.w}</p><span class="a text-sm owner-only" data-go="elegir"><i data-i="shuffle"></i> Cambiar plato</span></div></div>`
+      : `<div class="meal"><div class="when text-sm muted">${k}</div><div class="grow muted text-sm">Nadie ${k === 'Almuerzo' ? 'almuerza' : 'cena'} en casa</div></div>`).join('') + '</div>').join('');
+}
+
+/* ---------------- 5. Lista ---------------- */
+function itemRow(it, idx, group) {
+  return `<div class="item ${it.have ? 'have' : ''}" data-idx="${idx}" data-group="${group}">
+    <div class="grow">
+      <p class="name text-base">${it.p} <span class="text-xs muted">· ${it.e}</span></p>
+      <div class="dest"><i data-i="arrowRight"></i>${it.d.map(x => `<span class="chip">${x}</span>`).join('')}</div>
+      ${it.s ? `<p class="text-xs muted" style="margin-top:4px"><i data-i="info"></i> Te sobrarán ${it.s}</p>` : ''}
+      <span class="have-tag chip dash" style="margin-top:4px">Ya lo tienes · no va al carrito</span>
+    </div>
+    <div class="qty">×${it.q}</div>
+    <wired-checkbox class="have-cb" ${it.have ? 'checked' : ''}><span class="only-m text-xs">Ya lo tengo</span></wired-checkbox>
+  </div>`;
+}
+function renderList() {
+  $('#list-items').innerHTML = LIST.map((it, i) => itemRow(it, i, 'list')).join('');
+  $('#list-basics').innerHTML = BASICS.map((it, i) => itemRow(it, i, 'basics')).join('');
+  countList();
+}
+function countList() {
+  const all = [...LIST, ...BASICS];
+  $('#count-cart').textContent = all.filter(x => !x.have).length;
+  $('#count-have').textContent = all.filter(x => x.have).length;
+}
+document.addEventListener('change', e => {
+  const cb = e.target.closest && e.target.closest('.have-cb'); if (!cb) return;
+  const row = cb.closest('.item'); const arr = row.dataset.group === 'list' ? LIST : BASICS;
+  const it = arr[+row.dataset.idx]; it.have = cb.checked; row.classList.toggle('have', it.have); countList();
+});
+
+/* ---------------- 6. Carrito ---------------- */
+function renderCart() {
+  const sent = [...LIST, ...BASICS].filter(x => !x.have);
+  $('#sent-count').textContent = sent.length + ' productos';
+  $('#cart-url').textContent = 'https://www.jumbo.cl/?sku=…&qty=' + sent.map(x => x.q).join(',');
+  $('#sent-list').innerHTML = sent.map(x => `<div class="item"><div class="grow"><p>${x.p} <span class="text-xs muted">· ${x.e}</span></p><p class="text-xs muted">para ${x.d.join(', ')}</p></div><div class="qty text-base">×${x.q}</div><a class="text-sm" style="white-space:nowrap">Ver ficha <i data-i="ne"></i></a></div>`).join('');
+  icons($('#sent-list'));
+}
+$('#btn-open-jumbo').addEventListener('click', () => toast('En la app real esto abre tu carrito en jumbo.cl en otra pestaña'));
+
+/* ---------------- 4. Cambiar plato: plato nuevo con IA ---------------- */
+$('#btn-new-dish').addEventListener('click', () => {
+  const box = $('#new-dish'); box.style.display = '';
+  box.innerHTML = '<div class="row"><span class="spin"></span><span>Buscando un plato que cumpla las reglas de esta comida…</span></div>';
+  setTimeout(() => {
+    box.innerHTML = `<div class="box alt row"><span class="img-ph"></span><div class="grow"><p class="text-base">Guiso de zapallo italiano con carne</p>
+      <p class="text-xs muted"><i data-i="clock"></i> 35 min · sin lactosa · sin champiñones</p><p class="text-xs muted"><i data-i="cart"></i> Hay que comprar: nada, usa lo que ya está en casa</p></div>
+      <button class="btn-secondary btn-sm" data-pick="Guiso de zapallo italiano con carne">Usar este plato</button></div>`;
+    icons(box);
+  }, 1300);
+});
+
+/* ---------------- 7. Comí afuera ---------------- */
+$('#btn-afuera').addEventListener('click', () => {
+  const who = $$('#screen-afuera .who').filter(c => c.checked).map(c => c.textContent.trim());
+  if (!who.length) { $('#afuera-error').style.display = ''; return; }
+  if (who.length === PEOPLE.length) { $('#afuera-1').style.display = 'none'; $('#afuera-2').style.display = ''; redraw(); return; }
+  go('semana'); toast(`Listo. ${who.join(' y ')} ${who.length > 1 ? 'comieron' : 'comió'} afuera: el plato se cocina igual para el resto.`);
+});
+$('#btn-move').addEventListener('click', () => { go('semana'); toast('Tallarines con salsa boloñesa quedó para el jueves 3, cena'); });
+
+/* ---------------- 8. Enlaces ---------------- */
+$('#btn-create-link').addEventListener('click', () => {
+  const name = ($('#link-name').value || '').trim() || 'Nuevo enlace';
+  const div = document.createElement('div'); div.className = 'box alt stack-sm';
+  div.innerHTML = `<div class="row between"><span class="text-base">${name.replace(/</g, '')}</span><span class="chip">activo</span></div>
+    <span class="text-sm muted">…/h/q4n8-2vxe · vence el mié 2 dic</span><span class="text-xs">Puede: comí afuera, ya lo tengo</span>
+    <div class="row"><button class="btn-secondary btn-sm"><i data-i="copy"></i> Copiar enlace</button><button class="btn-secondary btn-sm" data-revoke><i data-i="unlink"></i> Revocar enlace</button></div>`;
+  $('#links').prepend(div); icons(div); toast('Creaste el enlace. Cópialo y compártelo con tu casa.');
+});
+
+/* ---------------- Inicio ---------------- */
+renderRoutine(); renderRemaining(); renderMenu(); renderList(); icons();
+(function init() {
+  const parts = (location.hash.slice(1) || '').split('/');
+  const valid = ['onboarding','semana','menu','elegir','lista','carrito','afuera','enlaces','vencido'];
+  let id = valid.includes(parts[0]) ? parts[0] : 'onboarding';
+  if (parts[0] === 'compartida') id = 'semana';
+  const step = parts.find(p => /^paso\d$/.test(p)); setObStep(step ? +step.slice(4) : 1);
+  if (parts.includes('enlace') || parts[0] === 'compartida') frame.dataset.mode = 'shared';
+  const dev = parts.includes('celular') ? 'mobile' : parts.includes('computador') ? 'desktop' : (window.innerWidth < 700 ? 'mobile' : 'desktop');
+  setDevice(dev); go(id, { noPush: true });
+  customElements.whenDefined('wired-card').then(redraw);
+  window.addEventListener('load', () => setTimeout(redraw, 300));
+})();
+</script>
+</body>
+</html>
