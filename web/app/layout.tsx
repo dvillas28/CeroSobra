@@ -1,15 +1,22 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Atkinson_Hyperlegible_Next, Fraunces } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
-
-const fontMono = Geist_Mono({
+// DESIGN.md §3: Fraunces para títulos y platos, Atkinson para todo lo demás.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
+})
+
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--font-atkinson",
+  // next/font no tiene sus métricas para ajustar el respaldo.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
 })
 
 export const metadata: Metadata = {
@@ -25,17 +32,9 @@ export default function RootLayout({
   return (
     <html
       lang="es-CL"
-      suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        "font-sans",
-        geist.variable
-      )}
+      className={cn("antialiased", fraunces.variable, atkinson.variable)}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
