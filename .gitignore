@@ -46,3 +46,6 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# focus group: grabación y transcripción (no se suben, ver consentimiento.md)
+/docs/focus-group/privado/
