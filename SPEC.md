@@ -173,7 +173,7 @@ Por cada entrada:
 - alternativas (extensión);
 - fecha de última verificación.
 
-Se verifica en la ficha de cada producto (no en el listado de búsqueda) antes de usarlo en la app. El catálogo v1 está en `data/catalog.json` con 81 entradas verificadas (CAT-01, 2026-11-26) y crece si hay tiempo; el menú solo puede ser tan variado como el catálogo.
+Se verifica en la ficha de cada producto (no en el listado de búsqueda) antes de usarlo en la app. El catálogo v1 está en `web/data/catalog.json` con 81 entradas verificadas (CAT-01, 2026-11-26) y crece si hay tiempo; el menú solo puede ser tan variado como el catálogo.
 
 ### 5.9 Orden de construcción
 

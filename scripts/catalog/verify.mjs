@@ -9,7 +9,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fetchPage, parseProductPage, sleep } from "./jumbo.mjs";
 
-const CATALOG = new URL("../../data/catalog.json", import.meta.url);
+const CATALOG = new URL("../../web/data/catalog.json", import.meta.url);
 const UNITS = new Set(["g", "ml", "unit"]);
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Santiago" });
 
