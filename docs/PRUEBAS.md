@@ -31,3 +31,16 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 2 | Granel con `qty=1` | Abrir `/?sku=18784,10583&qty=1,1` (camote a granel, tramo de 0,5 kg; trutro, tramo de 0,85 kg) | Saber si `qty=1` es un tramo o 1 kg | ✅ Camote 500 g y trutro 850 g: `qty=1` es un tramo |
 | 3 | Granel con `qty=3` | Abrir `/?sku=18784&qty=3` | 3 tramos = 1,5 kg | ✅ Camote 1.5 kg |
 
+
+## 2026-11-28 · Base del proyecto Next.js + shadcn en `web/` (APP-01, base)
+
+- **Qué se probó:** la página inicial de `web/` con `npm run dev`, abierta en el navegador de vista previa en computador (1536 × 960) y en celular (iPhone SE, 375 × 667).
+- **Lint, typecheck y build:** `npm run lint`, `npm run typecheck` y `npm run build`, ejecutados desde `web/`, terminan sin errores ni advertencias.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | La página carga | Abrir `http://localhost:3000/` | Título "[Nombre]" y el texto "Configura tu hogar una vez: después solo armas la semana" | ✅ |
+| 2 | Idioma del documento | Leer el atributo `lang` de `<html>` | `es-CL` | ✅ |
+| 3 | Celular sin scroll horizontal | Cambiar a iPhone SE | El contenido cabe a lo ancho | ✅ Sin desborde |
+| 4 | Errores en la consola | Recargar y revisar la consola y la red | Sin errores; todas las peticiones con 200 | ✅ Solo el aviso de HMR conectado |
+| 5 | Catálogo en su nueva ruta | `node scripts/catalog/coverage.mjs` desde la raíz | Lee `web/data/catalog.json` y entrega la cobertura | ✅ |
