@@ -30,7 +30,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | DIS-05 | Sistema de diseño `DESIGN.md` | ✅ | `DESIGN.md` v1 (paleta y tipografía del moodboard con contraste AA medido, reglas por componente y bloque CSS para shadcn), escrito con `frontend-design` y aprobado por el autor; registro en `docs/evidencia-ia.md`. Se revisa en FG-04 | 2026-11-27 |
 | DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
 | DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
-| DIS-08 | Plan de construcción | ⬜ | | |
+| DIS-08 | Plan de construcción | 🟡 | Rama `docs/build-plan`; skill `writing-plans` instalada (`skills-lock.json`) | 2026-11-29 |
 | CAT-01 | Catálogo curado v1 con SKU verificados | ✅ | `data/catalog.json` (81 entradas verificadas en su ficha), `docs/catalogo/platos-base.md` (36 platos) y `scripts/catalog/` (search, verify, coverage); probado con carrito de invitado (81/81 productos; granel `qty=1` = un tramo) en `docs/PRUEBAS.md`. PR #11, commit `c1868aa` | 2026-11-26 |
 
 ## Preparación del agente
