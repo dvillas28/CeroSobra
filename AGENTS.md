@@ -94,6 +94,7 @@ Las siguientes reglas aplican en todo momento:
 | Tarea                                                            | Skill                                               |
 | ---------------------------------------------------------------- | --------------------------------------------------- |
 | Cualquier funcionalidad o cambio nuevo, antes de escribir código | `brainstorming`                                     |
+| Plan de construcción, después de `brainstorming`                 | `writing-plans`                                     |
 | Diagramas de flujo y de organización                             | `show-me`                                           |
 | Wireframes                                                       | `wireframer`                                        |
 | Componentes e interfaz                                           | `shadcn` y `frontend-design`, siguiendo `DESIGN.md` |
