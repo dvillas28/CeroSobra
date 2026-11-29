@@ -1,8 +1,6 @@
 # Qué estamos construyendo
 
-<!-- TODO: reemplazar "(su nombre sigue pendiente)" por el nombre de la app. -->
-
-Estamos construyendo (su nombre sigue pendiente) una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo lo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quede sin destino cuando los planes cambian.
+Estamos construyendo **CeroSobra**, una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo lo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quede sin destino cuando los planes cambian.
 
 En el archivo de [especificaciones](SPEC.md) encontrarás información más detallada sobre la aplicación.
 

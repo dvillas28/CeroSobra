@@ -1,6 +1,6 @@
 # Textos de interfaz (DIS-07)
 
-- **Versión:** v2, 2026-11-28, con los cambios del [focus group](../focus-group/reporte.md) (FG-04). Se revisa de nuevo cuando se elija el nombre de la app.
+- **Versión:** v3, 2026-11-29, con el nombre de la app (AGT-03). La v2 (2026-11-28) incorporó los cambios del [focus group](../focus-group/reporte.md) (FG-04). Con el nombre se revisaron los textos y ninguno más cambia, porque ninguno nombraba la app.
 - **Fuentes:** [wireframes](wireframes/README.md) (DIS-06), [`SPEC.md`](../../SPEC.md) (secciones 5 y 7) y las reglas de [`AGENTS.md`](../../AGENTS.md).
 - **Uso:** es la referencia de los textos para el prototipo del focus group y para la app (APP-01 en adelante). Si la app necesita un texto que no está aquí, se agrega a este documento con las mismas reglas.
 
@@ -12,7 +12,7 @@
 4. **Un permiso no habilitado también dice cómo seguir:** a quién pedírselo.
 5. **Sin precios, stock ni comuna.** Cuando haga falta, se dice que se ven en Jumbo.
 6. **Nombres de personas:** siempre el alias que eligió el hogar. Los ejemplos usan Cami, Seba y Flo.
-7. **El nombre de la app** queda como `[Nombre]` hasta que se decida.
+7. **El nombre de la app es CeroSobra**, escrito junto y con dos mayúsculas. Va en la barra lateral, en la barra superior del celular y en el título de la pestaña. El prototipo del focus group conserva `[Nombre]`, porque es evidencia de lo que vio el grupo.
 
 ## Textos fijos
 

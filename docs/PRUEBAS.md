@@ -63,3 +63,14 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 9 | Título de pantalla en celular | Página inicial a 375 px | Fraunces 600, 28/34 px; margen lateral de 16 px; sin scroll horizontal | ✅ |
 | 10 | Título de pantalla en computador | Página inicial a 1280 px | 32/38 px; margen lateral de 32 px; ancho máximo de 1120 px | ✅ |
 | 11 | Consola | Revisar la consola y la red | Sin errores; todas las peticiones con 200 | ✅ |
+
+## 2026-11-29 · Nombre de la app en `web/` (AGT-03)
+
+- **Qué se probó:** la página inicial de `web/` con `npm run dev`, abierta en el navegador de vista previa en computador (1536 × 960) y en celular (iPhone SE, 375 × 667).
+- **Lint, typecheck y build:** `npm run lint`, `npm run typecheck` y `npm run build`, ejecutados desde `web/`, terminan sin errores ni advertencias.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Nombre en la página | Abrir `http://localhost:3000/` | Título "CeroSobra" en Fraunces | ✅ |
+| 2 | Nombre en la pestaña | Leer `document.title` | "CeroSobra" | ✅ |
+| 3 | Celular sin scroll horizontal | Cambiar a iPhone SE | El título cabe a lo ancho | ✅ Sin desborde |
