@@ -199,6 +199,8 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Alias repetido | Ya hay una persona llamada Cami. Usa otro alias para distinguirlas. | — |
 | Datos del cuerpo incompletos | Completa peso, altura, edad, sexo y actividad para calcular la porción, o elige cuánto come. | **Calcular porción** |
 | Dato del cuerpo fuera de rango | Revisa el peso: escribe un número entre 2 y 300 kg. | — |
+| Altura fuera de rango | Revisa la altura: escribe un número entre 50 y 250 cm. | — |
+| Edad fuera de rango | Revisa la edad: escribe un número entre 1 y 120 años. | — |
 | Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
 | El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
