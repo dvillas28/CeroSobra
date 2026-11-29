@@ -20,7 +20,7 @@ const atkinson = Atkinson_Hyperlegible_Next({
 })
 
 export const metadata: Metadata = {
-  title: "[Nombre]",
+  title: "CeroSobra",
   description: "Arma el menú de tu semana y compra solo lo que necesita.",
 }
 
