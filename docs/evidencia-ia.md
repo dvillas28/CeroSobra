@@ -15,6 +15,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Sistema de diseño (DIS-05) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `frontend-design` | "Vamos con DIS-05" y aprobación del diseño corto `docs/superpowers/specs/2026-11-27-design-system-design.md` | [`DESIGN.md`](../DESIGN.md) | 2026-11-27 |
 | Reporte del focus group y `SPEC.md` v2 (FG-04) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Vamos con las tareas de Linear de hoy" y aprobación de la clasificación de observaciones y del diseño corto `docs/superpowers/specs/2026-11-28-fg-04-design.md` | [`docs/focus-group/reporte.md`](focus-group/reporte.md) y [`SPEC.md`](../SPEC.md) v2 | 2026-11-28 |
 | Nombre de la app (AGT-03) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` y búsqueda web | "Me interesa primero cerrar el AGT-03. Veamos posibles nombres para la aplicación" (contexto: `AGENTS.md`, `SPEC.md`, `docs/MOODBOARD.md` y `docs/diseno/textos-interfaz.md`) | **CeroSobra**, aplicado en [`AGENTS.md`](../AGENTS.md), [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) v3 y `web/app/` | 2026-11-29 |
+| Diseño y plan de construcción (DIS-08) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `writing-plans` y un subagente revisor | "Hola, quiero comenzar con la tarea DIS-08" y aprobación del diseño `docs/superpowers/specs/2026-11-29-build-plan-design.md` (contexto: `SPEC.md` v2, DIS-02, DIS-03, wireframes, `DESIGN.md`, textos de interfaz y el catálogo) | [diseño](superpowers/specs/2026-11-29-build-plan-design.md), [plan](superpowers/plans/2026-11-29-cerosobra-build.md) y [`SPEC.md`](../SPEC.md) v2.1 | 2026-11-29 |
 
 ## Detalle
 
@@ -164,3 +165,17 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
   - Con búsqueda web, la IA revisó si cada candidato chocaba con una marca: Justito se parece a Justo (startup chilena de delivery), Tally comparte nombre con tally.so, EasyDish ya existe como app de delivery, y SmartCart, SmartList y GroceryIQ ya son apps o plataformas de supermercado. CeroSobra no tiene coincidencias.
   - La IA advirtió que "cero" promete más de lo que la app garantiza, porque las cantidades se redondean hacia arriba por envase y pueden quedar restos.
 - **Intervención del autor:** tomó las decisiones de arriba. No hubo retoque a mano.
+
+### Diseño y plan de construcción (DIS-08)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5, las skills de terceros `brainstorming` y `writing-plans` (instalada para esta tarea desde `obra/superpowers`) y un subagente que leyó el diseño como constructor.
+- **Prompt del autor:** "Hola, quiero comenzar con la tarea DIS-08. Revisa el estado de Linear para ver si podemos comenzar con eso".
+- **Contexto que usó la IA:** `SPEC.md` v2 (en especial §10, decisiones que quedan al constructor), el modelo de datos (DIS-03), el flujo de pantallas (DIS-02), los wireframes (DIS-06), `DESIGN.md`, `docs/diseno/textos-interfaz.md`, `web/data/catalog.json` y el estado de `web/`.
+- **Hallazgos de la IA antes de preguntar:** al catálogo le faltaba el campo `category` que exige `SPEC.md` §5.8, DB-01 no se puede separar de APP-02 y la regla de servicios gratuitos limita el proveedor de IA.
+- **Decisiones del autor** (la IA propuso y el autor eligió):
+  1. Alcance: "Todo debe funcionar sí o sí", así que el plan cubre los tres niveles de `SPEC.md` §5.9.
+  2. Proveedor de IA: Google Gemini con su plan gratuito ("es un MVP así que Google Gemini bastará"), frente a Claude (de pago) y Groq.
+  3. Arquitectura: guardar las decisiones y calcular la lista, en vez de guardar la lista armada o hacer una API REST.
+  4. Después de la revisión del subagente: lo que sobra de los envases pasa a la semana siguiente (cambio a `SPEC.md` v2.1) y el calendario con despliegue tras APP-03 y las tareas nuevas APP-07 y APP-08.
+- **Iteraciones:** el subagente revisor hizo 6 preguntas. La IA resolvió 4 con el `SPEC.md` (volver a generar el enlace sin comprar, "comí afuera" antes de comprar, revisar restricciones al correr un plato y quién crea las credenciales) y llevó 2 al autor. Al escribir el plan, la IA corrigió el tiempo de "sin apuro" (sin límite, como dicen los textos de interfaz) y agregó a la tabla de compras las comidas que cubre cada compra.
+- **Intervención del autor:** tomó las decisiones de arriba y aprobó el diseño y el plan. No hubo retoque a mano.

@@ -1,6 +1,6 @@
 # SPEC — Carrito de supermercado con destino
 
-- **Versión:** v2 (2026-11-28), con los cambios del focus group (FG-04). La v1 salió del brainstorming del 2026-11-24.
+- **Versión:** v2.1 (2026-11-29): lo que sobra de los envases pasa a la semana siguiente (DIS-08, [diseño de construcción](docs/superpowers/specs/2026-11-29-build-plan-design.md)). La v2 (2026-11-28) trajo los cambios del focus group (FG-04) y la v1 salió del brainstorming del 2026-11-24.
 - **Proyecto:** Proyecto 3 IIC103G, individual. Entrega el 2026-12-06 a las 22:00.
 - **Fuentes:** [investigación del carrito de Jumbo](docs/investigacion/jumbo-carrito-por-url.md), [resumen del enunciado](docs/enunciado/Proyecto3_Enunciado_IIC103G_2026-2.resumen.md), [reporte del focus group](docs/focus-group/reporte.md).
 
@@ -108,7 +108,7 @@ La app le quita esa incertidumbre: arma un menú semanal para su hogar, compra s
 
 ### 5.4 Menú semanal
 
-1. El servidor le pide a la IA un menú para las comidas de la semana, entregándole: el catálogo (código, nombre, envase), las restricciones de las personas que comen en cada comida, el tiempo disponible de cada comida, el máximo de repeticiones y la indicación de preferir ingredientes que aprovechen envases completos.
+1. El servidor le pide a la IA un menú para las comidas de la semana, entregándole: el catálogo (código, nombre, envase), las restricciones de las personas que comen en cada comida, el tiempo disponible de cada comida, el máximo de repeticiones, lo que hay en casa (5.6) para que lo prefiera y la indicación de preferir ingredientes que aprovechen envases completos.
 2. La IA devuelve JSON: por cada comida, un plato con nombre, tiempo estimado y lista de ingredientes (código de catálogo + cantidad para una porción base de 1,0×, **en la unidad de esa entrada del catálogo**: g, ml o unidad).
 3. El código **valida** (sección 6). Si falla, reintenta pidiendo corregir lo que no pasó.
 4. El código calcula las cantidades: cantidad por porción base × (suma de los factores de quienes comen esa comida + número de invitados).
@@ -139,7 +139,7 @@ Los platos repetidos se permiten hasta el máximo configurado y se muestran como
 ### 5.6 Seguimiento durante la semana
 
 - **Semana** *(decisión del agente)*: 7 días desde la fecha de inicio que elige la persona al armar el menú. Las comidas que ya pasaron no se incluyen. Hay una semana activa por hogar; la siguiente se arma cuando la persona lo pide.
-- **Lo que hay en casa:** la app lleva, por semana, lo comprado (más lo que se marcó "ya lo tengo") menos lo que usaron las comidas ya cocinadas. Si el menú cambia después de comprar (se cambia un plato, se corre uno), el nuevo carrito trae **solo lo que falta** respecto de lo que hay en casa. Generar el enlace otra vez no duplica lo ya comprado.
+- **Lo que hay en casa:** la app lleva, por hogar y a través de las semanas, lo comprado (más lo que se marcó "ya lo tengo" esa semana) menos lo que usaron las comidas ya cocinadas. Lo que sobra de los envases pasa a la semana siguiente: el menú nuevo intenta usarlo y la lista lo descuenta. Lo perecible que sobra cuenta solo una semana más. Si el menú cambia después de comprar (se cambia un plato, se corre uno), el nuevo carrito trae **solo lo que falta** respecto de lo que hay en casa. Generar el enlace otra vez no duplica lo ya comprado.
 - La app muestra las comidas que quedan de la semana.
 - **"Comí afuera"**: quien lo marca elige **quiénes** comieron afuera, con una casilla por alias. Cualquiera con ese permiso (dueño o enlace) puede marcar por cualquiera; los enlaces no están atados a una persona. Si todos los que comían ahí quedan marcados, el plato queda **pendiente** porque sus ingredientes ya están en casa. Si quedan marcados solo algunos, el plato se cocina igual y la porción sobrante no se reasigna en la v1.
 - Con un plato pendiente, la app ofrece **correrlo a una comida posterior** de la misma semana, solo a comidas donde quepa en tiempo. El plato que estaba ahí se corre a su vez y lo que no alcance a entrar pasa a la semana siguiente. Un plato corrido se cocina con lo que ya hay en casa, aunque en la nueva comida coman otras personas; no se vuelve a comprar.
