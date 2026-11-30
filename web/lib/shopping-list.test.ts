@@ -29,14 +29,13 @@ function meal(id: string, date: string, ingredients: Ingredient[], overrides: Pa
 
 function build(
   meals: PlannedMeal[],
-  opts: { alreadyHave?: string[]; pantry?: Record<string, number>; covered?: string[] } = {},
+  opts: { alreadyHave?: string[]; pantry?: Record<string, number> } = {},
 ): ShoppingList {
   return buildShoppingList({
     meals,
     now: NOW,
     alreadyHave: new Set(opts.alreadyHave ?? []),
     pantry: new Map(Object.entries(opts.pantry ?? {})),
-    covered: (id) => (opts.covered ?? []).includes(id),
   })
 }
 
@@ -115,7 +114,7 @@ describe("buildShoppingList", () => {
     expect(allItems(build(meals))).toEqual([])
   })
 
-  it("counts only who eats at home while no purchase covers the meal", () => {
+  it("counts only who eats at home", () => {
     const meals = [
       meal("m1", "2026-12-01", [{ code: "arroz", qty: 100 }], {
         guests: 0,
@@ -126,7 +125,6 @@ describe("buildShoppingList", () => {
       }),
     ]
     expect(find(build(meals), "arroz")!.needed).toBe(100)
-    expect(find(build(meals, { covered: ["m1"] }), "arroz")!.needed).toBe(200)
   })
 
   it("shows carried meals as already at home and keeps them out of the cart", () => {

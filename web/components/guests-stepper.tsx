@@ -1,23 +1,36 @@
 "use client"
 
 import { Minus, Plus } from "lucide-react"
-import { useOptimistic, useState, useTransition } from "react"
+import { useRef, useState } from "react"
 
 import { setGuests } from "@/app/week/actions"
 import { Button } from "@/components/ui/button"
+import { PEOPLE_MESSAGES } from "@/lib/people"
 import { MAX_GUESTS } from "@/lib/week-builder"
 
-/** Guests of one meal, changed one at a time during the week. `label` names the meal for screen readers. */
+/**
+ * Guests of one meal, changed one at a time during the week. Every click counts, even
+ * quick ones: the number changes at once and the saves run one after the other, so the
+ * last one stored is the last one shown. `label` names the meal for screen readers.
+ */
 export function GuestsStepper({ mealId, guests, label }: { mealId: string; guests: number; label: string }) {
-  const [value, setValue] = useOptimistic(guests)
-  const [, startTransition] = useTransition()
+  const [value, setValue] = useState(guests)
   const [error, setError] = useState<string | null>(null)
+  const current = useRef(guests)
+  const queue = useRef<Promise<void>>(Promise.resolve())
 
-  function change(next: number) {
-    startTransition(async () => {
-      setValue(next)
-      const result = await setGuests(mealId, next)
-      setError(result?.error ?? null)
+  function change(delta: number) {
+    const next = Math.min(MAX_GUESTS, Math.max(0, current.current + delta))
+    if (next === current.current) return
+    current.current = next
+    setValue(next)
+    queue.current = queue.current.then(async () => {
+      try {
+        const result = await setGuests(mealId, next)
+        setError(result?.error ?? null)
+      } catch {
+        setError(PEOPLE_MESSAGES.unexpected)
+      }
     })
   }
 
@@ -29,7 +42,7 @@ export function GuestsStepper({ mealId, guests, label }: { mealId: string; guest
           size="icon"
           aria-label={`Quitar un invitado del ${label}`}
           disabled={value <= 0}
-          onClick={() => change(value - 1)}
+          onClick={() => change(-1)}
         >
           <Minus aria-hidden />
         </Button>
@@ -41,7 +54,7 @@ export function GuestsStepper({ mealId, guests, label }: { mealId: string; guest
           size="icon"
           aria-label={`Sumar un invitado al ${label}`}
           disabled={value >= MAX_GUESTS}
-          onClick={() => change(value + 1)}
+          onClick={() => change(1)}
         >
           <Plus aria-hidden />
         </Button>

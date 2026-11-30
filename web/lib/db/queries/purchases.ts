@@ -59,14 +59,7 @@ export async function loadShoppingList(
     db.select({ householdId: week.householdId }).from(week).where(eq(week.id, weekId)),
   ])
   const pantry = await loadPantry(owner.householdId, now)
-  const coveredIds = new Set(purchases.flatMap((p) => p.mealIds))
-  const list = buildShoppingList({
-    meals: state.meals,
-    now,
-    alreadyHave: state.alreadyHave,
-    pantry,
-    covered: (mealId) => coveredIds.has(mealId),
-  })
+  const list = buildShoppingList({ meals: state.meals, now, alreadyHave: state.alreadyHave, pantry })
   return { state, purchases, list, pantry }
 }
 
