@@ -60,6 +60,26 @@ export function computePantry(weeks: PantryWeek[], now: Date): Map<string, numbe
   return stock
 }
 
+/**
+ * What will be left at home after the meals still ahead this week (Mi semana › En casa):
+ * the pantry minus what the planned meals with a dish still need.
+ */
+export function leftoversAfterWeek(
+  pantry: Map<string, number>,
+  meals: PlannedMeal[],
+  now: Date,
+  covered: (mealId: string) => boolean,
+): Map<string, number> {
+  const left = new Map(pantry)
+  for (const meal of meals) {
+    if (!meal.dish || meal.state !== "planned" || isMealPast(meal, now)) continue
+    for (const [code, qty] of mealNeeds(meal, covered(meal.id))) {
+      left.set(code, roundQty(Math.max(0, (left.get(code) ?? 0) - qty)))
+    }
+  }
+  return left
+}
+
 /** The pantry as a short list for the menu prompt and Mi semana: only what is left. */
 export function pantryLeftovers(pantry: Map<string, number>): { code: string; qty: number }[] {
   return [...pantry]

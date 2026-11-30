@@ -1,6 +1,6 @@
 "use client"
 
-import { CookingPot, ListChecks, LogOut } from "lucide-react"
+import { CookingPot, House, ListChecks, LogOut } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -9,10 +9,11 @@ import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 /**
- * DESIGN.md §6.9. Only screens that exist are listed; Mi semana and Ajustes
- * del hogar join as their phases are built.
+ * DESIGN.md §6.9. Only screens that exist are listed; Ajustes del hogar joins
+ * with its phase.
  */
 const LINKS = [
+  { href: "/week", label: "Mi semana", short: "Mi semana", icon: House },
   { href: "/week/menu", label: "Menú", short: "Menú", icon: CookingPot },
   { href: "/week/list", label: "Lista de compras", short: "Lista", icon: ListChecks },
 ]
@@ -38,7 +39,9 @@ function SignOutButton({ className }: { className?: string }) {
 
 export function AppNav() {
   const pathname = usePathname()
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  // "/week" is Mi semana only: its subpages belong to the other links.
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/week" && pathname.startsWith(`${href}/`)) || (href === "/week" && pathname.startsWith("/week/meals/"))
 
   return (
     <>

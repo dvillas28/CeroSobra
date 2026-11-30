@@ -116,6 +116,13 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Botones y enlaces | **Comí afuera** · **Cambiar plato** · **Armar semana siguiente** · Ver lista de compras · Ver lo que enviaste a Jumbo · Administrar enlaces |
 | Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
 | Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
+| Próxima comida (si hoy ya no queda ninguna, agregado en APP-07) | Próxima comida · jueves 3 · almuerzo |
+| Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente del miércoles 2, cena. Sus ingredientes ya están en casa. · **Correr plato** |
+| Quien comió afuera (APP-07) | Comió afuera: Seba |
+| Invitados de cada comida (APP-07) | 2 invitados · lector de pantalla: Sumar un invitado al jue 3 dic, cena · Quitar un invitado del jue 3 dic, cena |
+| Compra sin carrito todavía (APP-07) | Todavía no armas el carrito de esta semana. |
+| En casa sin sobras (APP-07) | Todavía no sobra nada de los envases. Cuando compres, aquí verás lo que queda para la próxima semana. |
+| Semana terminada (APP-07) | Ya pasaron todas las comidas de esta semana. Arma la semana siguiente para seguir. |
 
 ### 3. Menú semanal
 
