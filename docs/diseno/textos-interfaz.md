@@ -210,6 +210,26 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Botones | **Correr plato** · **Decidir después** |
 | Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena. |
 
+### 7 bis. Semana siguiente y Ajustes del hogar (agregado en APP-07)
+
+| Elemento | Texto |
+|---|---|
+| **Semana siguiente** · Título | ¿Desde qué día armamos la semana siguiente? |
+| Ayuda | El menú cubre 7 días desde la fecha que elijas. Los platos pendientes entran primero y lo que sobró en casa se usa antes de comprar. |
+| Resumen | (los del paso 3) · 1 plato pendiente de la semana pasada |
+| Repetir semana | Usa el menú de la semana pasada para no armarlo de nuevo. Los platos que no calcen con la rutina de esta semana quedan para cambiar. |
+| Cargando al repetir | Copiando el menú de la semana pasada… |
+| Menú repetido con comidas sin plato | Repetimos el menú de la semana pasada. Los platos que no calzan con la rutina de esta semana quedaron sin plato: cámbialos o vuelve a armar esas comidas. |
+| Botones | **Volver a Mi semana** · **Repetir el menú de la semana pasada** · **Armar menú de la semana** |
+| **Ajustes del hogar** · Título | Ajustes del hogar |
+| Secciones | Personas · Rutina · Mismo plato |
+| Personas | Cami · porción 1,0× |
+| Rutina | Quién come en casa cada día y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente. |
+| Mismo plato | Máximo de veces que se repite un plato en la semana · ayuda: Se usa al armar el menú y al cambiar un plato. |
+| Botones | **Editar personas** · **Editar rutina** · **Guardar máximo de repeticiones** · **Guardar personas** · **Guardar rutina** · **Volver a Ajustes del hogar** |
+| Confirmaciones | Guardaste las personas de tu casa. · Guardaste la rutina. Se usa al armar la semana siguiente. · Guardaste el máximo de repeticiones. |
+| Rutina en Ajustes · Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente; si un día cambia el plan, usa "Comí afuera". |
+
 ### 8. Enlaces compartidos (Ajustes del hogar)
 
 | Elemento | Texto |

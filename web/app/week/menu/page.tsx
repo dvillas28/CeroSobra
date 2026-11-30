@@ -20,11 +20,13 @@ const MESSAGES = {
   ready: "Tu menú está listo. Revísalo y cambia lo que no te guste.",
   invalid:
     "No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar.",
+  repeated:
+    "Repetimos el menú de la semana pasada. Los platos que no calzan con la rutina de esta semana quedaron sin plato: cámbialos o vuelve a armar esas comidas.",
   unavailable: "No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo.",
 }
 
 export default async function Page(props: PageProps<"/week/menu">) {
-  const { changed } = await props.searchParams
+  const { changed, repeated } = await props.searchParams
   const { householdId } = await requireOwner()
   const weekId = await findActiveWeekId(householdId)
   if (!weekId) redirect(await nextOwnerRoute(householdId))
@@ -32,7 +34,9 @@ export default async function Page(props: PageProps<"/week/menu">) {
   const [{ week, meals }, maxRepeats] = await Promise.all([loadWeekState(weekId), loadMaxRepeats(householdId)])
   const missing = meals.filter((m) => m.state === "planned" && !m.dish && eatsSomeone(m))
   const changedMeal = typeof changed === "string" ? meals.find((m) => m.id === changed) : undefined
-  const problem = missing.some((m) => m.buildError === "unavailable")
+  const problem = repeated && missing.length > 0
+    ? MESSAGES.repeated
+    : missing.some((m) => m.buildError === "unavailable")
     ? MESSAGES.unavailable
     : missing.length > 0
       ? MESSAGES.invalid

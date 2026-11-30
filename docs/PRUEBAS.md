@@ -217,3 +217,20 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 2 | Usar un plato del recetario | "Usar este plato" en Tacos de porotos negros | Vuelve al menú con "Cambiaste a Tacos de porotos negros: la lista se recalculó."; la lista se recalcula y el carrito trae solo lo que falta | ✅ "1 producto va al carrito" (carne molida, porque el Pastel de choclo quedó en la cena del dom 6, que tiene 2 invitados) |
 | 3 | Generar con IA | "Generar plato nuevo con IA" en el sáb 5 almuerzo desde Mi semana | Mientras corre: "Buscando un plato que cumpla las reglas de esta comida…"; luego Mi semana con "Cambiaste a Merluza con puré: la lista se recalculó." | ✅ Unos 6 s |
 | 4 | Menú con los estados nuevos | Ver el menú | La comida pendiente lleva el borde de tomate y la etiqueta "Pendiente"; ninguna comida sin nadie que coma muestra "No pudimos armar un menú…" | ✅ |
+
+## 2026-11-30 · Semana siguiente, repetir el menú y Ajustes del hogar (APP-07, Task 22)
+
+- **Qué se probó:** `/settings`, `/settings/people`, `/settings/routine` y `/week/new` con la misma cuenta de prueba, que tenía un plato pendiente (Garbanzos con arroz) en la semana lun 30 nov – dom 6 dic, en computador (1280 × 900).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (164 pruebas) y `npm run build`, ejecutados desde `web/` con el servidor de desarrollo detenido, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Ajustes del hogar | Abrir "Ajustes del hogar" en la barra lateral | Personas (Cami y Seba con su porción, "Editar personas"), Rutina ("Editar rutina") y Mismo plato con "Guardar máximo de repeticiones" como único botón principal | ✅ La primera carga mostró un aviso de hidratación de Next porque la barra lateral se editó con el servidor corriendo; después de reiniciar el servidor no volvió a aparecer |
+| 2 | Máximo de repeticiones | Escribir 9 → guardar; luego 3 → guardar | Con 9: "Elige cuántas veces se puede repetir un plato, entre 1 y 7."; con 3: "Guardaste el máximo de repeticiones." | ✅ |
+| 3 | Editar la rutina | "Editar rutina" → martes almuerzo a "rápido" → "Guardar rutina" | Vuelve a Ajustes con "Guardaste la rutina. Se usa al armar la semana siguiente." | ✅ |
+| 4 | Editar personas | "Editar personas" → "Guardar personas" | Vuelve a Ajustes con "Guardaste las personas de tu casa."; hay "Volver a Ajustes del hogar" | ✅ |
+| 5 | Semana siguiente | "Armar semana siguiente" en Mi semana | Primer día lun 7 dic (el día después de la semana actual) y el resumen "lun 7 dic – dom 13 dic · 14 comidas en casa · 1 plato pendiente de la semana pasada" | ✅ |
+| 6 | Repetir el menú | "Repetir el menú de la semana pasada" | Mientras corre: "Copiando el menú de la semana pasada…"; luego el menú nuevo con el pendiente en la primera comida (lun 7 almuerzo), cada plato en el mismo día y comida, y el martes almuerzo sin plato (Tallarines dura 30 min y ahora es rápido), con "Repetimos el menú de la semana pasada…" y "Volver a armar el menú" | ✅ El pendiente también se copiaba como plato normal de su comida original (mar cena); ahora solo se copian platos que se cocinaron en su comida |
+| 7 | Lista con el pendiente | Abrir la lista de la semana nueva | "Ya en casa por un plato pendiente" con los ingredientes de Garbanzos con arroz para "Lun almuerzo"; el resto se compra descontando lo que sobra en casa | ✅ La primera vez salió "0 productos van al carrito", porque las comidas que quedaban de la semana anterior (la prueba fue el lunes) no se descontaban de lo que hay en casa; ahora sí y salen 11 productos |
+| 8 | Mi semana con el pendiente | Abrir Mi semana | "Próxima comida · lunes 7 · almuerzo" y "Garbanzos con arroz quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el lunes 7 en el almuerzo." | ✅ Decía "en la almuerzo"; corregido |
+| 9 | Armar con IA | "Armar semana siguiente" → "Armar menú de la semana" | Se cierra la semana anterior y el menú del lun 14 – dom 20 dic queda con 14 platos y "Tu menú está listo…" | ✅ Unos 15 s |

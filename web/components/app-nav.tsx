@@ -1,6 +1,6 @@
 "use client"
 
-import { CookingPot, House, ListChecks, LogOut } from "lucide-react"
+import { CookingPot, House, ListChecks, LogOut, SlidersHorizontal } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -9,13 +9,13 @@ import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 /**
- * DESIGN.md §6.9. Only screens that exist are listed; Ajustes del hogar joins
- * with its phase.
+ * DESIGN.md §6.9: Mi semana, Menú, Lista de compras and Ajustes del hogar.
  */
 const LINKS = [
   { href: "/week", label: "Mi semana", short: "Mi semana", icon: House },
   { href: "/week/menu", label: "Menú", short: "Menú", icon: CookingPot },
   { href: "/week/list", label: "Lista de compras", short: "Lista", icon: ListChecks },
+  { href: "/settings", label: "Ajustes del hogar", short: "Ajustes", icon: SlidersHorizontal },
 ]
 
 function SignOutButton({ className }: { className?: string }) {
