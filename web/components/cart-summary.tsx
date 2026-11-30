@@ -1,6 +1,6 @@
 import { ArrowUpRight, CircleCheck, TriangleAlert } from "lucide-react"
 
-import { CopyLinkButton } from "@/components/copy-link-button"
+import { CartLinkCard } from "@/components/cart-link-card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { buttonVariants } from "@/components/ui/button"
 import { CART_MESSAGES } from "@/lib/cart-link"
@@ -13,16 +13,7 @@ export type SentItem = { code: string; qty: number; entry: CatalogEntry; destina
 export function CartSummary({ url, items }: { url: string; items: SentItem[] }) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 md:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-          <a href={url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ className: "w-full sm:w-fit" })}>
-            <ArrowUpRight aria-hidden />
-            Abrir carrito en Jumbo
-          </a>
-          <CopyLinkButton url={url} />
-        </div>
-        <p className="text-sm break-all text-muted-foreground">{url}</p>
-      </div>
+      <CartLinkCard url={url} />
 
       <Alert variant="warning">
         <TriangleAlert aria-hidden />
