@@ -3,8 +3,8 @@
 import { redirect } from "next/navigation"
 
 import type { StartWeekInput } from "@/app/onboarding/start/actions"
-import { todayInChile } from "@/lib/dates"
-import { createWeek, findActiveWeekId } from "@/lib/db/queries/week"
+import { addDays, todayInChile } from "@/lib/dates"
+import { createWeek, findActiveWeekId, loadWeekState } from "@/lib/db/queries/week"
 import { runMenuBuild } from "@/lib/menu-build"
 import { PEOPLE_MESSAGES } from "@/lib/people"
 import { requireOwner } from "@/lib/session"
@@ -21,10 +21,12 @@ export async function startNextWeek(
   const { householdId } = await requireOwner()
   const now = new Date()
   const guests = Object.fromEntries(Object.entries(input.guests ?? {}).filter(([, n]) => n !== 0))
-  const invalid = validateWeekStart({ ...input, guests, today: todayInChile(now) })
-  if (invalid) return { error: invalid }
   const previousId = await findActiveWeekId(householdId)
   if (!previousId) redirect("/onboarding/start")
+  // The next week starts the day after the current one ends, so no day is left out of Mi semana.
+  const { week: current } = await loadWeekState(previousId)
+  const invalid = validateWeekStart({ ...input, guests, today: todayInChile(now), earliest: addDays(current.start, 7) })
+  if (invalid) return { error: invalid }
 
   let result
   try {

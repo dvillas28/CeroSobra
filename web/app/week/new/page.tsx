@@ -37,6 +37,7 @@ export default async function Page() {
         routine={routine}
         today={today}
         initialStart={afterCurrent > today ? afterCurrent : today}
+        earliest={afterCurrent}
         initialMaxRepeats={maxRepeats}
         pendingCount={pendingCount}
       />

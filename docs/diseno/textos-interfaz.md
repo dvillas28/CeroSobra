@@ -221,6 +221,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Cargando al repetir | Copiando el menú de la semana pasada… |
 | Menú repetido con comidas sin plato | Repetimos el menú de la semana pasada. Los platos que no calzan con la rutina de esta semana quedaron sin plato: cámbialos o vuelve a armar esas comidas. |
 | Botones | **Volver a Mi semana** · **Repetir el menú de la semana pasada** · **Armar menú de la semana** |
+| Primer día antes de que termine la semana actual | La semana siguiente empieza cuando termina la actual. Elige el lun 7 dic o un día posterior para continuar. |
 | **Ajustes del hogar** · Título | Ajustes del hogar |
 | Secciones | Personas · Rutina · Mismo plato |
 | Personas | Cami · porción 1,0× |

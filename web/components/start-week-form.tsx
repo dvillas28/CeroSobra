@@ -21,6 +21,7 @@ import {
   type RoutineSlot,
   WEEK_START_MESSAGES,
   buildWeekMeals,
+  nextWeekStartMessage,
   validateWeekStart,
   weekSummaryParts,
 } from "@/lib/week-builder"
@@ -33,6 +34,8 @@ type Props = {
   /** "next" is Armar semana siguiente: it closes the current week and can repeat its menu. */
   mode?: "first" | "next"
   initialStart?: string
+  /** "next" only: the day after the current week ends; the new week cannot start before. */
+  earliest?: string
   /** Pending dishes of the current week, which go first in the next one. */
   pendingCount?: number
 }
@@ -44,6 +47,7 @@ export function StartWeekForm({
   initialMaxRepeats,
   mode = "first",
   initialStart,
+  earliest,
   pendingCount = 0,
 }: Props) {
   const [start, setStart] = useState(initialStart ?? today)
@@ -81,7 +85,7 @@ export function StartWeekForm({
 
   function submit(repeat = false) {
     const maxRepeats = Number(maxRepeatsText)
-    const invalid = validateWeekStart({ start, today, maxRepeats, guests })
+    const invalid = validateWeekStart({ start, today, maxRepeats, guests, earliest })
     if (invalid) {
       setError({ message: invalid })
       return
@@ -107,20 +111,22 @@ export function StartWeekForm({
   }
 
   const fieldError = (msg: string) => (error?.message === msg ? <FieldError>{msg}</FieldError> : null)
+  const startMessages: string[] = [WEEK_START_MESSAGES.start, ...(earliest ? [nextWeekStartMessage(earliest)] : [])]
+  const startError = error && startMessages.includes(error.message) ? error.message : null
 
   return (
     <div className="flex flex-col gap-8">
-      <Field data-invalid={error?.message === WEEK_START_MESSAGES.start ? true : undefined}>
+      <Field data-invalid={startError ? true : undefined}>
         <FieldLabel htmlFor="start">Primer día</FieldLabel>
         <Input
           id="start"
           type="date"
-          min={today}
+          min={earliest && earliest > today ? earliest : today}
           value={start}
           className="max-w-56"
           onChange={(e) => setStart(e.target.value)}
         />
-        {fieldError(WEEK_START_MESSAGES.start)}
+        {startError && <FieldError>{startError}</FieldError>}
       </Field>
 
       <Field data-invalid={error?.message === WEEK_START_MESSAGES.maxRepeats ? true : undefined}>
@@ -197,9 +203,7 @@ export function StartWeekForm({
         </section>
       )}
 
-      {error && ![WEEK_START_MESSAGES.start, WEEK_START_MESSAGES.maxRepeats, WEEK_START_MESSAGES.guests].includes(
-        error.message as never,
-      ) && (
+      {error && ![...startMessages, WEEK_START_MESSAGES.maxRepeats, WEEK_START_MESSAGES.guests].includes(error.message) && (
         <Alert variant="destructive">
           <CircleAlert aria-hidden />
           <AlertDescription className="flex flex-col gap-3">

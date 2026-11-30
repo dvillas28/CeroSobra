@@ -267,3 +267,13 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 3 | Salir por la navegación | "Menú" en la barra lateral → "Salir sin guardar"; en celular, la pestaña "Lista" con el máximo de repeticiones cambiado | Abre el mismo diálogo y, al salir, va al menú sin guardar; en celular el diálogo ocupa el ancho con los botones uno sobre otro | ✅ |
 | 4 | Guardar | Cambiar un tiempo en Rutina → "Guardar rutina" | Aparece el aviso; al guardar vuelve a Ajustes con "Guardaste la rutina…" sin preguntar | ✅ |
 | 5 | Sin cambios | Abrir Personas → "Volver a Ajustes del hogar" | Vuelve sin preguntar | ✅ |
+
+## 2026-11-30 · Revisión del autor: la semana siguiente empieza cuando termina la actual (APP-07)
+
+- **Qué se probó:** `/week/new` con la cuenta de prueba, cuya semana activa va del lun 14 al dom 20 dic, en computador (1536 × 960).
+- **Lint, typecheck, pruebas y build:** sin errores (166 pruebas, con dos nuevas de `validateWeekStart`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Fecha por defecto | Abrir "Armar semana siguiente" | Primer día lun 21 dic, que también es el mínimo del calendario | ✅ |
+| 2 | Día antes de que termine la semana | Escribir 16 dic → "Armar menú de la semana" | Bajo "Primer día": "La semana siguiente empieza cuando termina la actual. Elige el lun 21 dic o un día posterior para continuar."; no se crea ninguna semana | ✅ Antes se podía elegir y los días que quedaban de la semana actual dejaban de verse en Mi semana |
