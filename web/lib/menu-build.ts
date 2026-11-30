@@ -10,6 +10,7 @@ import { week, weekMeal } from "@/lib/db/schema"
 import { type MealRequest, mealKey, normalizeDishName } from "@/lib/menu-validate"
 import { pantryLeftovers } from "@/lib/pantry"
 import type { Dish } from "@/lib/types"
+import { eatsSomeone } from "@/lib/week-builder"
 
 export type BuildResult = { built: number; failed: number; unavailable: boolean }
 
@@ -20,7 +21,8 @@ export type BuildResult = { built: number; failed: number; unavailable: boolean 
  */
 export async function runMenuBuild(householdId: string, weekId: string): Promise<BuildResult> {
   const state = await loadWeekState(weekId)
-  const pending = state.meals.filter((m) => m.state === "planned" && m.dish === null)
+  // A meal where everybody ate out before buying keeps no dish on purpose.
+  const pending = state.meals.filter((m) => m.state === "planned" && m.dish === null && eatsSomeone(m))
   if (pending.length === 0) return { built: 0, failed: 0, unavailable: false }
 
   const requests: MealRequest[] = pending.map((m) => ({

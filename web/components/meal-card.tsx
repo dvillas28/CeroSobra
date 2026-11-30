@@ -1,6 +1,9 @@
 import { CircleAlert, Clock, Repeat } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import Link from "next/link"
+
+import { Button, buttonVariants } from "@/components/ui/button"
+import { PendingTag } from "@/components/week-meal-row"
 import type { WeekMealView } from "@/lib/db/queries/week"
 import { MEAL_LABELS } from "@/lib/labels"
 import type { Meal } from "@/lib/types"
@@ -36,12 +39,25 @@ export function MealCard({
 
   const { meal, repeated, past } = slot
   const eaters = meal.attendees.filter((a) => !a.ateOut)
+  const nobody = eaters.length === 0 && meal.guests === 0
+
+  // A meal whose dish moved, or where everybody ate out before buying, has no dish to show.
+  if (meal.state === "moved" || (nobody && !meal.dish)) {
+    return (
+      <div className="flex min-h-28 flex-col justify-center gap-1 rounded-lg border border-dashed border-input bg-muted p-3 text-base text-muted-foreground">
+        {heading && <p className="text-sm">{heading}</p>}
+        <p>{meal.state === "moved" ? "El plato se corrió a otra comida" : NOBODY[meal.meal]}</p>
+      </div>
+    )
+  }
+  const pending = meal.state === "pending"
 
   return (
     <article
       className={cn(
         "flex h-full flex-col gap-2 rounded-lg bg-card p-3",
         today ? "border-2 border-primary" : "border border-border",
+        pending && "border-l-4 border-l-pendiente",
         past && "text-muted-foreground",
       )}
     >
@@ -65,7 +81,9 @@ export function MealCard({
         </p>
       )}
 
-      {repeated && (
+      {pending && <PendingTag />}
+
+      {repeated && !pending && (
         <span className="flex w-fit flex-wrap items-center gap-1 rounded-sm border border-input px-2 py-0.5 text-sm text-muted-foreground">
           <Repeat className="size-4 stroke-[1.75]" aria-hidden />
           Mismo plato
@@ -87,15 +105,28 @@ export function MealCard({
         </ul>
       )}
 
-      {!past && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-auto h-auto min-h-9 w-full max-w-48 py-1.5 whitespace-normal"
-          disabled={!canChangeDish}
-        >
-          Cambiar plato
-        </Button>
+      {!past && meal.state === "planned" && (eaters.length > 0 || meal.guests > 0) && (
+        canChangeDish ? (
+          <Link
+            href={`/week/meals/${meal.id}/change?from=menu`}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "mt-auto h-auto min-h-9 w-full max-w-48 py-1.5 whitespace-normal",
+            })}
+          >
+            Cambiar plato
+          </Link>
+        ) : (
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-auto h-auto min-h-9 w-full max-w-48 py-1.5 whitespace-normal"
+            disabled
+          >
+            Cambiar plato
+          </Button>
+        )
       )}
     </article>
   )

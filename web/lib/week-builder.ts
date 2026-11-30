@@ -66,6 +66,11 @@ export function buildWeekMeals(input: {
   return { meals, summary: { inHome: meals.length, empty } }
 }
 
+/** Somebody eats the meal at home: a person who did not eat out, or a guest. */
+export function eatsSomeone(meal: Pick<PlannedMeal, "attendees" | "guests">): boolean {
+  return meal.guests > 0 || meal.attendees.some((a) => !a.ateOut)
+}
+
 /** Staples (salt, oil, spices) start the week marked "ya lo tengo". */
 export function staplesToMark(): string[] {
   return catalog.filter((e) => e.staple).map((e) => e.code)

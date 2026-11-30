@@ -205,3 +205,15 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 7 | Comí afuera de todos después de comprar | Marcar a Cami y Seba en mar 1 cena (Tortilla de zapallo italiano) | Se abre "El plato quedó pendiente", con el aviso de perecibles (zapallo italiano y cebolla), las comidas posteriores donde cabe y "A la semana siguiente" | ✅ Como la semana está llena, cada opción avisa qué plato pasa a la semana siguiente |
 | 8 | Correr con cascada | Elegir "Jueves 3, almuerzo" → "Correr plato" | "Tortilla de zapallo italiano quedó para el jueves 3, almuerzo."; cada plato siguiente se corre una comida y el último (Chuleta de cerdo con puré) queda pendiente para la semana siguiente, con "Correr plato" | ✅ |
 | 9 | Dos pestañas a la vez | Abrir "Correr plato" del mismo pendiente en dos pestañas → correr en la primera → correr en la segunda | La segunda no cambia nada, muestra "Alguien cambió la semana mientras la editabas. Revisa cómo quedó y vuelve a intentarlo." y se actualiza con el nuevo pendiente | ✅ |
+
+## 2026-11-30 · Cambiar plato (APP-07, Task 21)
+
+- **Qué se probó:** `/week/meals/[mealId]/change` desde el menú y desde Mi semana, con la misma cuenta de prueba y la compra ya hecha, en computador (1280 × 900).
+- **Lint, typecheck y pruebas:** `npm run lint`, `npm run typecheck` y `npm run test` (157 pruebas) terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Pantalla | "Cambiar plato" en el jue 3 almuerzo desde el menú | "Jueves 3, almuerzo · hoy está: Merluza apanada con puré", las reglas ("normal · hasta 45 min", "comen Cami, Seba"), "Del recetario de tu hogar · 13 platos" con las recetas que cumplen, cada una con minutos, veces en el menú (máx. 2), "Aprovecha: …" y "Hay que comprar: …", primero las que usan más de lo que hay en casa; "Generar plato nuevo con IA" como único botón principal y el aviso "Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta." | ✅ La receta actual no aparece |
+| 2 | Usar un plato del recetario | "Usar este plato" en Tacos de porotos negros | Vuelve al menú con "Cambiaste a Tacos de porotos negros: la lista se recalculó."; la lista se recalcula y el carrito trae solo lo que falta | ✅ "1 producto va al carrito" (carne molida, porque el Pastel de choclo quedó en la cena del dom 6, que tiene 2 invitados) |
+| 3 | Generar con IA | "Generar plato nuevo con IA" en el sáb 5 almuerzo desde Mi semana | Mientras corre: "Buscando un plato que cumpla las reglas de esta comida…"; luego Mi semana con "Cambiaste a Merluza con puré: la lista se recalculó." | ✅ Unos 6 s |
+| 4 | Menú con los estados nuevos | Ver el menú | La comida pendiente lleva el borde de tomate y la etiqueta "Pendiente"; ninguna comida sin nadie que coma muestra "No pudimos armar un menú…" | ✅ |

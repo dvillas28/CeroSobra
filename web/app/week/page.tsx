@@ -40,7 +40,7 @@ function ateOutMessage(meal: { date: string; meal: "lunch" | "dinner"; dish: unk
 }
 
 export default async function Page(props: PageProps<"/week">) {
-  const { ateOut, moved } = await props.searchParams
+  const { ateOut, moved, changed } = await props.searchParams
   const { householdId } = await requireOwner()
   const weekId = await findActiveWeekId(householdId)
   if (!weekId) redirect(await nextOwnerRoute(householdId))
@@ -72,11 +72,14 @@ export default async function Page(props: PageProps<"/week">) {
   const last = purchases[0]
   const ateOutMeal = typeof ateOut === "string" ? meals.find((m) => m.id === ateOut) : undefined
   const movedMeal = typeof moved === "string" ? meals.find((m) => m.id === moved) : undefined
+  const changedMeal = typeof changed === "string" ? meals.find((m) => m.id === changed) : undefined
   const confirmation = ateOutMeal
     ? ateOutMessage(ateOutMeal)
     : movedMeal?.dish
       ? `${movedMeal.dish.name} quedó para el ${formatDayLong(movedMeal.date)}, ${MEAL_LABELS[movedMeal.meal]}.`
-      : null
+      : changedMeal?.dish
+        ? `Cambiaste a ${changedMeal.dish.name}: la lista se recalculó.`
+        : null
 
   return (
     <main className="flex flex-col gap-8">

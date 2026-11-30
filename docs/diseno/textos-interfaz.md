@@ -137,6 +137,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Comida que ya pasó | Ya pasó |
 | Comida sin plato | Sin plato todavía. |
 | Mientras se vuelve a armar | Armando las comidas que faltan… |
+| Comida cuyo plato se corrió (APP-07) | El plato se corrió a otra comida |
+| Confirmación al cambiar un plato (APP-07) | Cambiaste a Charquicán: la lista se recalculó. |
 
 ### 4. Cambiar plato
 
@@ -152,6 +154,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Aviso | Al cambiar el plato se recalcula la lista. Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta. |
 | Botones | **Volver** · **Usar este plato** · **Generar plato nuevo con IA** |
 | Confirmación | Cambiaste a Charquicán: la lista se recalculó |
+| Recetario sin opciones (APP-07) | Ningún plato del recetario cumple las reglas de esta comida. Genera uno nuevo con IA. |
+| Sin compra todavía (APP-07) | Al cambiar el plato se recalcula la lista. |
 
 ### 5. Lista de compras
 
@@ -248,6 +252,8 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
 | El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
+| La IA no arma un plato para Cambiar plato (APP-07) | No pudimos armar un plato que cumpla las reglas de esta comida. Vuelve a intentarlo o elige uno del recetario. | **Generar plato nuevo con IA** |
+| Sin conexión con la IA en Cambiar plato (APP-07) | No pudimos conectarnos para armar el plato. Revisa tu conexión y vuelve a intentarlo. | **Generar plato nuevo con IA** |
 | Sin conexión con la IA | No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo. | **Volver a armar el menú** |
 | Todo marcado como "ya lo tengo" | Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo. | (botón del carrito desactivado) |
 | Todo lo que queda ya está en casa (después de comprar) | Lo que necesitan las comidas que quedan ya está en casa, así que no hay nada para el carrito. Si cambias un plato, aquí aparece lo que falte. | (botón del carrito desactivado) |
