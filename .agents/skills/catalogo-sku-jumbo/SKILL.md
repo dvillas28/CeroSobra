@@ -32,6 +32,7 @@ No usarla para armar el enlace al carrito (para eso está `enlace-carrito-jumbo`
 | `tags` | Subconjunto de `gluten`, `lactose`, `meat`, `pork`, `fish`, `shellfish`, `egg`, `soy`, `peanut`, `tree_nuts`, `animal` | Ingredientes y advertencias de la ficha |
 | `perishable` | `true` o `false` | Quien cura (frescos, lácteos y carnes son `true`) |
 | `staple` | `true` si es básico (sal, aceite, especias), que viene marcado "ya lo tengo" | Quien cura |
+| `category` | Sección de la lista de compras: `Frutas y verduras`, `Carnes y pescados`, `Lácteos y huevos`, `Abarrotes`, `Panadería` o `Congelados` (`CATEGORIES` en `web/lib/types.ts`). Las carnes y pescados congelados van en `Carnes y pescados`, el tofu en `Lácteos y huevos` y las especias y básicos en `Abarrotes` | Quien cura, según el pasillo de Jumbo |
 | `alternatives` | `[]` en la v1 (extensión) | — |
 | `verifiedAt` | Fecha `YYYY-MM-DD` de la última verificación | `verify.mjs`, nunca a mano |
 
@@ -77,7 +78,7 @@ Scripts de Node sin dependencias en `scripts/catalog/`. Todos hacen **una petici
 
 ### 3. Agregar la entrada
 
-- Escribir la entrada en `web/data/catalog.json` con `code`, `ingredient`, `url`, `packageSize`, `unit`, `tags`, `perishable`, `staple` y `alternatives: []`.
+- Escribir la entrada en `web/data/catalog.json` con `code`, `ingredient`, `url`, `packageSize`, `unit`, `tags`, `perishable`, `staple`, `category` y `alternatives: []`.
 - Dejar `sku` y `productName` en `null`, para que salgan de la ficha, y no escribir `verifiedAt`.
 - Completar `tags` con los ingredientes y advertencias de la ficha. Si la ficha no los trae, anotarlo en el resumen en vez de suponer que el producto no tiene alérgenos.
 

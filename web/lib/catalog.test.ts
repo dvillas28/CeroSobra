@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { catalog, entryBySku, getEntry } from "@/lib/catalog"
+import { CATEGORIES, catalog, entryBySku, getEntry } from "@/lib/catalog"
 
 describe("catalog", () => {
   it("has the 81 curated entries", () => {
@@ -31,5 +31,11 @@ describe("catalog", () => {
 
   it("has a positive package size for every entry", () => {
     for (const e of catalog) expect(e.packageSize).toBeGreaterThan(0)
+  })
+
+  it("gives every entry a known category", () => {
+    for (const e of catalog) expect(CATEGORIES).toContain(e.category)
+    expect(getEntry("papa")?.category).toBe("Frutas y verduras")
+    expect(getEntry("salmon")?.category).toBe("Carnes y pescados")
   })
 })

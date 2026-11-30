@@ -153,7 +153,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Título | Lista de compras |
 | Ayuda | Cada producto dice para qué comida es. Marca lo que ya tienes y no irá al carrito. |
 | Secciones | Para comprar · Básicos de la despensa · Ya en casa por un plato pendiente |
-| Categorías dentro de "Para comprar" | Abarrotes · Frutas y verduras · Carnes y pescados · Lácteos y huevos · Congelados (ejemplo; los nombres salen del campo `category` del catálogo en APP-03) |
+| Categorías dentro de "Para comprar" | Frutas y verduras · Carnes y pescados · Lácteos y huevos · Abarrotes · Panadería · Congelados (en ese orden; salen del campo `category` del catálogo) |
 | Básicos | Vienen marcados como "ya lo tengo". Desmárcalos si se te acabaron. |
 | Pendiente | Charquicán (vie 4, cena): zapallo camote, choclo y posta para cocer. Se descontaron solos. |
 | Producto | Arroz grado 2 · 1 kg · → lun cena, mar cena, jue almuerzo · ×1 · Te sobrarán ~350 g |
