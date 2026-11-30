@@ -26,7 +26,8 @@ export async function markAteOut(mealId: string, personIds: string[]): Promise<{
   const { meal, state } = owned
 
   const purchases = await loadPurchases(state.week.id)
-  const covered = purchases.some((p) => p.mealIds.includes(meal.id))
+  // A dish carried from last week also has its ingredients at home, bought or not this week.
+  const covered = meal.carriedFromMealId !== null || purchases.some((p) => p.mealIds.includes(meal.id))
   const result = applyAteOut(meal, personIds, covered)
   const menuChanged = result.clearDish || result.state !== meal.state
 

@@ -172,7 +172,7 @@ export default async function Page(props: PageProps<"/week">) {
               <Flag className="mt-0.5 size-5 shrink-0 stroke-[1.75]" aria-hidden />
               <span>
                 <strong>{m.dish?.name}</strong> quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo
-                tienes el {formatDayLong(m.date)} en la {MEAL_LABELS[m.meal]}.
+                tienes el {formatDayLong(m.date)} {m.meal === "lunch" ? "en el almuerzo" : "en la cena"}.
               </span>
             </p>
           ))}

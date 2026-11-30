@@ -10,7 +10,7 @@ export type PantryPurchase = { items: PurchaseItem[]; mealIds: string[] }
 export type PantryWeek = { start: string; purchases: PantryPurchase[]; meals: PlannedMeal[] }
 
 /** A purchase of the week was built while this meal had its dish. */
-export function isCovered(meal: PlannedMeal, week: PantryWeek): boolean {
+export function isCovered(meal: Pick<PlannedMeal, "id">, week: PantryWeek): boolean {
   return week.purchases.some((p) => p.mealIds.includes(meal.id))
 }
 
@@ -57,6 +57,25 @@ export function computePantry(weeks: PantryWeek[], now: Date): Map<string, numbe
   })
 
   for (const [code, qty] of stock) stock.set(code, roundQty(qty))
+  return stock
+}
+
+/**
+ * What is at home for the latest week: the pantry now, minus what the meals of earlier
+ * weeks still ahead will use before that week starts (they are cooked from the same
+ * packages). This is what the list, the menu and Mi semana count on.
+ */
+export function pantryForLatestWeek(weeks: PantryWeek[], now: Date): Map<string, number> {
+  const ordered = [...weeks].sort((a, b) => a.start.localeCompare(b.start))
+  const latest = ordered.at(-1)
+  const stock = computePantry(ordered, now)
+  if (!latest) return stock
+  for (const week of ordered.slice(0, -1)) {
+    const ahead = week.meals.filter((m) => m.date < latest.start)
+    for (const [code, qty] of leftoversAfterWeek(stock, ahead, now, (id) => isCovered({ id }, week))) {
+      stock.set(code, qty)
+    }
+  }
   return stock
 }
 

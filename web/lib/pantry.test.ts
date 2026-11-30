@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { computePantry, isCovered, leftoversAfterWeek, type PantryWeek } from "@/lib/pantry"
+import { computePantry, isCovered, leftoversAfterWeek, pantryForLatestWeek, type PantryWeek } from "@/lib/pantry"
 import type { Ingredient, PlannedMeal } from "@/lib/types"
 
 // 09:00 in Chile on Monday 21 Dec 2026 (UTC-3): three weeks after the first one.
@@ -108,5 +108,19 @@ describe("leftoversAfterWeek", () => {
     const empty = meal("m2", "2026-12-25", [], { dish: null })
     const left = leftoversAfterWeek(new Map([["arroz", 1000]]), [past, empty], NOW, () => true)
     expect(left.get("arroz")).toBe(1000)
+  })
+})
+
+describe("pantryForLatestWeek", () => {
+  it("subtracts what the last week still has to cook before the new one starts", () => {
+    // Monday 30 Nov, 09:00 in Chile: the first week's dinner is still ahead.
+    const now = new Date("2026-11-30T12:00:00Z")
+    const dinner = meal("d1", "2026-12-01", [{ code: "arroz", qty: 160 }])
+    const weeks: PantryWeek[] = [
+      { start: "2026-11-30", purchases: [buy("arroz", 1, ["d1"])], meals: [dinner] },
+      { start: "2026-12-07", purchases: [], meals: [] },
+    ]
+    expect(computePantry(weeks, now).get("arroz")).toBe(1000)
+    expect(pantryForLatestWeek(weeks, now).get("arroz")).toBe(384)
   })
 })

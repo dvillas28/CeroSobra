@@ -3,7 +3,7 @@ import { asc, desc, eq, inArray, sql } from "drizzle-orm"
 import { db } from "@/lib/db"
 import { loadWeekState, type WeekState } from "@/lib/db/queries/week"
 import { purchase, week } from "@/lib/db/schema"
-import { computePantry, type PantryWeek } from "@/lib/pantry"
+import { pantryForLatestWeek, type PantryWeek } from "@/lib/pantry"
 import { canonicalItems, type PurchaseItem } from "@/lib/purchases"
 import { buildShoppingList, type ShoppingList } from "@/lib/shopping-list"
 
@@ -40,9 +40,9 @@ export async function loadPantryInput(householdId: string): Promise<PantryWeek[]
   }))
 }
 
-/** What is at home now for the household, per product code. */
+/** What is at home for the household's latest week, per product code (pantry.ts). */
 export async function loadPantry(householdId: string, now: Date = new Date()): Promise<Map<string, number>> {
-  return computePantry(await loadPantryInput(householdId), now)
+  return pantryForLatestWeek(await loadPantryInput(householdId), now)
 }
 
 /**
