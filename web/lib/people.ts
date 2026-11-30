@@ -34,34 +34,45 @@ export function normalizeAlias(alias: string): string {
   return alias.trim().toLocaleLowerCase("es-CL")
 }
 
-/** Returns the first problem as interface copy, or null. Runs on the client and again on the server. */
-export function validatePeople(people: PersonInput[]): string | null {
-  if (people.length === 0) return PEOPLE_MESSAGES.none
+/** Where a problem is, so the form can show it under the right field. */
+export type PeopleError = { message: string; index: number | null; field: "alias" | "manual" | null }
+
+/** The first problem with the field and person it belongs to, or null. */
+export function findPeopleError(people: PersonInput[]): PeopleError | null {
+  if (people.length === 0) return { message: PEOPLE_MESSAGES.none, index: null, field: null }
 
   const seen = new Map<string, string>()
-  for (const p of people) {
+  for (const [index, p] of people.entries()) {
     const alias = p.alias.trim()
-    if (!alias) return PEOPLE_MESSAGES.noAlias
+    if (!alias) return { message: PEOPLE_MESSAGES.noAlias, index, field: "alias" }
     const key = normalizeAlias(alias)
     const existing = seen.get(key)
-    if (existing) return PEOPLE_MESSAGES.repeated(existing)
+    if (existing) return { message: PEOPLE_MESSAGES.repeated(existing), index, field: "alias" }
     seen.set(key, alias)
 
-    if (!AGE_BANDS.includes(p.ageBand) || !APPETITES.includes(p.appetite)) {
-      return PEOPLE_MESSAGES.unexpected
+    if (
+      !AGE_BANDS.includes(p.ageBand) ||
+      !APPETITES.includes(p.appetite) ||
+      !p.restrictions.every((r) => RESTRICTIONS.includes(r)) ||
+      !p.excludedCodes.every((c) => getEntry(c))
+    ) {
+      return { message: PEOPLE_MESSAGES.unexpected, index, field: null }
     }
-    if (!p.restrictions.every((r) => RESTRICTIONS.includes(r))) return PEOPLE_MESSAGES.unexpected
-    if (!p.excludedCodes.every((c) => getEntry(c))) return PEOPLE_MESSAGES.unexpected
     if (
       p.manualFactor !== undefined &&
       (!Number.isFinite(p.manualFactor) ||
         p.manualFactor < MIN_MANUAL_FACTOR ||
         p.manualFactor > MAX_MANUAL_FACTOR)
     ) {
-      return PEOPLE_MESSAGES.manualRange(alias)
+      return { message: PEOPLE_MESSAGES.manualRange(alias), index, field: "manual" }
     }
   }
   return null
+}
+
+/** Returns the first problem as interface copy, or null. Runs on the client and again on the server. */
+export function validatePeople(people: PersonInput[]): string | null {
+  return findPeopleError(people)?.message ?? null
 }
 
 export function resolveFactor(p: PersonInput): { factor: number; source: "quick" | "manual" } {

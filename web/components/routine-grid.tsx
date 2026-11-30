@@ -60,17 +60,18 @@ export function RoutineGrid({
     })
   }
 
-  const timeButton = (weekday: number, meal: Meal) => {
+  /** In the computer table the row header already shows the clock, so the button goes without it. */
+  const timeButton = (weekday: number, meal: Meal, withIcon = true) => {
     const s = slot(weekday, meal)
     return (
       <Button
         variant="outline"
         size="sm"
-        className="w-full px-2 md:w-auto"
+        className="h-auto min-h-9 w-full gap-1 px-1 py-1.5 leading-tight whitespace-normal"
         aria-label={`Tiempo para cocinar del ${dayLabels[weekday]}, ${MEAL_LABELS[meal]}: ${COOK_TIME_LABELS[s.cookTime]}. Toca para cambiarlo.`}
         onClick={() => cycle(weekday, meal)}
       >
-        <Clock aria-hidden />
+        {withIcon && <Clock aria-hidden />}
         {COOK_TIME_LABELS[s.cookTime]}
       </Button>
     )
@@ -80,7 +81,8 @@ export function RoutineGrid({
     <div className="flex flex-col gap-6">
       {/* Computer: DESIGN.md §6.7 bis */}
       <div className="hidden overflow-x-auto rounded-lg border border-border bg-card p-4 md:block">
-        <table className="w-full border-collapse text-base">
+        {/* Fixed layout: equal day columns, so a longer cook time never widens its column. */}
+        <table className="w-full table-fixed border-collapse text-base">
           <thead>
             <tr>
               <th scope="col" className="w-44 text-left">
@@ -134,7 +136,7 @@ export function RoutineGrid({
                 </th>
                 {dayLabels.map((label, weekday) => (
                   <td key={label} className="px-1 py-2 text-center">
-                    {timeButton(weekday, meal)}
+                    {timeButton(weekday, meal, false)}
                   </td>
                 ))}
               </tr>

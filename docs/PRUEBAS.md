@@ -136,3 +136,14 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 7 | Grilla y celular | Ver el menú a 1280 px y en iPhone SE | Una tarjeta por día (3 columnas a 1280 px, 1 en celular); barra lateral en computador y barras superior e inferior en celular; sin scroll horizontal | ✅ La grilla 7 × 2 se dejó desde 1536 px porque a 1280 px el nombre del plato no cabía (`DESIGN.md` §6.2) |
 
 **Limitación observada:** en un reintento, la IA llamó "Tortilla de acelga" a un plato hecho con espinaca (la acelga no está en el catálogo). Los ingredientes sí son del catálogo y cumplen las reglas; el prompt ahora pide que el nombre mencione solo ingredientes de su lista, pero eso no se puede validar por código.
+
+## 2026-11-29 · Correcciones de la revisión del autor (APP-02)
+
+- **Qué se probó:** las dos observaciones del autor, en `/onboarding/people` y `/onboarding/routine`, en computador (1280 × 900).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (94 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Letra en la porción a mano | Editar a Flo → porción a mano "abc" → "Continuar a la rutina" (también con "Agregar persona") | "Revisa la porción de Flo: escribe un número entre 0,4 y 1,6." bajo "Porción a mano", con el campo en tomate; el Alias no se marca | ✅ Antes el mensaje aparecía bajo el Alias |
+| 2 | Error en una persona cerrada | Porción "2" en Flo con la ficha cerrada → "Continuar a la rutina" | Se abre la ficha de Flo con el mensaje bajo su porción | ✅ |
+| 3 | "Sin apuro" en la rutina | Poner los 14 tiempos en "sin apuro" | Las 7 columnas de días siguen del mismo ancho (98 px) y todos los botones tienen el mismo alto, en una línea | ✅ Antes "sin apuro" ensanchaba su columna y desplazaba la tabla |

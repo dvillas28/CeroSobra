@@ -261,7 +261,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 
 - **Computador (desde 768 px):** una tabla con una columna por día (con su fecha, "lun 30 nov") y dos bloques, almuerzo y cena. Cada bloque tiene una fila por persona ("Cami come en casa") con una casilla por día, y una fila "Tiempo para cocinar" con un botón secundario pequeño por día.
 - **Celular:** 7 botones de día arriba (el elegido en hierba, como el paso actual del indicador) y una tarjeta con ese día: almuerzo y cena, cada uno con sus casillas por persona y su botón de tiempo.
-- El botón de tiempo cambia en ciclo entre rápido, normal y sin apuro al tocarlo, con ícono `Clock`, y su `aria-label` dice la comida y el valor actual.
+- El botón de tiempo cambia en ciclo entre rápido, normal y sin apuro al tocarlo, y su `aria-label` dice la comida y el valor actual. En celular lleva el ícono `Clock`; en la tabla de computador el ícono va solo en el encabezado de la fila, y las columnas de días tienen ancho fijo e igual, para que "sin apuro" quepa en una línea sin ensanchar su columna.
 
 ### 6.8 Formularios (`Field`, `Input`, `Select`, `Checkbox`, `RadioGroup`)
 

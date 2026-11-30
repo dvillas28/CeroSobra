@@ -21,14 +21,15 @@ export type PersonDraft = PersonInput & { key: string; manualText: string }
 
 type Props = {
   draft: PersonDraft
-  error: string | null
+  /** Messages for the fields that have a problem. */
+  errors: { alias?: string; manual?: string }
   onChange: (draft: PersonDraft) => void
   onRemove: () => void
 }
 
 const MAX_RESULTS = 6
 
-export function PersonForm({ draft, error, onChange, onRemove }: Props) {
+export function PersonForm({ draft, errors, onChange, onRemove }: Props) {
   const id = useId()
   const [query, setQuery] = useState("")
   const [confirmRemove, setConfirmRemove] = useState(false)
@@ -81,17 +82,17 @@ export function PersonForm({ draft, error, onChange, onRemove }: Props) {
         </div>
       )}
 
-      <Field data-invalid={error ? true : undefined}>
+      <Field data-invalid={errors.alias ? true : undefined}>
         <FieldLabel htmlFor={`${id}-alias`}>Alias</FieldLabel>
         <Input
           id={`${id}-alias`}
           value={draft.alias}
           placeholder="ej.: Cami, Papá, Flo"
           autoComplete="off"
-          aria-invalid={error ? true : undefined}
+          aria-invalid={errors.alias ? true : undefined}
           onChange={(e) => set({ alias: e.target.value })}
         />
-        {error && <FieldError>{error}</FieldError>}
+        {errors.alias && <FieldError>{errors.alias}</FieldError>}
       </Field>
 
       <FieldSet>
@@ -127,7 +128,7 @@ export function PersonForm({ draft, error, onChange, onRemove }: Props) {
         <p className="rounded-lg bg-muted px-4 py-3 text-base" aria-live="polite">
           Su porción es <strong>{portionWords(shownFactor)}</strong>. Puedes ajustarla a mano.
         </p>
-        <Field>
+        <Field data-invalid={errors.manual ? true : undefined}>
           <FieldLabel htmlFor={`${id}-manual`}>Porción a mano (ej.: 1,3)</FieldLabel>
           <Input
             id={`${id}-manual`}
@@ -135,8 +136,10 @@ export function PersonForm({ draft, error, onChange, onRemove }: Props) {
             value={draft.manualText}
             className="max-w-40"
             aria-describedby={`${id}-manual-help`}
+            aria-invalid={errors.manual ? true : undefined}
             onChange={(e) => set({ manualText: e.target.value })}
           />
+          {errors.manual && <FieldError>{errors.manual}</FieldError>}
           <FieldDescription id={`${id}-manual-help`}>
             Déjalo vacío para usar la porción según cuánto come.
           </FieldDescription>

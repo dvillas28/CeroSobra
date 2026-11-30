@@ -8,7 +8,7 @@ import { type PersonDraft, PersonForm } from "@/components/person-form"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { AGE_BAND_LABELS } from "@/lib/labels"
-import { type PersonInput, PEOPLE_MESSAGES, describePerson, validatePeople } from "@/lib/people"
+import { type PeopleError, type PersonInput, PEOPLE_MESSAGES, describePerson, findPeopleError } from "@/lib/people"
 import { parseDecimal } from "@/lib/portion"
 
 function newDraft(): PersonDraft {
@@ -40,16 +40,21 @@ function toInput(draft: PersonDraft): PersonInput {
 export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
   const [drafts, setDrafts] = useState<PersonDraft[]>(initial.length > 0 ? initial : [newDraft()])
   const [openKey, setOpenKey] = useState<string | null>(initial.length > 0 ? null : drafts[0]?.key)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<PeopleError | null>(null)
   const [status, setStatus] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
 
+  /** Validates everyone; a problem opens the person it belongs to. */
+  function check(): boolean {
+    const problem = findPeopleError(drafts.map(toInput))
+    setError(problem)
+    if (problem?.index != null) setOpenKey(drafts[problem.index].key)
+    return problem === null
+  }
+
   /** Checks the household before closing the open card. */
   function canLeaveOpenCard(): boolean {
-    if (openKey === null) return true
-    const invalid = validatePeople(drafts.map(toInput))
-    setError(invalid)
-    return invalid === null
+    return openKey === null || check()
   }
 
   function addPerson() {
@@ -75,24 +80,23 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
   }
 
   function saveAndContinue() {
+    if (!check()) return
     const people = drafts.map(toInput)
-    const invalid = validatePeople(people)
-    setError(invalid)
-    if (invalid) return
     startTransition(async () => {
       try {
         const result = await savePeople(people)
-        if (result?.error) setError(result.error)
+        if (result?.error) setError({ message: result.error, index: null, field: null })
       } catch (e) {
         // redirect() is thrown on purpose; anything else is unexpected.
         if (e instanceof Error && e.message === "NEXT_REDIRECT") throw e
         if (e && typeof e === "object" && "digest" in e) throw e
-        setError(PEOPLE_MESSAGES.unexpected)
+        setError({ message: PEOPLE_MESSAGES.unexpected, index: null, field: null })
       }
     })
   }
 
-  const errorInCard = error !== null && openKey !== null
+  const openIndex = drafts.findIndex((d) => d.key === openKey)
+  const errorInCard = error !== null && error.index !== null && error.index === openIndex && error.field !== null
 
   return (
     <div className="flex flex-col gap-6">
@@ -102,7 +106,7 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
             <li key={draft.key}>
               <PersonForm
                 draft={draft}
-                error={errorInCard ? error : null}
+                errors={errorInCard && error.field ? { [error.field]: error.message } : {}}
                 onChange={(next) => setDrafts(drafts.map((d) => (d.key === next.key ? next : d)))}
                 onRemove={() => removePerson(draft.key)}
               />
@@ -145,7 +149,7 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
       {error && !errorInCard && (
         <Alert variant="destructive">
           <CircleAlert aria-hidden />
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{error.message}</AlertDescription>
         </Alert>
       )}
 

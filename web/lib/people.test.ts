@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { type PersonInput, describePerson, resolveFactor, validatePeople } from "@/lib/people"
+import { type PersonInput, describePerson, findPeopleError, resolveFactor, validatePeople } from "@/lib/people"
 
 const cami: PersonInput = {
   alias: "Cami",
@@ -48,6 +48,21 @@ describe("validatePeople", () => {
         { ...cami, alias: "Flo", ageBand: "child", excludedCodes: ["champinones"], manualFactor: 0.6 },
       ]),
     ).toBeNull()
+  })
+})
+
+describe("findPeopleError", () => {
+  it("points a bad manual portion to its field and person", () => {
+    expect(findPeopleError([cami, { ...cami, alias: "Flo", manualFactor: Number.NaN }])).toEqual({
+      message: "Revisa la porción de Flo: escribe un número entre 0,4 y 1,6.",
+      index: 1,
+      field: "manual",
+    })
+  })
+
+  it("points alias problems to the alias field", () => {
+    expect(findPeopleError([cami, { ...cami, alias: "" }])).toMatchObject({ index: 1, field: "alias" })
+    expect(findPeopleError([])).toMatchObject({ index: null, field: null })
   })
 })
 
