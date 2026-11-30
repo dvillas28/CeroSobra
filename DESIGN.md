@@ -155,6 +155,10 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 | Enlace compartido | `Link` |
 | Abrir en Jumbo / ver ficha | `ExternalLink` |
 
+### Favicon
+
+El ícono de la pestaña adapta la etiqueta de destino (6.4). Usa `UtensilsCrossed` en hierba oscura (`--destino`) sobre un cuadrado de esquinas redondeadas en brote (`--destino-soft`). El trazo se ajusta para que se lea a 16 px. El SVG independiente incorpora los valores de esos tokens porque el navegador lo carga fuera de la página.
+
 ## 5. Movimiento
 
 - Solo hay movimiento como respuesta a una acción: abrir un diálogo, marcar "Ya lo tengo" o correr un plato. Dura entre 150 y 200 ms, con `ease-out`.
