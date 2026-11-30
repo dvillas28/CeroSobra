@@ -147,3 +147,29 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 1 | Letra en la porción a mano | Editar a Flo → porción a mano "abc" → "Continuar a la rutina" (también con "Agregar persona") | "Revisa la porción de Flo: escribe un número entre 0,4 y 1,6." bajo "Porción a mano", con el campo en tomate; el Alias no se marca | ✅ Antes el mensaje aparecía bajo el Alias |
 | 2 | Error en una persona cerrada | Porción "2" en Flo con la ficha cerrada → "Continuar a la rutina" | Se abre la ficha de Flo con el mensaje bajo su porción | ✅ |
 | 3 | "Sin apuro" en la rutina | Poner los 14 tiempos en "sin apuro" | Las 7 columnas de días siguen del mismo ancho (98 px) y todos los botones tienen el mismo alto, en una línea | ✅ Antes "sin apuro" ensanchaba su columna y desplazaba la tabla |
+
+## 2026-11-30 · Lista de compras, "Ya lo tengo" e imprimir (APP-03, Task 15)
+
+- **Qué se probó:** `/week/list` y `/week/list/print` con la semana activa del autor (lun 30 nov – dom 6 dic, menú armado con Gemini) y la rama `dev` de Neon, en computador (1536 × 960) y celular (iPhone 12 Pro). La prueba se hizo el lun 30 nov a las 11:45 (hora de Chile), así que todas las comidas de la semana contaban.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (126 pruebas) y `npm run build`, ejecutados desde `web/` con el servidor de desarrollo detenido, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Ver la lista | Abrir "Lista de compras" | Productos agrupados por categoría (Frutas y verduras → Congelados), cada uno con envase, ×N, etiquetas de destino (3 y "+N más") y "Te sobrarán ~…"; los básicos aparte, marcados y con la etiqueta "Básico"; resumen "15 productos van al carrito · 5 marcados" | ✅ Se corrigió "Te sobrarán ~0 unidades" (un sobrante menor que 1 ya no se muestra) y el `aria-label` "1 envases" |
+| 2 | Marcar "Ya lo tengo" | Marcar Cebolla → recargar | La fila pasa a fondo harina con "Ya lo tienes · no va al carrito" y conserva sus destinos; el resumen baja a 14 / 6; tras recargar sigue marcada | ✅ |
+| 3 | Dos pestañas | Desmarcar Cebolla en una segunda pestaña → recargar la primera | La primera pestaña muestra Cebolla desmarcada y el resumen 15 / 5 | ✅ |
+| 4 | Desmarcar un básico | Desmarcar Sal | Sal muestra ×1 y pasa al carrito (16 productos) | ✅ |
+| 5 | Todo marcado | Marcar los 16 productos que quedaban | "0 productos van al carrito"; "Armar carrito en Jumbo" desactivado con "Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo." | ✅ Luego se volvió al estado inicial (15 / 5) |
+| 6 | Imprimir | "Imprimir lista" | `/week/list/print` con la lista por categoría y la cantidad de envases, sin SKU ni enlaces a Jumbo; la navegación y los botones llevan `print:hidden` | ✅ No se abrió el diálogo de impresión del navegador |
+| 7 | Celular | Ver la lista en iPhone 12 Pro | Una columna, barras superior e inferior con la pestaña "Lista" activa, sin scroll horizontal | ✅ El botón principal queda al final de la página y no fijo sobre la barra inferior (`DESIGN.md` §6.1); queda para el responsive de APP-04 |
+
+## 2026-11-30 · Carrito listo y registro de compra (APP-03, Task 16)
+
+- **Qué se probó:** "Armar carrito en Jumbo" desde `/week/list`, la pantalla `/week/cart` y el enlace en Jumbo con carrito de invitado (perfil incógnito del navegador, sin iniciar sesión). Las compras se contaron con una consulta a la tabla `purchase` de la rama `dev` de Neon.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Doble clic | Con 0 compras en la semana, dos clics seguidos en "Armar carrito en Jumbo" (en el mismo instante, antes de que el botón se desactive) | Se abre `/week/cart` y la base tiene una sola fila en `purchase` | ✅ 1 fila con 15 productos |
+| 2 | Pantalla del carrito | Ver `/week/cart` | Indicador en el paso 3; "Abrir carrito en Jumbo" (único botón principal), "Copiar enlace", el enlace visible, el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles." antes de la lista, "Lista enviada (15 productos)" con "para lun cena, …" y "Ver ficha"; "Guardamos tu compra…" con "Ir a Mi semana" y "Volver a la lista" | ✅ La lista enviada salía en el orden de los SKU; se ordenó por categoría, como la lista |
+| 3 | Copiar enlace | "Copiar enlace" | "Copiaste el enlace del carrito." | ✅ |
+| 4 | Carrito de invitado | Abrir el enlace en el perfil incógnito | Jumbo carga los 15 productos con sus cantidades (suma de `qty` = 23) | ✅ "15 productos (23 unidades)" |
