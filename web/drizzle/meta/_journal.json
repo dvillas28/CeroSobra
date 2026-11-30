@@ -8,6 +8,13 @@
       "when": 1796000519888,
       "tag": "0000_chief_leo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796000621647,
+      "tag": "0001_perpetual_expediter",
+      "breakpoints": true
     }
   ]
 }

@@ -74,3 +74,17 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 1 | Nombre en la página | Abrir `http://localhost:3000/` | Título "CeroSobra" en Fraunces | ✅ |
 | 2 | Nombre en la pestaña | Leer `document.title` | "CeroSobra" | ✅ |
 | 3 | Celular sin scroll horizontal | Cambiar a iPhone SE | El título cabe a lo ancho | ✅ Sin desborde |
+
+## 2026-11-29 · Cuentas con correo y contraseña (APP-02, Task 8)
+
+- **Qué se probó:** las pantallas `/sign-up` y `/sign-in` y la protección de rutas, con `npm run dev` y la rama `dev` de Neon, en el navegador de vista previa (1536 × 960). Cuenta de prueba `prueba-app02@cerosobra.test`. La pantalla `/onboarding/people` todavía no existe (Task 9), así que el caso 1 comprueba solo la ruta de llegada.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (69 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Crear cuenta | `/sign-up` → correo nuevo y contraseña de 8 caracteres → "Crear cuenta" | Entra con sesión y llega a `/onboarding/people`; se crea un solo hogar para la cuenta | ✅ Llega a `/onboarding/people`; la base tiene 1 hogar para la cuenta |
+| 2 | Correo ya usado | Cerrar sesión → `/sign-up` con el mismo correo → "Crear cuenta" | "Ese correo ya tiene una cuenta. Inicia sesión con él." | ✅ |
+| 3 | Contraseña corta | `/sign-up` con contraseña de 7 caracteres → "Crear cuenta"; además, `POST /api/auth/sign-up/email` directo con 7 caracteres | "Usa una contraseña de al menos 8 caracteres."; el servidor también la rechaza | ✅ Mensaje en pantalla; el servidor responde 400 `PASSWORD_TOO_SHORT` |
+| 4 | Contraseña equivocada | `/sign-in` con la contraseña mala → "Iniciar sesión" | "El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo." | ✅ Mensaje bajo los campos, con ícono y borde en tomate |
+| 5 | Ruta protegida sin sesión | Sin sesión, abrir `/week` | Redirige a `/sign-in` | ✅ |
+| 6 | Volver a entrar | `/sign-in` con la contraseña correcta | Llega al primer paso pendiente (`/onboarding/people`) sin crear otro hogar | ✅ Sigue habiendo 1 hogar |

@@ -39,6 +39,26 @@
 
 ## Textos por pantalla
 
+### 0. Portada y cuenta
+
+Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían estas pantallas. La cuenta pide solo correo y contraseña.
+
+| Elemento | Texto |
+|---|---|
+| **Portada** · Título | CeroSobra |
+| Ayuda | Arma el menú de tu semana y compra solo lo que necesita. Cada producto de la lista sabe para qué comida es. |
+| Botones | **Crear cuenta** · Ya tengo cuenta: **Iniciar sesión** |
+| **Crear cuenta** · Título | Crea tu cuenta |
+| Ayuda | Con tu cuenta guardas tu hogar, la rutina y el menú de cada semana. |
+| Campos | Correo · Contraseña (ayuda: Al menos 8 caracteres.) |
+| Botón | **Crear cuenta** |
+| Enlace | ¿Ya tienes cuenta? Inicia sesión |
+| **Iniciar sesión** · Título | Inicia sesión |
+| Campos | Correo · Contraseña |
+| Botón | **Iniciar sesión** |
+| Enlace | ¿No tienes cuenta? Crea una |
+| Cerrar sesión | **Cerrar sesión** |
+
 ### 1. Primer uso
 
 | Elemento | Texto |
@@ -213,6 +233,8 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Registro con correo ya usado | Ese correo ya tiene una cuenta. Inicia sesión con él. | **Iniciar sesión** |
 | Contraseña corta | Usa una contraseña de al menos 8 caracteres. | — |
 | Inicio de sesión fallido | El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo. | **Iniciar sesión** |
+| Correo o contraseña vacíos | Escribe tu correo y tu contraseña para continuar. | — |
+| Correo no válido | Revisa el correo: debe tener la forma nombre@correo.cl. | — |
 | Error inesperado | Algo falló y no guardamos el cambio. Vuelve a intentarlo en un momento. | **Reintentar** |
 
 ## Cambios después del focus group (v2)
