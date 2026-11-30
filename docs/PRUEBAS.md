@@ -188,3 +188,13 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 6 | "Ya lo tengo" | Marcar y desmarcar Brócoli | El resumen pasa a 21 / 4 y vuelve a 22 / 3 | ✅ |
 | 7 | Carrito | "Armar carrito en Jumbo" | `/week/cart` con "Lista enviada (22 productos)", el aviso fijo y un enlace con 22 SKU y 23 unidades | ✅ |
 | 8 | Carrito de invitado | Borrar cookies y almacenamiento de jumbo.cl → abrir el enlace | Jumbo carga "22 productos (23 unidades)" | ✅ El primer intento mostró 27 productos (31 unidades), porque el perfil incógnito conservaba el carrito de invitado de la prueba local; después de borrar cookies y almacenamiento, el carrito coincidió con el enlace |
+
+## 2026-11-30 · Favicon de CeroSobra
+
+- **Qué se probó:** el favicon servido por el build local, con una visita a la portada en Firefox y una página de prueba que renderiza el ícono a 16 y 32 px.
+- **Lint y build:** `npm run lint` y `npm run build` terminaron sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Favicon de la app | Abrir la portada y revisar el HTML de `/` y `/sign-in`. Solicitar la URL del ícono declarada por cada página. | Ambas páginas declaran un solo favicon y apuntan al mismo SVG. | ✅ Ambas apuntan a `/icon.svg` con el mismo identificador de versión. El recurso responde 200 como `image/svg+xml`. |
+| 2 | Lectura a tamaño de pestaña | Cargar el SVG servido en Firefox a 16 × 16 y 32 × 32 px. | Se distinguen los cubiertos cruzados en hierba oscura sobre el fondo brote. | ✅ Se renderizaron ambos tamaños y se distinguieron el símbolo y el fondo. |
