@@ -4,6 +4,7 @@ import { CookingPot, House, ListChecks, LogOut, SlidersHorizontal } from "lucide
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
+import { ThemeSwitcher } from "@/components/theme-switcher"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
@@ -73,7 +74,10 @@ export function AppNav() {
             </ul>
           </nav>
         </div>
-        <SignOutButton className="justify-start" />
+        <div className="flex flex-col gap-2">
+          <ThemeSwitcher variant="group" />
+          <SignOutButton className="justify-start" />
+        </div>
       </aside>
 
       {/* Phone: top bar and bottom tabs */}
@@ -81,7 +85,10 @@ export function AppNav() {
         <Link href="/week" className="font-display text-title">
           CeroSobra
         </Link>
-        <SignOutButton />
+        <div className="flex items-center gap-1">
+          <ThemeSwitcher variant="menu" />
+          <SignOutButton />
+        </div>
       </header>
       <nav
         aria-label="Principal"

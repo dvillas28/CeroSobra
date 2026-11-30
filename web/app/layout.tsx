@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Atkinson_Hyperlegible_Next, Fraunces } from "next/font/google"
 
 import "./globals.css"
+import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
 // DESIGN.md §3: Fraunces para títulos y platos, Atkinson para todo lo demás.
@@ -32,9 +33,15 @@ export default function RootLayout({
   return (
     <html
       lang="es-CL"
+      // next-themes sets the theme class on <html> before React hydrates.
+      suppressHydrationWarning
       className={cn("antialiased", fraunces.variable, atkinson.variable)}
     >
-      <body>{children}</body>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   )
 }

@@ -331,6 +331,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 - **Celular:** barra superior con el nombre de la app y el acceso a Mi cuenta, y barra inferior de 4 pestañas (Mi semana, Menú, Lista, Ajustes) con ícono y texto. La pestaña actual usa hierba oscura.
 - **Vista por enlace compartido:** sin Ajustes. Arriba, una franja en harina con "Entraste con un enlace compartido".
 - El primer uso no muestra la navegación de la app, como en los wireframes.
+- **Selector de tema (APP-06):** en computador, la etiqueta "Tema" y un grupo de tres botones de ícono (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote y texto hierba oscura, como el enlace actual. En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
 
 ### 6.10 Estados vacíos y de carga
 
