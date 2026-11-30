@@ -126,3 +126,15 @@ export async function loadWeekState(weekId: string): Promise<WeekState> {
     alreadyHave: new Set(have.map((h) => h.productCode)),
   }
 }
+
+/** A meal of the household's active week, with the whole week, or null if it is not theirs. */
+export async function loadOwnedMeal(
+  householdId: string,
+  mealId: string,
+): Promise<{ state: WeekState; meal: WeekMealView } | null> {
+  const weekId = await findActiveWeekId(householdId)
+  if (!weekId) return null
+  const state = await loadWeekState(weekId)
+  const meal = state.meals.find((m) => m.id === mealId)
+  return meal ? { state, meal } : null
+}
