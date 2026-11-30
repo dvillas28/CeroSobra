@@ -182,7 +182,7 @@ Cada componente parte del de shadcn indicado y cambia solo lo que dice aquí. Lo
 
 ### 6.2 Fila de comida (Mi semana y Menú)
 
-Es la pieza de las pantallas de semana. En computador, el menú es una grilla de 7 columnas (días) por 2 filas (almuerzo y cena); en celular, una tarjeta por día con sus dos comidas.
+Es la pieza de las pantallas de semana. En pantallas desde 1536 px, el menú es una grilla de 7 columnas (días) por 2 filas (almuerzo y cena); bajo ese ancho, una tarjeta por día con sus dos comidas (1 columna en celular, 2 o 3 en computador), porque con la barra lateral las 7 columnas quedan demasiado angostas para el nombre del plato (ajustado en APP-02).
 
 ```
 ┌──────────────────────────────────────────────┐

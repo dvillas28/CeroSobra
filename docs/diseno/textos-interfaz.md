@@ -126,6 +126,10 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Comida vacía | Nadie almuerza en casa · Nadie cena en casa |
 | Ayuda | "Mismo plato": se repite como máximo 2 veces en la semana. Cada cambio recalcula la lista y los destinos. |
 | Botones | **Cambiar plato** · **Ver lista de compras** |
+| Tarjeta de comida | Hoy · 20 min · (Cami) (Seba) · 2 invitados · Mismo plato |
+| Comida que ya pasó | Ya pasó |
+| Comida sin plato | Sin plato todavía. |
+| Mientras se vuelve a armar | Armando las comidas que faltan… |
 
 ### 4. Cambiar plato
 
