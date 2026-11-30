@@ -31,12 +31,46 @@ export function SameDishTag() {
 /** Who eats, cook time and minutes: "Cami, Seba · normal · 45 min". */
 export function mealDetails(meal: WeekMealView): string {
   const eaters = meal.attendees.filter((a) => !a.ateOut).map((a) => a.alias)
-  const parts = [eaters.join(", ") || null, COOK_TIME_LABELS[meal.cookTime], meal.dish ? `${meal.dish.minutes} min` : null]
+  const parts = [
+    eaters.join(", ") || null,
+    COOK_TIME_LABELS[meal.cookTime],
+    meal.dish ? `${meal.dish.minutes} min` : null,
+  ]
   return parts.filter(Boolean).join(" · ")
 }
 
-/** DESIGN.md §6.2 as a row of "Lo que queda de la semana". */
-export function WeekMealRow({ meal, repeated, today }: { meal: WeekMealView; repeated: boolean; today: boolean }) {
+/**
+ * DESIGN.md §6.2, "Lo que queda de la semana": one group per day, with the day once
+ * on the left and its meals (lunch, then dinner) together on the right.
+ */
+export function WeekDayGroup({
+  date,
+  today,
+  children,
+}: {
+  date: string
+  today: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <li className="grid gap-3 border-b border-border py-5 first:pt-2 last:border-b-0 sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <h3 className="font-bold">
+        {today && "Hoy · "}
+        {formatDay(date)}
+      </h3>
+      <ul className="flex flex-col gap-5">{children}</ul>
+    </li>
+  )
+}
+
+/** One meal inside its day: the meal name first, then the dish, who eats and its actions. */
+export function WeekMealRow({
+  meal,
+  repeated,
+}: {
+  meal: WeekMealView
+  repeated: boolean
+}) {
   const label = `${formatDay(meal.date)}, ${MEAL_LABELS[meal.meal]}`
   const pending = meal.state === "pending"
   const outside = meal.attendees.filter((a) => a.ateOut).map((a) => a.alias)
@@ -46,66 +80,76 @@ export function WeekMealRow({ meal, repeated, today }: { meal: WeekMealView; rep
   return (
     <li
       className={cn(
-        "grid gap-3 border-b border-border py-4 last:border-b-0 sm:grid-cols-[7rem_minmax(0,1fr)]",
-        pending && "border-l-4 border-l-pendiente pl-3",
+        "flex flex-col gap-2",
+        pending && "border-l-4 border-l-pendiente pl-3"
       )}
     >
-      <p className="flex gap-2 sm:flex-col sm:gap-0">
-        <span className="font-bold">
-          {today && "Hoy · "}
-          {formatDay(meal.date)}
-        </span>
-        <span className="text-muted-foreground">{MEAL_TITLES[meal.meal]}</span>
+      <p className="text-sm font-bold text-muted-foreground">
+        {MEAL_TITLES[meal.meal]}
       </p>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          {meal.dish ? (
-            <h3 className="text-dish break-words text-pretty">{meal.dish.name}</h3>
-          ) : (
-            <p className="text-base text-muted-foreground">{nobody ? "Nadie come en casa" : "Sin plato todavía."}</p>
-          )}
-          {pending && <PendingTag />}
-          {repeated && !pending && <SameDishTag />}
-        </div>
-
-        {meal.dish && (
-          <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-            <User className="size-4 stroke-[1.75]" aria-hidden />
-            {mealDetails(meal)}
+      <div className="flex flex-wrap items-center gap-2">
+        {meal.dish ? (
+          <h4 className="text-dish text-pretty break-words">
+            {meal.dish.name}
+          </h4>
+        ) : (
+          <p className="text-base text-muted-foreground">
+            {nobody ? "Nadie come en casa" : "Sin plato todavía."}
           </p>
         )}
-        {outside.length > 0 && !pending && (
-          <p className="text-sm text-muted-foreground">Comió afuera: {outside.join(", ")}</p>
-        )}
+        {pending && <PendingTag />}
+        {repeated && !pending && <SameDishTag />}
+      </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {pending ? (
-            <Link href={`/week/meals/${meal.id}/move`} className={buttonVariants({ variant: "link", className: "px-0" })}>
-              Correr plato
-            </Link>
-          ) : (
-            <>
-              {eaters > 0 && (
-                <Link
-                  href={`/week/meals/${meal.id}/ate-out`}
-                  className={buttonVariants({ variant: "link", className: "px-0" })}
-                >
-                  Comí afuera
-                </Link>
-              )}
-              {!nobody && (
-                <Link
-                  href={`/week/meals/${meal.id}/change`}
-                  className={buttonVariants({ variant: "link", className: "px-0" })}
-                >
-                  Cambiar plato
-                </Link>
-              )}
-            </>
-          )}
-          {!pending && <GuestsStepper mealId={meal.id} guests={meal.guests} label={label} />}
-        </div>
+      {meal.dish && (
+        <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+          <User className="size-4 stroke-[1.75]" aria-hidden />
+          {mealDetails(meal)}
+        </p>
+      )}
+      {outside.length > 0 && !pending && (
+        <p className="text-sm text-muted-foreground">
+          Comió afuera: {outside.join(", ")}
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {pending ? (
+          <Link
+            href={`/week/meals/${meal.id}/move`}
+            className={buttonVariants({ variant: "link", className: "px-0" })}
+          >
+            Correr plato
+          </Link>
+        ) : (
+          <>
+            {eaters > 0 && (
+              <Link
+                href={`/week/meals/${meal.id}/ate-out`}
+                className={buttonVariants({
+                  variant: "link",
+                  className: "px-0",
+                })}
+              >
+                Comí afuera
+              </Link>
+            )}
+            {!nobody && (
+              <Link
+                href={`/week/meals/${meal.id}/change`}
+                className={buttonVariants({
+                  variant: "link",
+                  className: "px-0",
+                })}
+              >
+                Cambiar plato
+              </Link>
+            )}
+          </>
+        )}
+        {!pending && (
+          <GuestsStepper mealId={meal.id} guests={meal.guests} label={label} />
+        )}
       </div>
     </li>
   )

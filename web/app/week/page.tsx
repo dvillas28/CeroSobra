@@ -4,7 +4,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { buttonVariants } from "@/components/ui/button"
-import { mealDetails, WeekMealRow } from "@/components/week-meal-row"
+import { mealDetails, WeekDayGroup, WeekMealRow } from "@/components/week-meal-row"
 import { getEntry } from "@/lib/catalog"
 import { addDays, formatDay, formatDayLong, isMealPast, todayInChile } from "@/lib/dates"
 import { loadShoppingList } from "@/lib/db/queries/purchases"
@@ -188,13 +188,14 @@ export default async function Page(props: PageProps<"/week">) {
               </p>
             ) : (
               <ul className="flex flex-col">
-                {remaining.map((m) => (
-                  <WeekMealRow
-                    key={m.id}
-                    meal={m}
-                    today={m.date === today}
-                    repeated={m.dish ? repeated(m.dish.name) : false}
-                  />
+                {[...new Set(remaining.map((m) => m.date))].map((date) => (
+                  <WeekDayGroup key={date} date={date} today={date === today}>
+                    {remaining
+                      .filter((m) => m.date === date)
+                      .map((m) => (
+                        <WeekMealRow key={m.id} meal={m} repeated={m.dish ? repeated(m.dish.name) : false} />
+                      ))}
+                  </WeekDayGroup>
                 ))}
               </ul>
             )}

@@ -202,6 +202,8 @@ Es la pieza de las pantallas de semana. En pantallas desde 1536 px, el menú es 
 | Mismo plato | Etiqueta de contorno "Mismo plato" con ícono `Repeat` |
 | Ya pasó | Texto en gris hoja; no se puede cambiar |
 
+En **Mi semana**, "Lo que queda de la semana" agrupa las comidas por día (agregado en APP-07, tras la revisión del autor): el día va una sola vez en la columna izquierda ("Hoy · lun 30 nov" en `body` 700) y sus comidas van juntas a la derecha, cada una encabezada por "Almuerzo" o "Cena" en `small` 700 gris hoja. La línea de 1 px en borde separa días, no comidas; entre las comidas de un mismo día solo hay espacio (20 px).
+
 ### 6.3 Fila de producto (Lista de compras)
 
 ```

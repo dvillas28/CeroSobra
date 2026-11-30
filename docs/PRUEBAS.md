@@ -234,3 +234,13 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 7 | Lista con el pendiente | Abrir la lista de la semana nueva | "Ya en casa por un plato pendiente" con los ingredientes de Garbanzos con arroz para "Lun almuerzo"; el resto se compra descontando lo que sobra en casa | ✅ La primera vez salió "0 productos van al carrito", porque las comidas que quedaban de la semana anterior (la prueba fue el lunes) no se descontaban de lo que hay en casa; ahora sí y salen 11 productos |
 | 8 | Mi semana con el pendiente | Abrir Mi semana | "Próxima comida · lunes 7 · almuerzo" y "Garbanzos con arroz quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el lunes 7 en el almuerzo." | ✅ Decía "en la almuerzo"; corregido |
 | 9 | Armar con IA | "Armar semana siguiente" → "Armar menú de la semana" | Se cierra la semana anterior y el menú del lun 14 – dom 20 dic queda con 14 platos y "Tu menú está listo…" | ✅ Unos 15 s |
+
+## 2026-11-30 · Revisión del autor: días agrupados en Mi semana (APP-07)
+
+- **Qué se probó:** "Lo que queda de la semana" en `/week`, en computador (1536 × 960) y celular (iPhone 12 Pro), con la cuenta de prueba.
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Días agrupados | Ver "Lo que queda de la semana" | Cada día aparece una vez a la izquierda ("lun 14 dic"), con su almuerzo y su cena juntos a la derecha, cada uno encabezado por "Almuerzo" o "Cena"; la línea separa días, no comidas | ✅ Antes el día se repetía en cada comida y la línea separaba también el almuerzo de la cena |
+| 2 | Celular | Ver la misma sección en iPhone 12 Pro | El día queda arriba de sus dos comidas, sin scroll horizontal | ✅ |
