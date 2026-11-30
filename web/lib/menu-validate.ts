@@ -23,6 +23,11 @@ export function normalizeDishName(name: string): string {
   return normalizeText(name)
 }
 
+/** The dish's ingredient codes, sorted: two dishes with the same name must match. */
+export function ingredientSignature(dish: Dish): string {
+  return [...new Set(dish.ingredients.map((i) => i.code))].sort().join(",")
+}
+
 /** Rules 1, 2, 3 and 5 of SPEC.md §6, for one meal. */
 function checkDish(request: MealRequest, dish: Dish): ValidationError[] {
   const errors: ValidationError[] = []
@@ -68,6 +73,8 @@ function checkDish(request: MealRequest, dish: Dish): ValidationError[] {
 /**
  * Applies rules 1 to 5 to the AI's answer. Meals are checked in request order;
  * repeats (rule 4) count the fixed dishes plus the meals accepted so far.
+ * A name already used this week must keep the same ingredients, because the
+ * recipe book stores one recipe per name.
  */
 export function validateMenu(
   requests: MealRequest[],
@@ -81,10 +88,14 @@ export function validateMenu(
   }
 
   const repeats = new Map<string, number>()
+  const recipes = new Map<string, string>()
   const count = (dish: Dish) => repeats.get(normalizeDishName(dish.name)) ?? 0
-  for (const dish of opts.fixed) {
-    repeats.set(normalizeDishName(dish.name), count(dish) + 1)
+  const remember = (dish: Dish) => {
+    const name = normalizeDishName(dish.name)
+    repeats.set(name, count(dish) + 1)
+    if (!recipes.has(name)) recipes.set(name, ingredientSignature(dish))
   }
+  for (const dish of opts.fixed) remember(dish)
 
   const accepted = new Map<string, Dish>()
   const errors = new Map<string, ValidationError[]>()
@@ -96,6 +107,13 @@ export function validateMenu(
       continue
     }
     const found = checkDish(request, dish)
+    const known = recipes.get(normalizeDishName(dish.name))
+    if (found.length === 0 && known !== undefined && known !== ingredientSignature(dish)) {
+      found.push({
+        rule: 4,
+        detail: `"${dish.name}" is already in the week with other ingredients; reuse the same ingredients or choose another name`,
+      })
+    }
     if (found.length === 0 && count(dish) >= opts.maxRepeats) {
       found.push({
         rule: 4,
@@ -106,7 +124,7 @@ export function validateMenu(
       errors.set(request.key, found)
     } else {
       accepted.set(request.key, dish)
-      repeats.set(normalizeDishName(dish.name), count(dish) + 1)
+      remember(dish)
     }
   }
 

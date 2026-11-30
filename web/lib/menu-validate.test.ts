@@ -110,6 +110,22 @@ describe("validateMenu", () => {
     expect(errors.get(days[2].key)?.map((e) => e.rule)).toEqual([4])
   })
 
+  it("rule 4: a repeated name must keep the same ingredients", () => {
+    const meatless = { ...chicken, ingredients: [{ code: "arroz", qty: 80 }] }
+    const { accepted, errors } = validateMenu(
+      [dinner, { ...dinner, date: "2026-12-01", key: "2026-12-01:dinner" }],
+      {
+        meals: [
+          { date: "2026-11-30", meal: "dinner", dish: chicken },
+          { date: "2026-12-01", meal: "dinner", dish: { ...meatless, name: "arroz con pollo" } },
+        ],
+      },
+      opts,
+    )
+    expect(accepted.size).toBe(1)
+    expect(errors.get("2026-12-01:dinner")?.[0].detail).toContain("other ingredients")
+  })
+
   it("rule 4: counts fixed dishes", () => {
     const { errors } = validateMenu([dinner], response([dinner, chicken]), {
       maxRepeats: 2,
