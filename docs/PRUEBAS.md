@@ -277,3 +277,19 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 |---|---|---|---|---|
 | 1 | Fecha por defecto | Abrir "Armar semana siguiente" | Primer día lun 21 dic, que también es el mínimo del calendario | ✅ |
 | 2 | Día antes de que termine la semana | Escribir 16 dic → "Armar menú de la semana" | Bajo "Primer día": "La semana siguiente empieza cuando termina la actual. Elige el lun 21 dic o un día posterior para continuar."; no se crea ninguna semana | ✅ Antes se podía elegir y los días que quedaban de la semana actual dejaban de verse en Mi semana |
+
+## 2026-11-30 · Modo oscuro: selector de tema (APP-06, Task 2)
+
+- **Qué se probó:** el selector de tema y el tema oscuro "Tinta de noche" en `/week/menu`, con `npm run dev` en el puerto 3100 y la rama `dev` de Neon. Se usó la cuenta de prueba de APP-07 (Cami y Seba) en el perfil incógnito del navegador de vista previa, en computador (1536 × 960) y en celular (360 × 740).
+- **Lint, typecheck, pruebas y build:** sin errores (174 pruebas, con las 8 nuevas de `theme-tokens.test.ts`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Elegir tema en computador | Barra lateral → "Oscuro" | El tema cambia al instante (fondo `#141B17`), la opción queda marcada (`aria-pressed`) y se guarda en el navegador | ✅ Al cargar por primera vez estaba marcado "Sistema" |
+| 2 | Sin destello al recargar | Con "Oscuro" elegido, recargar `/week/menu` | La página nunca se ve en claro: el script de `next-themes` va en el HTML antes de `<main>` y pone la clase `dark` antes de pintar | ✅ El script está antes de `<main>` y la clase `dark` está puesta al cargar el documento. La máquina estaba muy cargada, así que no se pudo limitar la red para verlo con calma |
+| 3 | "Sistema" en vivo | Elegir "Sistema" con el sistema emulado en claro → cambiar la emulación a oscuro | La app pasa de claro a oscuro sin recargar y "Sistema" sigue marcado | ✅ |
+| 4 | Teclado | Foco en "Sistema" → flecha derecha → Enter | El foco pasa a "Claro" con anillo hierba de 2 px visible y Enter lo elige | ✅ |
+| 5 | Celular | Ventana de 360 px → "Cambiar tema" → "Oscuro" | La barra superior no se desborda; el menú muestra Sistema, Claro y Oscuro (44 px cada una), con la elegida marcada; el ícono pasa a la luna | ✅ El menú usa la sombra `rgb(0 0 0 / 0.4)` en oscuro y la tinta en claro |
+| 6 | Pantallas sin navegación | Pedir `/`, `/sign-in` y `/sign-up` sin sesión | Cada una trae el script de tema, así que respeta el tema elegido | ✅ Comprobado en el HTML. No se vieron en el navegador para no cerrar la sesión de prueba |
+| 7 | Avisos de hidratación | Revisar la consola después de cargar y de cambiar el tema | Sin "Hydration failed" ni avisos de React | ✅ Solo hay avisos de precarga de CSS del servidor de desarrollo, que ya existían |
+| 8 | Impresión | En oscuro, abrir `/week/list/print` y revisar las hojas de estilo cargadas | La única regla `.dark` está dentro de `@media screen`, así que al imprimir se usan los tokens claros | ✅ En pantalla se ve oscura; al imprimir usa papel y tinta |
