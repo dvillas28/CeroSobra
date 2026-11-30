@@ -39,6 +39,26 @@
 
 ## Textos por pantalla
 
+### 0. Portada y cuenta
+
+Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían estas pantallas. La cuenta pide solo correo y contraseña.
+
+| Elemento | Texto |
+|---|---|
+| **Portada** · Título | CeroSobra |
+| Ayuda | Arma el menú de tu semana y compra solo lo que necesita. Cada producto de la lista sabe para qué comida es. |
+| Botones | **Crear cuenta** · Ya tengo cuenta: **Iniciar sesión** |
+| **Crear cuenta** · Título | Crea tu cuenta |
+| Ayuda | Con tu cuenta guardas tu hogar, la rutina y el menú de cada semana. |
+| Campos | Correo · Contraseña (ayuda: Al menos 8 caracteres.) |
+| Botón | **Crear cuenta** |
+| Enlace | ¿Ya tienes cuenta? Inicia sesión |
+| **Iniciar sesión** · Título | Inicia sesión |
+| Campos | Correo · Contraseña |
+| Botón | **Iniciar sesión** |
+| Enlace | ¿No tienes cuenta? Crea una |
+| Cerrar sesión | **Cerrar sesión** |
+
 ### 1. Primer uso
 
 | Elemento | Texto |
@@ -58,6 +78,10 @@
 | Alimentos que no come | Busca un ingrediente, ej.: champiñones |
 | Botones | **Quitar persona** · **Editar** · **Agregar persona** · **Calcular porción** · **Continuar a la rutina** |
 | Confirmación al agregar | Agregaste a Flo a tu casa. |
+| Ajuste a mano | Porción a mano (ej.: 1,3) · ayuda: Déjalo vacío para usar la porción según cuánto come. |
+| Confirmar quitar persona | ¿Quitas a Flo de tu casa? También sale de la rutina. · **Quitar persona** · **Mantener a Flo** |
+| Ficha cerrada | Flo · Niño o niña · Normal · porción pequeña (0,6×) · no come champiñones |
+| Buscar alimento sin resultados | No encontramos ese alimento en el catálogo. Prueba con otro nombre. |
 | **Paso 2** · Título | ¿Quién come en casa cada día? |
 | Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Lo configuras una vez; si un día cambia el plan, usa "Comí afuera". |
 | Tiempo para cocinar | Toca el tiempo para cambiarlo: rápido (hasta 20 min), normal (hasta 45 min) o sin apuro. |
@@ -72,6 +96,8 @@
 | Resumen | Tu semana · lun 30 nov – dom 6 dic · 11 comidas en casa · 3 almuerzos sin nadie en casa · 1 plato pendiente de la semana pasada |
 | Cargando | Armando tu menú con lo que hay en el catálogo… |
 | Botones | **Volver a la rutina** · **Armar menú de la semana** · **Repetir el menú de la semana pasada** |
+| Botón de tiempo (lector de pantalla) | Tiempo para cocinar del lun 30 nov, almuerzo: rápido. Toca para cambiarlo. |
+| Invitados por comida | Invitados del lun 30 nov, almuerzo |
 | Confirmación | Tu menú está listo. Revísalo y cambia lo que no te guste. |
 
 ### 2. Mi semana
@@ -100,6 +126,10 @@
 | Comida vacía | Nadie almuerza en casa · Nadie cena en casa |
 | Ayuda | "Mismo plato": se repite como máximo 2 veces en la semana. Cada cambio recalcula la lista y los destinos. |
 | Botones | **Cambiar plato** · **Ver lista de compras** |
+| Tarjeta de comida | Hoy · 20 min · (Cami) (Seba) · 2 invitados · Mismo plato |
+| Comida que ya pasó | Ya pasó |
+| Comida sin plato | Sin plato todavía. |
+| Mientras se vuelve a armar | Armando las comidas que faltan… |
 
 ### 4. Cambiar plato
 
@@ -197,8 +227,14 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Hogar sin personas | Agrega al menos una persona para continuar. | **Agregar persona** |
 | Persona sin alias | Escribe un alias para cada persona para continuar. | — |
 | Alias repetido | Ya hay una persona llamada Cami. Usa otro alias para distinguirlas. | — |
+| Porción a mano fuera de rango | Revisa la porción de Cami: escribe un número entre 0,4 y 1,6. | — |
 | Datos del cuerpo incompletos | Completa peso, altura, edad, sexo y actividad para calcular la porción, o elige cuánto come. | **Calcular porción** |
 | Dato del cuerpo fuera de rango | Revisa el peso: escribe un número entre 2 y 300 kg. | — |
+| Altura fuera de rango | Revisa la altura: escribe un número entre 50 y 250 cm. | — |
+| Edad fuera de rango | Revisa la edad: escribe un número entre 1 y 120 años. | — |
+| Primer día no válido | Elige un día desde hoy en adelante para continuar. | — |
+| Máximo de repeticiones no válido | Elige cuántas veces se puede repetir un plato, entre 1 y 7. | — |
+| Invitados no válidos | Indica entre 0 y 20 invitados por comida. | — |
 | Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
 | El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
@@ -211,6 +247,8 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Registro con correo ya usado | Ese correo ya tiene una cuenta. Inicia sesión con él. | **Iniciar sesión** |
 | Contraseña corta | Usa una contraseña de al menos 8 caracteres. | — |
 | Inicio de sesión fallido | El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo. | **Iniciar sesión** |
+| Correo o contraseña vacíos | Escribe tu correo y tu contraseña para continuar. | — |
+| Correo no válido | Revisa el correo: debe tener la forma nombre@correo.cl. | — |
 | Error inesperado | Algo falló y no guardamos el cambio. Vuelve a intentarlo en un momento. | **Reintentar** |
 
 ## Cambios después del focus group (v2)

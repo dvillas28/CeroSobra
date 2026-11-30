@@ -74,3 +74,76 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 1 | Nombre en la página | Abrir `http://localhost:3000/` | Título "CeroSobra" en Fraunces | ✅ |
 | 2 | Nombre en la pestaña | Leer `document.title` | "CeroSobra" | ✅ |
 | 3 | Celular sin scroll horizontal | Cambiar a iPhone SE | El título cabe a lo ancho | ✅ Sin desborde |
+
+## 2026-11-29 · Cuentas con correo y contraseña (APP-02, Task 8)
+
+- **Qué se probó:** las pantallas `/sign-up` y `/sign-in` y la protección de rutas, con `npm run dev` y la rama `dev` de Neon, en el navegador de vista previa (1536 × 960). Cuenta de prueba `prueba-app02@cerosobra.test`. La pantalla `/onboarding/people` todavía no existe (Task 9), así que el caso 1 comprueba solo la ruta de llegada.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (69 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Crear cuenta | `/sign-up` → correo nuevo y contraseña de 8 caracteres → "Crear cuenta" | Entra con sesión y llega a `/onboarding/people`; se crea un solo hogar para la cuenta | ✅ Llega a `/onboarding/people`; la base tiene 1 hogar para la cuenta |
+| 2 | Correo ya usado | Cerrar sesión → `/sign-up` con el mismo correo → "Crear cuenta" | "Ese correo ya tiene una cuenta. Inicia sesión con él." | ✅ |
+| 3 | Contraseña corta | `/sign-up` con contraseña de 7 caracteres → "Crear cuenta"; además, `POST /api/auth/sign-up/email` directo con 7 caracteres | "Usa una contraseña de al menos 8 caracteres."; el servidor también la rechaza | ✅ Mensaje en pantalla; el servidor responde 400 `PASSWORD_TOO_SHORT` |
+| 4 | Contraseña equivocada | `/sign-in` con la contraseña mala → "Iniciar sesión" | "El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo." | ✅ Mensaje bajo los campos, con ícono y borde en tomate |
+| 5 | Ruta protegida sin sesión | Sin sesión, abrir `/week` | Redirige a `/sign-in` | ✅ |
+| 6 | Volver a entrar | `/sign-in` con la contraseña correcta | Llega al primer paso pendiente (`/onboarding/people`) sin crear otro hogar | ✅ Sigue habiendo 1 hogar |
+
+## 2026-11-29 · Primer uso, paso 1: personas (APP-02, Task 9)
+
+- **Qué se probó:** `/onboarding/people` con la cuenta de prueba, en el navegador de vista previa en computador (1536 × 960) y en celular (iPhone SE, 375 × 667). Lo guardado se revisó con una consulta a la rama `dev` de Neon. La pantalla `/onboarding/routine` todavía no existe (Task 10), así que el caso 6 comprueba solo la ruta de llegada.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (79 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Alias vacío | Hogar nuevo → "Continuar a la rutina" sin escribir alias | "Escribe un alias para cada persona para continuar." y no avanza | ✅ Mensaje bajo el campo Alias |
+| 2 | Hogar sin personas | "Quitar persona" → confirmar "Quitar persona" → "Continuar a la rutina" | Pide confirmación ("¿Quitas a … de tu casa? También sale de la rutina.") y luego "Agrega al menos una persona para continuar." | ✅ |
+| 3 | Confirmación al agregar | Alias "Cami", Vegetariano → "Agregar persona" | "Agregaste a Cami a tu casa." y su ficha cerrada dice "Normal · porción normal (1,0×) · vegetariano" | ✅ |
+| 4 | Alias repetido | Segunda persona con alias "cami" → "Agregar persona" | "Ya hay una persona llamada Cami. Usa otro alias para distinguirlas." | ✅ |
+| 5 | Porción en palabras y a mano | Seba con "Come harto"; Flo "Niño o niña" con porción a mano "0,6" (con coma) | Seba: "grande (1,25×)"; Flo: "pequeña (0,6×)" | ✅ |
+| 6 | Alimento que no come y guardado de 3 personas | Flo: buscar "champi" → "Champiñones" → "Continuar a la rutina" | Llega a `/onboarding/routine`; la base guarda 3 personas en orden, Flo con `factor_source = manual`, `0.60` y `champinones` | ✅ |
+| 7 | Volver al paso | Abrir `/onboarding/people` de nuevo → "Editar a Flo" | Las 3 fichas cargan y la porción a mano aparece como "0,6" | ✅ |
+| 8 | Celular | iPhone SE | Una columna, botones a todo el ancho, sin scroll horizontal; el indicador muestra solo el nombre del paso actual | ✅ |
+
+## 2026-11-29 · Primer uso, pasos 2 y 3: rutina e inicio de la semana (APP-02, Task 10)
+
+- **Qué se probó:** `/onboarding/routine` y `/onboarding/start` con el hogar de prueba (Cami, Seba y Flo), en computador (1280 × 900) y celular (iPhone SE, 375 × 667). Lo guardado se revisó con consultas a la rama `dev` de Neon. El caso "nadie come en casa" y el de "solo invitados" también están cubiertos por `lib/week-builder.test.ts`. La pantalla `/week/menu` todavía no existe (Task 11), así que el caso 7 comprueba la ruta de llegada y la base.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (91 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Grilla en computador | Abrir el paso 2 | Columnas con fecha ("lun 30 nov" … "dom 6 dic"), bloques Almuerzo y Cena, "Cami come en casa" con una casilla por día y "Tiempo para cocinar"; por defecto todos en casa y normal | ✅ |
+| 2 | Cambiar tiempo y asistencia | Desmarcar a los 3 el mar 1 dic al almuerzo; tocar 2 veces el tiempo de los almuerzos de lunes a viernes | El tiempo pasa normal → sin apuro → rápido; el `aria-label` dice "Tiempo para cocinar del lun 30 nov, almuerzo: rápido. Toca para cambiarlo." | ✅ |
+| 3 | Celular, un día a la vez | iPhone SE → botón "mar" | Tarjeta "mar 1 dic" con almuerzo (rápido, nadie marcado) y cena; sin scroll horizontal | ✅ El estado se conserva al cambiar de tamaño |
+| 4 | Guardar la rutina | "Continuar al inicio de la semana" | Llega a `/onboarding/start`; la base tiene 14 `routine_slot` (almuerzos de semana `quick`) y asistencia en 13 comidas | ✅ |
+| 5 | Resumen de la semana | Paso 3 → primer día lun 30 nov | "lun 30 nov – dom 6 dic", "13 comidas en casa", "1 almuerzo sin nadie en casa" | ✅ |
+| 6 | Errores del paso 3 | Máximo de repeticiones 0; luego 25 invitados en una comida | "Elige cuántas veces se puede repetir un plato, entre 1 y 7." y "Indica entre 0 y 20 invitados por comida." | ✅ |
+| 7 | Comida solo con invitados y crear la semana | 2 invitados el mar 1 dic al almuerzo → el resumen sube a 14 → "Armar menú de la semana" | Va a `/week/menu`; la base tiene 1 semana activa con 14 comidas, el martes al almuerzo con 2 invitados y 0 personas, y los 12 básicos marcados como "ya lo tengo" | ✅ |
+
+## 2026-11-29 · Menú semanal con IA y pantalla del menú (APP-02, Task 11)
+
+- **Qué se probó:** el flujo completo desde `/onboarding/start` hasta `/week/menu` con Gemini real (`gemini-3.5-flash-lite`), el hogar de prueba (Cami vegetariana; Flo no come champiñones) y la rama `dev` de Neon, en computador (1280 × 900) y celular (iPhone SE). Los platos guardados se revisaron con consultas a la base. Para los casos 5 y 6 se dejaron sin plato comidas del fin de semana directamente en la base (dato de prueba).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (92 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores. El typecheck se corrió después de detener `npm run dev`, porque el servidor de desarrollo deja tipos generados desfasados en `.next/dev/` al crear rutas nuevas mientras corre.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Armar el menú | Paso 3 → "Armar menú de la semana" | Mientras corre: "Armando tu menú con lo que hay en el catálogo…"; luego `/week/menu` con "Tu menú está listo. Revísalo y cambia lo que no te guste." y 14 platos | ✅ Unos 6 s; 14 platos y 8 recetas en el recetario |
+| 2 | Reglas en los platos | Revisar en la base los ingredientes de cada comida | Ninguna comida con Cami lleva carne, cerdo, pescado ni mariscos; ninguna lleva champiñones; los almuerzos rápidos duran 20 min o menos; ningún plato se repite más de 2 veces | ✅ El pastel de choclo es sin carne; el único plato con pollo es el almuerzo del mar 1 dic, que es solo de invitados |
+| 3 | Comida solo con invitados | Ver el mar 1 dic al almuerzo | Tiene plato y muestra "2 invitados" sin fichas de persona | ✅ |
+| 4 | Mismo plato | Ver los platos repetidos | Etiqueta "Mismo plato" con ícono y la ayuda "se repite como máximo 2 veces en la semana" | ✅ |
+| 5 | IA caída | Dejar sin plato el dom 6 dic, poner `GEMINI_MODEL` inexistente → "Volver a armar el menú" | Mientras corre: "Armando las comidas que faltan…"; luego "No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo." y las comidas quedan "Sin plato todavía." | ✅ |
+| 6 | Reintento | Restaurar el modelo → "Volver a armar el menú" | Se arman solo las comidas sin plato; las demás no cambian; vuelve "Tu menú está listo…" | ✅ Unos 8 s |
+| 7 | Grilla y celular | Ver el menú a 1280 px y en iPhone SE | Una tarjeta por día (3 columnas a 1280 px, 1 en celular); barra lateral en computador y barras superior e inferior en celular; sin scroll horizontal | ✅ La grilla 7 × 2 se dejó desde 1536 px porque a 1280 px el nombre del plato no cabía (`DESIGN.md` §6.2) |
+
+**Limitación observada:** en un reintento, la IA llamó "Tortilla de acelga" a un plato hecho con espinaca (la acelga no está en el catálogo). Los ingredientes sí son del catálogo y cumplen las reglas; el prompt ahora pide que el nombre mencione solo ingredientes de su lista, pero eso no se puede validar por código.
+
+## 2026-11-29 · Correcciones de la revisión del autor (APP-02)
+
+- **Qué se probó:** las dos observaciones del autor, en `/onboarding/people` y `/onboarding/routine`, en computador (1280 × 900).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (94 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Letra en la porción a mano | Editar a Flo → porción a mano "abc" → "Continuar a la rutina" (también con "Agregar persona") | "Revisa la porción de Flo: escribe un número entre 0,4 y 1,6." bajo "Porción a mano", con el campo en tomate; el Alias no se marca | ✅ Antes el mensaje aparecía bajo el Alias |
+| 2 | Error en una persona cerrada | Porción "2" en Flo con la ficha cerrada → "Continuar a la rutina" | Se abre la ficha de Flo con el mensaje bajo su porción | ✅ |
+| 3 | "Sin apuro" en la rutina | Poner los 14 tiempos en "sin apuro" | Las 7 columnas de días siguen del mismo ancho (98 px) y todos los botones tienen el mismo alto, en una línea | ✅ Antes "sin apuro" ensanchaba su columna y desplazaba la tabla |

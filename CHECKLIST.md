@@ -57,7 +57,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
 | APP-01 | Proyecto Next.js + shadcn | ✅ | Proyecto en `web/`: Next.js 16 + shadcn (`base-nova`, Base UI, `lucide-react`) y Tailwind v4. `DESIGN.md` aplicado: tokens de color y radio en `web/app/globals.css`, Fraunces y Atkinson Hyperlegible Next con `next/font`, escala tipográfica y variantes de `Button`; solo tema claro. Lint, typecheck y build sin errores; pruebas en `docs/PRUEBAS.md`. El catálogo pasó a `web/data/catalog.json` y `AGENTS.md` tiene la estructura y los comandos | 2026-11-28 |
-| APP-02 | Datos del hogar y menú semanal con IA | ⬜ | | |
+| APP-02 | Datos del hogar y menú semanal con IA | ✅ | Rama `feat/household-menu` (fase 1 del [plan](docs/superpowers/plans/2026-11-29-cerosobra-build.md)): cuentas con Better Auth, Neon + Drizzle con migraciones, primer uso en 3 pasos (personas con porción, rutina, inicio con invitados), menú con Gemini (`gemini-3.5-flash-lite`) validado por código con las reglas 1 a 5 y reintentos, recetario y pantalla del menú. 92 pruebas de `web/lib/` con Vitest; lint, typecheck y build sin errores; pruebas en el navegador en `docs/PRUEBAS.md` (Tasks 8 a 11) | 2026-11-29 |
 | APP-03 | Lista de compras y enlace al carrito de Jumbo | ⬜ | | |
 | APP-07 | Nivel 2: la semana en marcha | ⬜ | | |
 | APP-08 | Nivel 3: enlaces compartidos y datos del cuerpo | ⬜ | | |
