@@ -1,11 +1,12 @@
 import { CircleAlert, Info } from "lucide-react"
 import type { Metadata } from "next"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { RebuildMenuButton } from "@/components/rebuild-menu-button"
-import { StepsIndicator } from "@/components/steps-indicator"
+import { BUILD_STEPS, StepsIndicator } from "@/components/steps-indicator"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { WeekGrid } from "@/components/week-grid"
 import { addDays, formatDay } from "@/lib/dates"
 import { loadMaxRepeats } from "@/lib/db/queries/household"
@@ -13,12 +14,6 @@ import { findActiveWeekId, loadWeekState } from "@/lib/db/queries/week"
 import { nextOwnerRoute, requireOwner } from "@/lib/session"
 
 export const metadata: Metadata = { title: "Menú de la semana · CeroSobra" }
-
-const BUILD_STEPS = [
-  { label: "Menú", href: "/week/menu" },
-  { label: "Lista de compras", href: "/week/list" },
-  { label: "Carrito en Jumbo", href: "/week/cart" },
-]
 
 const MESSAGES = {
   ready: "Tu menú está listo. Revísalo y cambia lo que no te guste.",
@@ -52,10 +47,9 @@ export default async function Page() {
             {meals.length === 1 ? "comida en casa" : "comidas en casa"}
           </p>
         </div>
-        {/* The shopping list arrives with APP-03. */}
-        <Button disabled className="w-full md:w-fit">
+        <Link href="/week/list" className={buttonVariants({ className: "w-full md:w-fit" })}>
           Ver lista de compras
-        </Button>
+        </Link>
       </div>
 
       {problem ? (

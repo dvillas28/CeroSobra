@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils"
 
 export type Step = { label: string; href: string }
 
+/** The three steps of building the week's purchase. */
+export const BUILD_STEPS: Step[] = [
+  { label: "Menú", href: "/week/menu" },
+  { label: "Lista de compras", href: "/week/list" },
+  { label: "Carrito en Jumbo", href: "/week/cart" },
+]
+
 /**
  * DESIGN.md §6.7. Done steps link back; on a phone only the current step's
  * name is shown.

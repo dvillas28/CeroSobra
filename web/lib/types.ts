@@ -4,6 +4,17 @@ export type AgeBand = "child" | "teen" | "adult" | "senior"
 export type Appetite = "low" | "normal" | "high"
 export type Unit = "g" | "ml" | "unit"
 
+/** Shopping-list sections, in the order they are shown. */
+export const CATEGORIES = [
+  "Frutas y verduras",
+  "Carnes y pescados",
+  "Lácteos y huevos",
+  "Abarrotes",
+  "Panadería",
+  "Congelados",
+] as const
+export type Category = (typeof CATEGORIES)[number]
+
 export type Tag =
   | "gluten"
   | "lactose"
@@ -41,9 +52,8 @@ export type CatalogEntry = {
   perishable: boolean
   staple: boolean
   alternatives: string[]
+  category: Category
   verifiedAt: string
-  /** Becomes required when the shopping list is built (Task 12). */
-  category?: string
 }
 
 /** qty is per 1.0× portion, in the catalog entry's unit. */

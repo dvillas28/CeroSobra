@@ -1,6 +1,8 @@
 import catalogJson from "@/data/catalog.json"
 import type { CatalogEntry } from "@/lib/types"
 
+export { CATEGORIES } from "@/lib/types"
+
 export const catalog: CatalogEntry[] = catalogJson as CatalogEntry[]
 
 const byCode = new Map(catalog.map((e) => [e.code, e]))

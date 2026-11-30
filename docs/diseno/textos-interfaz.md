@@ -153,7 +153,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Título | Lista de compras |
 | Ayuda | Cada producto dice para qué comida es. Marca lo que ya tienes y no irá al carrito. |
 | Secciones | Para comprar · Básicos de la despensa · Ya en casa por un plato pendiente |
-| Categorías dentro de "Para comprar" | Abarrotes · Frutas y verduras · Carnes y pescados · Lácteos y huevos · Congelados (ejemplo; los nombres salen del campo `category` del catálogo en APP-03) |
+| Categorías dentro de "Para comprar" | Frutas y verduras · Carnes y pescados · Lácteos y huevos · Abarrotes · Panadería · Congelados (en ese orden; salen del campo `category` del catálogo) |
 | Básicos | Vienen marcados como "ya lo tengo". Desmárcalos si se te acabaron. |
 | Pendiente | Charquicán (vie 4, cena): zapallo camote, choclo y posta para cocer. Se descontaron solos. |
 | Producto | Arroz grado 2 · 1 kg · → lun cena, mar cena, jue almuerzo · ×1 · Te sobrarán ~350 g |
@@ -165,6 +165,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Enlace secundario | Imprimir lista |
 | Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
 | Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
+| Lista vacía | Todavía no hay nada que comprar: ninguna de las comidas que quedan tiene plato. · **Ir al menú** |
+| Vista para imprimir | Lista de compras · semana del lun 30 nov · Básicos que te faltan · **Imprimir lista** · Volver a la lista |
 
 ### 6. Carrito listo
 
