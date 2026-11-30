@@ -3,11 +3,10 @@
 import { useState, useTransition } from "react"
 
 import { saveMaxRepeats } from "@/app/settings/actions"
-import { UnsavedNotice } from "@/components/unsaved-notice"
+import { UnsavedChanges } from "@/components/unsaved-changes"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { useUnsavedChanges } from "@/hooks/use-unsaved-changes"
 import { PEOPLE_MESSAGES } from "@/lib/people"
 
 export function MaxRepeatsForm({ initial }: { initial: number }) {
@@ -15,7 +14,6 @@ export function MaxRepeatsForm({ initial }: { initial: number }) {
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
   const dirty = text !== String(initial)
-  useUnsavedChanges(dirty && !pending)
 
   function save() {
     startTransition(async () => {
@@ -46,7 +44,7 @@ export function MaxRepeatsForm({ initial }: { initial: number }) {
         <FieldDescription>Se usa al armar el menú y al cambiar un plato.</FieldDescription>
         {error && <FieldError>{error}</FieldError>}
       </Field>
-      {dirty && <UnsavedNotice saveLabel="Guardar máximo de repeticiones" />}
+      <UnsavedChanges dirty={dirty && !pending} saveLabel="Guardar máximo de repeticiones" />
       <Button className="w-full sm:w-fit" disabled={pending} onClick={save}>
         Guardar máximo de repeticiones
       </Button>

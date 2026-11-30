@@ -1,17 +1,16 @@
 "use client"
 
-import { useEffect } from "react"
-
-export const UNSAVED_MESSAGES = {
-  leave: "Tienes cambios sin guardar. ¿Sales sin guardarlos?",
-} as const
+import { useEffect, useState } from "react"
 
 /**
- * While a form has unsaved changes, leaving the page asks first: a link to another
- * page (Volver, the sidebar or the tabs) shows a confirmation, and reloading or
- * closing the tab shows the browser's own warning. Saving navigates without asking.
+ * While a form has unsaved changes, leaving the page asks first. A link to another
+ * page (Volver, the sidebar or the tabs) is held and returned as `pendingHref`, so the
+ * screen can show its own dialog; reloading or closing the tab shows the browser's
+ * warning. Saving navigates without asking.
  */
 export function useUnsavedChanges(dirty: boolean) {
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
+
   useEffect(() => {
     if (!dirty) return
 
@@ -25,10 +24,9 @@ export function useUnsavedChanges(dirty: boolean) {
       if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return
       const url = new URL(link.href, window.location.href)
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return
-      if (!window.confirm(UNSAVED_MESSAGES.leave)) {
-        event.preventDefault()
-        event.stopPropagation()
-      }
+      event.preventDefault()
+      event.stopPropagation()
+      setPendingHref(url.pathname + url.search)
     }
 
     window.addEventListener("beforeunload", onBeforeUnload)
@@ -39,4 +37,6 @@ export function useUnsavedChanges(dirty: boolean) {
       document.removeEventListener("click", onClick, true)
     }
   }, [dirty])
+
+  return { pendingHref, stay: () => setPendingHref(null) }
 }

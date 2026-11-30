@@ -253,7 +253,7 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | # | Caso | Pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|
 | 1 | Aviso | "Agregar persona" en Personas | Antes del botón: "Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos." | ✅ Antes no había ningún aviso y el cambio se perdía al volver |
-| 2 | Volver y cancelar | "Volver a Ajustes del hogar" → cancelar | Pregunta "Tienes cambios sin guardar. ¿Sales sin guardarlos?"; al cancelar se queda en la página con el borrador | ✅ |
-| 3 | Salir por la navegación | Pestaña "Menú" → aceptar | Pregunta lo mismo y, al aceptar, va al menú sin guardar | ✅ |
+| 2 | Volver y seguir editando | "Volver a Ajustes del hogar" → "Seguir editando" | Abre el diálogo "¿Sales sin guardar?" con el foco en "Seguir editando"; al tocarlo se cierra y se queda el borrador | ✅ Tras la revisión del autor, el diálogo del navegador se reemplazó por uno con el diseño de la app (`AlertDialog`) |
+| 3 | Salir por la navegación | "Menú" en la barra lateral → "Salir sin guardar"; en celular, la pestaña "Lista" con el máximo de repeticiones cambiado | Abre el mismo diálogo y, al salir, va al menú sin guardar; en celular el diálogo ocupa el ancho con los botones uno sobre otro | ✅ |
 | 4 | Guardar | Cambiar un tiempo en Rutina → "Guardar rutina" | Aparece el aviso; al guardar vuelve a Ajustes con "Guardaste la rutina…" sin preguntar | ✅ |
 | 5 | Sin cambios | Abrir Personas → "Volver a Ajustes del hogar" | Vuelve sin preguntar | ✅ |
