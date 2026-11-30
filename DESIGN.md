@@ -206,6 +206,8 @@ Es la pieza de las pantallas de semana. En pantallas desde 1536 px, el menú es 
 | Mismo plato | Etiqueta de contorno "Mismo plato" con ícono `Repeat` |
 | Ya pasó | Texto en gris hoja; no se puede cambiar |
 
+En **Mi semana**, "Lo que queda de la semana" agrupa las comidas por día (agregado en APP-07, tras la revisión del autor): el día va una sola vez en la columna izquierda ("Hoy · lun 30 nov" en `body` 700) y sus comidas van juntas a la derecha, cada una encabezada por "Almuerzo" o "Cena" en `small` 700 gris hoja. La línea de 1 px en borde separa días, no comidas; entre las comidas de un mismo día solo hay espacio (20 px).
+
 ### 6.3 Fila de producto (Lista de compras)
 
 ```
@@ -250,6 +252,7 @@ Es el elemento propio de la app (principio 1). Parte de `Badge`.
 
 - El aviso del carrito va siempre junto al botón "Abrir carrito en Jumbo", antes de la lista enviada, y no se puede cerrar.
 - Los avisos no se apilan: si hay dos, el de error va primero.
+- **Cambios sin guardar** (agregado en APP-07, tras la revisión del autor): en Ajustes del hogar, mientras un formulario tiene cambios sin guardar, va un aviso de atención justo antes de su botón de guardar. Salir por un enlace abre un diálogo (`AlertDialog`, radio lg, título en `title`, fondo `foreground` al 20 %) con "Seguir editando" (secundario, con el foco al abrir) y "Salir sin guardar" (destructivo). Recargar o cerrar la pestaña muestra el aviso propio del navegador, que no se puede cambiar.
 
 ### 6.7 Indicador de pasos
 

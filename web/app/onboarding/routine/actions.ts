@@ -28,7 +28,10 @@ function isValidRoutine(routine: RoutineSlot[]): boolean {
   )
 }
 
-export async function saveRoutineAction(routine: RoutineSlot[]): Promise<{ error: string } | void> {
+export async function saveRoutineAction(
+  routine: RoutineSlot[],
+  place: "onboarding" | "settings" = "onboarding",
+): Promise<{ error: string } | void> {
   const { householdId } = await requireOwner()
   if (!isValidRoutine(routine)) return { error: PEOPLE_MESSAGES.unexpected }
   const people = await loadPeople(householdId)
@@ -37,5 +40,5 @@ export async function saveRoutineAction(routine: RoutineSlot[]): Promise<{ error
   } catch {
     return { error: PEOPLE_MESSAGES.unexpected }
   }
-  redirect("/onboarding/start")
+  redirect(place === "settings" ? "/settings?saved=routine" : "/onboarding/start")
 }

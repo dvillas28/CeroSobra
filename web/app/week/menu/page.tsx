@@ -12,6 +12,7 @@ import { addDays, formatDay } from "@/lib/dates"
 import { loadMaxRepeats } from "@/lib/db/queries/household"
 import { findActiveWeekId, loadWeekState } from "@/lib/db/queries/week"
 import { nextOwnerRoute, requireOwner } from "@/lib/session"
+import { eatsSomeone } from "@/lib/week-builder"
 
 export const metadata: Metadata = { title: "Menú de la semana · CeroSobra" }
 
@@ -19,17 +20,23 @@ const MESSAGES = {
   ready: "Tu menú está listo. Revísalo y cambia lo que no te guste.",
   invalid:
     "No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar.",
+  repeated:
+    "Repetimos el menú de la semana pasada. Los platos que no calzan con la rutina de esta semana quedaron sin plato: cámbialos o vuelve a armar esas comidas.",
   unavailable: "No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo.",
 }
 
-export default async function Page() {
+export default async function Page(props: PageProps<"/week/menu">) {
+  const { changed, repeated } = await props.searchParams
   const { householdId } = await requireOwner()
   const weekId = await findActiveWeekId(householdId)
   if (!weekId) redirect(await nextOwnerRoute(householdId))
 
   const [{ week, meals }, maxRepeats] = await Promise.all([loadWeekState(weekId), loadMaxRepeats(householdId)])
-  const missing = meals.filter((m) => m.state === "planned" && !m.dish)
-  const problem = missing.some((m) => m.buildError === "unavailable")
+  const missing = meals.filter((m) => m.state === "planned" && !m.dish && eatsSomeone(m))
+  const changedMeal = typeof changed === "string" ? meals.find((m) => m.id === changed) : undefined
+  const problem = repeated && missing.length > 0
+    ? MESSAGES.repeated
+    : missing.some((m) => m.buildError === "unavailable")
     ? MESSAGES.unavailable
     : missing.length > 0
       ? MESSAGES.invalid
@@ -62,11 +69,11 @@ export default async function Page() {
         </Alert>
       ) : (
         <p role="status" className="text-body-lg text-secondary-foreground">
-          {MESSAGES.ready}
+          {changedMeal?.dish ? `Cambiaste a ${changedMeal.dish.name}: la lista se recalculó.` : MESSAGES.ready}
         </p>
       )}
 
-      <WeekGrid start={week.start} meals={meals} createdAt={week.createdAt} canChangeDish={false} />
+      <WeekGrid start={week.start} meals={meals} createdAt={week.createdAt} canChangeDish />
 
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0 stroke-[1.75]" aria-hidden />

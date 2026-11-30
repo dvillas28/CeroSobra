@@ -12,7 +12,10 @@ import { requireOwner } from "@/lib/session"
  * Saves the household's people. Existing people are updated (so their routine
  * stays), new ones inserted and removed ones deleted, all in one batch.
  */
-export async function savePeople(people: PersonInput[]): Promise<{ error: string } | void> {
+export async function savePeople(
+  people: PersonInput[],
+  place: "onboarding" | "settings" = "onboarding",
+): Promise<{ error: string } | void> {
   const { householdId } = await requireOwner()
 
   const invalid = validatePeople(people)
@@ -57,5 +60,5 @@ export async function savePeople(people: PersonInput[]): Promise<{ error: string
     return { error: PEOPLE_MESSAGES.unexpected }
   }
 
-  redirect("/onboarding/routine")
+  redirect(place === "settings" ? "/settings?saved=people" : "/onboarding/routine")
 }

@@ -198,3 +198,82 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 |---|---|---|---|---|
 | 1 | Favicon de la app | Abrir la portada y revisar el HTML de `/` y `/sign-in`. Solicitar la URL del ícono declarada por cada página. | Ambas páginas declaran un solo favicon y apuntan al mismo SVG. | ✅ Ambas apuntan a `/icon.svg` con el mismo identificador de versión. El recurso responde 200 como `image/svg+xml`. |
 | 2 | Lectura a tamaño de pestaña | Cargar el SVG servido en Firefox a 16 × 16 y 32 × 32 px. | Se distinguen los cubiertos cruzados en hierba oscura sobre el fondo brote. | ✅ Se renderizaron ambos tamaños y se distinguieron el símbolo y el fondo. |
+
+## 2026-11-30 · Mi semana, comí afuera, correr plato y lo que hay en casa (APP-07, Tasks 17 a 20)
+
+- **Qué se probó:** `/week`, `/week/meals/[mealId]/ate-out`, `/week/meals/[mealId]/move` y `/week/list` en local, con la rama `dev` de Neon y una cuenta de prueba nueva (`prueba-app07-20261130@example.com`, en el perfil incógnito para no tocar la semana del autor): Cami y Seba, adultos, rutina por defecto, semana lun 30 nov – dom 6 dic armada con Gemini. La prueba se hizo el lun 30 nov entre las 18:20 y las 18:35 (hora de Chile), con la ventana a 647 × 952.
+- **Lint, typecheck y pruebas:** `npm run lint`, `npm run typecheck` y `npm run test` (152 pruebas) terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Mi semana antes de comprar | Abrir "Mi semana" | "lun 30 nov – dom 6 dic · quedan 13 comidas", "Armar semana siguiente", "qué hacer hoy", la comida de hoy con "Usa: …", "Comí afuera" (único botón principal) y "Cambiar plato"; las comidas que quedan con quiénes comen, tiempo y minutos; "Todavía no armas el carrito de esta semana." y "Todavía no sobra nada de los envases…" | ✅ |
+| 2 | Comí afuera sin marcar a nadie | "Comí afuera" en mar 1 almuerzo → "Marcar comí afuera" sin casillas | "Marca al menos a una persona para continuar." y no se guarda | ✅ |
+| 3 | Comí afuera de uno antes de comprar | Marcar a Seba → "Marcar comí afuera" | Vuelve a Mi semana con "Listo. Seba comió afuera: el plato se cocina igual para el resto."; la fila dice "Cami · …" y "Comió afuera: Seba"; en la lista, el spaghetti pasa de "Te sobrarán ~220 g" a "~310 g" (una porción de 90 g menos) | ✅ |
+| 4 | Invitados durante la semana | Tres clics rápidos en "+" de dom 6 cena → recargar; luego tres en "−" | Cada clic cuenta y, al recargar, queda el número que se veía | ✅ Antes, dos clics rápidos guardaban 1 en vez de 2; ahora el número cambia al instante y los guardados van en orden |
+| 5 | Lista después de comprar | "Armar carrito en Jumbo" → volver a la lista | Todo dice "Ya está en casa", "0 productos van al carrito" y el botón desactivado con "Lo que necesitan las comidas que quedan ya está en casa…" | ✅ La primera vez quedó la carne molida ×1, porque la lista contaba la porción de Seba (que comió afuera antes de comprar); ahora la lista cuenta solo a quienes comen en casa |
+| 6 | Mi semana después de comprar | Abrir "Mi semana" | "Carrito armado el lun 30 nov · 33 productos." con "Ver lo que enviaste a Jumbo"; la comida de hoy agrega "Todo ya está en casa."; "En casa" lista los sobrantes de los envases (arroz ~320 g, …) | ✅ |
+| 7 | Comí afuera de todos después de comprar | Marcar a Cami y Seba en mar 1 cena (Tortilla de zapallo italiano) | Se abre "El plato quedó pendiente", con el aviso de perecibles (zapallo italiano y cebolla), las comidas posteriores donde cabe y "A la semana siguiente" | ✅ Como la semana está llena, cada opción avisa qué plato pasa a la semana siguiente |
+| 8 | Correr con cascada | Elegir "Jueves 3, almuerzo" → "Correr plato" | "Tortilla de zapallo italiano quedó para el jueves 3, almuerzo."; cada plato siguiente se corre una comida y el último (Chuleta de cerdo con puré) queda pendiente para la semana siguiente, con "Correr plato" | ✅ |
+| 9 | Dos pestañas a la vez | Abrir "Correr plato" del mismo pendiente en dos pestañas → correr en la primera → correr en la segunda | La segunda no cambia nada, muestra "Alguien cambió la semana mientras la editabas. Revisa cómo quedó y vuelve a intentarlo." y se actualiza con el nuevo pendiente | ✅ |
+
+## 2026-11-30 · Cambiar plato (APP-07, Task 21)
+
+- **Qué se probó:** `/week/meals/[mealId]/change` desde el menú y desde Mi semana, con la misma cuenta de prueba y la compra ya hecha, en computador (1280 × 900).
+- **Lint, typecheck y pruebas:** `npm run lint`, `npm run typecheck` y `npm run test` (157 pruebas) terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Pantalla | "Cambiar plato" en el jue 3 almuerzo desde el menú | "Jueves 3, almuerzo · hoy está: Merluza apanada con puré", las reglas ("normal · hasta 45 min", "comen Cami, Seba"), "Del recetario de tu hogar · 13 platos" con las recetas que cumplen, cada una con minutos, veces en el menú (máx. 2), "Aprovecha: …" y "Hay que comprar: …", primero las que usan más de lo que hay en casa; "Generar plato nuevo con IA" como único botón principal y el aviso "Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta." | ✅ La receta actual no aparece |
+| 2 | Usar un plato del recetario | "Usar este plato" en Tacos de porotos negros | Vuelve al menú con "Cambiaste a Tacos de porotos negros: la lista se recalculó."; la lista se recalcula y el carrito trae solo lo que falta | ✅ "1 producto va al carrito" (carne molida, porque el Pastel de choclo quedó en la cena del dom 6, que tiene 2 invitados) |
+| 3 | Generar con IA | "Generar plato nuevo con IA" en el sáb 5 almuerzo desde Mi semana | Mientras corre: "Buscando un plato que cumpla las reglas de esta comida…"; luego Mi semana con "Cambiaste a Merluza con puré: la lista se recalculó." | ✅ Unos 6 s |
+| 4 | Menú con los estados nuevos | Ver el menú | La comida pendiente lleva el borde de tomate y la etiqueta "Pendiente"; ninguna comida sin nadie que coma muestra "No pudimos armar un menú…" | ✅ |
+
+## 2026-11-30 · Semana siguiente, repetir el menú y Ajustes del hogar (APP-07, Task 22)
+
+- **Qué se probó:** `/settings`, `/settings/people`, `/settings/routine` y `/week/new` con la misma cuenta de prueba, que tenía un plato pendiente (Garbanzos con arroz) en la semana lun 30 nov – dom 6 dic, en computador (1280 × 900).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (164 pruebas) y `npm run build`, ejecutados desde `web/` con el servidor de desarrollo detenido, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Ajustes del hogar | Abrir "Ajustes del hogar" en la barra lateral | Personas (Cami y Seba con su porción, "Editar personas"), Rutina ("Editar rutina") y Mismo plato con "Guardar máximo de repeticiones" como único botón principal | ✅ La primera carga mostró un aviso de hidratación de Next porque la barra lateral se editó con el servidor corriendo; después de reiniciar el servidor no volvió a aparecer |
+| 2 | Máximo de repeticiones | Escribir 9 → guardar; luego 3 → guardar | Con 9: "Elige cuántas veces se puede repetir un plato, entre 1 y 7."; con 3: "Guardaste el máximo de repeticiones." | ✅ |
+| 3 | Editar la rutina | "Editar rutina" → martes almuerzo a "rápido" → "Guardar rutina" | Vuelve a Ajustes con "Guardaste la rutina. Se usa al armar la semana siguiente." | ✅ |
+| 4 | Editar personas | "Editar personas" → "Guardar personas" | Vuelve a Ajustes con "Guardaste las personas de tu casa."; hay "Volver a Ajustes del hogar" | ✅ |
+| 5 | Semana siguiente | "Armar semana siguiente" en Mi semana | Primer día lun 7 dic (el día después de la semana actual) y el resumen "lun 7 dic – dom 13 dic · 14 comidas en casa · 1 plato pendiente de la semana pasada" | ✅ |
+| 6 | Repetir el menú | "Repetir el menú de la semana pasada" | Mientras corre: "Copiando el menú de la semana pasada…"; luego el menú nuevo con el pendiente en la primera comida (lun 7 almuerzo), cada plato en el mismo día y comida, y el martes almuerzo sin plato (Tallarines dura 30 min y ahora es rápido), con "Repetimos el menú de la semana pasada…" y "Volver a armar el menú" | ✅ El pendiente también se copiaba como plato normal de su comida original (mar cena); ahora solo se copian platos que se cocinaron en su comida |
+| 7 | Lista con el pendiente | Abrir la lista de la semana nueva | "Ya en casa por un plato pendiente" con los ingredientes de Garbanzos con arroz para "Lun almuerzo"; el resto se compra descontando lo que sobra en casa | ✅ La primera vez salió "0 productos van al carrito", porque las comidas que quedaban de la semana anterior (la prueba fue el lunes) no se descontaban de lo que hay en casa; ahora sí y salen 11 productos |
+| 8 | Mi semana con el pendiente | Abrir Mi semana | "Próxima comida · lunes 7 · almuerzo" y "Garbanzos con arroz quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el lunes 7 en el almuerzo." | ✅ Decía "en la almuerzo"; corregido |
+| 9 | Armar con IA | "Armar semana siguiente" → "Armar menú de la semana" | Se cierra la semana anterior y el menú del lun 14 – dom 20 dic queda con 14 platos y "Tu menú está listo…" | ✅ Unos 15 s |
+
+## 2026-11-30 · Revisión del autor: días agrupados en Mi semana (APP-07)
+
+- **Qué se probó:** "Lo que queda de la semana" en `/week`, en computador (1536 × 960) y celular (iPhone 12 Pro), con la cuenta de prueba.
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Días agrupados | Ver "Lo que queda de la semana" | Cada día aparece una vez a la izquierda ("lun 14 dic"), con su almuerzo y su cena juntos a la derecha, cada uno encabezado por "Almuerzo" o "Cena"; la línea separa días, no comidas | ✅ Antes el día se repetía en cada comida y la línea separaba también el almuerzo de la cena |
+| 2 | Celular | Ver la misma sección en iPhone 12 Pro | El día queda arriba de sus dos comidas, sin scroll horizontal | ✅ |
+
+## 2026-11-30 · Revisión del autor: cambios sin guardar en Ajustes del hogar (APP-07)
+
+- **Qué se probó:** `/settings/people` y `/settings/routine` con la cuenta de prueba, en celular (647 × 952).
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Aviso | "Agregar persona" en Personas | Antes del botón: "Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos." | ✅ Antes no había ningún aviso y el cambio se perdía al volver |
+| 2 | Volver y seguir editando | "Volver a Ajustes del hogar" → "Seguir editando" | Abre el diálogo "¿Sales sin guardar?" con el foco en "Seguir editando"; al tocarlo se cierra y se queda el borrador | ✅ Tras la revisión del autor, el diálogo del navegador se reemplazó por uno con el diseño de la app (`AlertDialog`) |
+| 3 | Salir por la navegación | "Menú" en la barra lateral → "Salir sin guardar"; en celular, la pestaña "Lista" con el máximo de repeticiones cambiado | Abre el mismo diálogo y, al salir, va al menú sin guardar; en celular el diálogo ocupa el ancho con los botones uno sobre otro | ✅ |
+| 4 | Guardar | Cambiar un tiempo en Rutina → "Guardar rutina" | Aparece el aviso; al guardar vuelve a Ajustes con "Guardaste la rutina…" sin preguntar | ✅ |
+| 5 | Sin cambios | Abrir Personas → "Volver a Ajustes del hogar" | Vuelve sin preguntar | ✅ |
+
+## 2026-11-30 · Revisión del autor: la semana siguiente empieza cuando termina la actual (APP-07)
+
+- **Qué se probó:** `/week/new` con la cuenta de prueba, cuya semana activa va del lun 14 al dom 20 dic, en computador (1536 × 960).
+- **Lint, typecheck, pruebas y build:** sin errores (166 pruebas, con dos nuevas de `validateWeekStart`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Fecha por defecto | Abrir "Armar semana siguiente" | Primer día lun 21 dic, que también es el mínimo del calendario | ✅ |
+| 2 | Día antes de que termine la semana | Escribir 16 dic → "Armar menú de la semana" | Bajo "Primer día": "La semana siguiente empieza cuando termina la actual. Elige el lun 21 dic o un día posterior para continuar."; no se crea ninguna semana | ✅ Antes se podía elegir y los días que quedaban de la semana actual dejaban de verse en Mi semana |

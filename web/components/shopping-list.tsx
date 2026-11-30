@@ -5,7 +5,7 @@ import { BuildCartButton } from "@/components/build-cart-button"
 import { ListItem } from "@/components/list-item"
 import { buttonVariants } from "@/components/ui/button"
 import { CART_MESSAGES } from "@/lib/cart-link"
-import type { ShoppingList as List } from "@/lib/shopping-list"
+import { emptyCartReason, type ShoppingList as List } from "@/lib/shopping-list"
 
 export type ListPermissions = { canMarkHave: boolean; canBuildCart: boolean }
 
@@ -109,7 +109,13 @@ export function ShoppingList({
             <BuildCartButton
               weekId={weekId}
               disabled={cartEmpty}
-              disabledReason={cartEmpty ? CART_MESSAGES.nothing : undefined}
+              disabledReason={
+                cartEmpty
+                  ? emptyCartReason(list) === "in-home"
+                    ? CART_MESSAGES.inHome
+                    : CART_MESSAGES.nothing
+                  : undefined
+              }
             />
           )}
           <p className="text-sm text-muted-foreground">Abre tu carrito en jumbo.cl. Precio y stock los ves allá.</p>

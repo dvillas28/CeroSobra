@@ -5,6 +5,8 @@ export const JUMBO_CART_BASE = "https://www.jumbo.cl/"
 export const CART_MESSAGES = {
   nothing:
     'Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo.',
+  inHome:
+    "Lo que necesitan las comidas que quedan ya está en casa, así que no hay nada para el carrito. Si cambias un plato, aquí aparece lo que falte.",
   warning: "Revisa tu carrito: Jumbo puede omitir productos no disponibles.",
 }
 

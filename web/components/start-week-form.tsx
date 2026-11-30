@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useMemo, useState, useTransition } from "react"
 
 import { startWeek } from "@/app/onboarding/start/actions"
+import { startNextWeek } from "@/app/week/new/actions"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
@@ -20,6 +21,7 @@ import {
   type RoutineSlot,
   WEEK_START_MESSAGES,
   buildWeekMeals,
+  nextWeekStartMessage,
   validateWeekStart,
   weekSummaryParts,
 } from "@/lib/week-builder"
@@ -29,10 +31,27 @@ type Props = {
   routine: RoutineSlot[]
   today: string
   initialMaxRepeats: number
+  /** "next" is Armar semana siguiente: it closes the current week and can repeat its menu. */
+  mode?: "first" | "next"
+  initialStart?: string
+  /** "next" only: the day after the current week ends; the new week cannot start before. */
+  earliest?: string
+  /** Pending dishes of the current week, which go first in the next one. */
+  pendingCount?: number
 }
 
-export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Props) {
-  const [start, setStart] = useState(today)
+export function StartWeekForm({
+  people,
+  routine,
+  today,
+  initialMaxRepeats,
+  mode = "first",
+  initialStart,
+  earliest,
+  pendingCount = 0,
+}: Props) {
+  const [start, setStart] = useState(initialStart ?? today)
+  const [repeating, setRepeating] = useState(false)
   const [maxRepeatsText, setMaxRepeatsText] = useState(String(initialMaxRepeats))
   const [guestsText, setGuestsText] = useState<Record<string, string>>({})
   const [error, setError] = useState<{ message: string; nobody?: boolean } | null>(null)
@@ -64,9 +83,9 @@ export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Pro
     return { ...withGuests, slots }
   }, [start, routine, people, guests])
 
-  function submit() {
+  function submit(repeat = false) {
     const maxRepeats = Number(maxRepeatsText)
-    const invalid = validateWeekStart({ start, today, maxRepeats, guests })
+    const invalid = validateWeekStart({ start, today, maxRepeats, guests, earliest })
     if (invalid) {
       setError({ message: invalid })
       return
@@ -76,9 +95,13 @@ export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Pro
       return
     }
     setError(null)
+    setRepeating(repeat)
     startTransition(async () => {
       try {
-        const result = await startWeek({ start, maxRepeats, guests })
+        const result =
+          mode === "next"
+            ? await startNextWeek({ start, maxRepeats, guests, repeat })
+            : await startWeek({ start, maxRepeats, guests })
         if (result?.error) setError({ message: result.error, nobody: result.nobody })
       } catch (e) {
         if (e && typeof e === "object" && "digest" in e) throw e
@@ -88,20 +111,22 @@ export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Pro
   }
 
   const fieldError = (msg: string) => (error?.message === msg ? <FieldError>{msg}</FieldError> : null)
+  const startMessages: string[] = [WEEK_START_MESSAGES.start, ...(earliest ? [nextWeekStartMessage(earliest)] : [])]
+  const startError = error && startMessages.includes(error.message) ? error.message : null
 
   return (
     <div className="flex flex-col gap-8">
-      <Field data-invalid={error?.message === WEEK_START_MESSAGES.start ? true : undefined}>
+      <Field data-invalid={startError ? true : undefined}>
         <FieldLabel htmlFor="start">Primer día</FieldLabel>
         <Input
           id="start"
           type="date"
-          min={today}
+          min={earliest && earliest > today ? earliest : today}
           value={start}
           className="max-w-56"
           onChange={(e) => setStart(e.target.value)}
         />
-        {fieldError(WEEK_START_MESSAGES.start)}
+        {startError && <FieldError>{startError}</FieldError>}
       </Field>
 
       <Field data-invalid={error?.message === WEEK_START_MESSAGES.maxRepeats ? true : undefined}>
@@ -166,22 +191,28 @@ export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Pro
             Tu semana
           </h2>
           <ul className="flex flex-col gap-1 text-base" aria-live="polite">
-            {weekSummaryParts(start, plan.summary).map((part) => (
+            {[
+              ...weekSummaryParts(start, plan.summary),
+              ...(pendingCount > 0
+                ? [`${pendingCount} ${pendingCount === 1 ? "plato pendiente" : "platos pendientes"} de la semana pasada`]
+                : []),
+            ].map((part) => (
               <li key={part}>{part}</li>
             ))}
           </ul>
         </section>
       )}
 
-      {error && ![WEEK_START_MESSAGES.start, WEEK_START_MESSAGES.maxRepeats, WEEK_START_MESSAGES.guests].includes(
-        error.message as never,
-      ) && (
+      {error && ![...startMessages, WEEK_START_MESSAGES.maxRepeats, WEEK_START_MESSAGES.guests].includes(error.message) && (
         <Alert variant="destructive">
           <CircleAlert aria-hidden />
           <AlertDescription className="flex flex-col gap-3">
             <span>{error.message}</span>
             {error.nobody && (
-              <Link href="/onboarding/routine" className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+              <Link
+                href={mode === "next" ? "/settings/routine" : "/onboarding/routine"}
+                className={cn(buttonVariants({ variant: "outline" }), "w-fit")}
+              >
                 Ir a la rutina
               </Link>
             )}
@@ -191,18 +222,35 @@ export function StartWeekForm({ people, routine, today, initialMaxRepeats }: Pro
 
       {pending && (
         <div role="status" className="flex flex-col gap-2">
-          <p className="text-base">Armando tu menú con lo que hay en el catálogo…</p>
+          <p className="text-base">
+            {repeating ? "Copiando el menú de la semana pasada…" : "Armando tu menú con lo que hay en el catálogo…"}
+          </p>
           <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full w-1/3 animate-pulse rounded-full bg-primary" />
           </div>
         </div>
       )}
 
+      {mode === "next" && (
+        <section className="flex flex-col items-start gap-3 rounded-lg border border-dashed border-input p-4">
+          <p className="text-base">
+            Usa el menú de la semana pasada para no armarlo de nuevo. Los platos que no calcen con la rutina de esta
+            semana quedan para cambiar.
+          </p>
+          <Button variant="outline" onClick={() => submit(true)} disabled={pending} className="w-full sm:w-fit">
+            Repetir el menú de la semana pasada
+          </Button>
+        </section>
+      )}
+
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
-        <Link href="/onboarding/routine" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-fit")}>
-          Volver a la rutina
+        <Link
+          href={mode === "next" ? "/week" : "/onboarding/routine"}
+          className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-fit")}
+        >
+          {mode === "next" ? "Volver a Mi semana" : "Volver a la rutina"}
         </Link>
-        <Button onClick={submit} disabled={pending} className="w-full sm:w-fit">
+        <Button onClick={() => submit()} disabled={pending} className="w-full sm:w-fit">
           Armar menú de la semana
         </Button>
       </div>
