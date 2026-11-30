@@ -2,8 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Sistema de diseño: DESIGN.md §8. Solo tema claro en la v1 (§2). */
+/* La clase `dark` en <html> (next-themes) activa el tema oscuro. */
+@custom-variant dark (&:is(.dark *));
+
+/* Sistema de diseño: DESIGN.md §8. Tema claro y oscuro (§2 y §2.5). */
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
 
   /* Paleta (sección 2) */
@@ -45,6 +49,58 @@
   --sidebar-accent-foreground: #2f6347;
   --sidebar-border: #dcd5c6;
   --sidebar-ring: #3e7c59;
+
+  /* Sombra de lo que flota: diálogo, menú desplegable, aviso emergente (§4) */
+  --float-shadow: 0 8px 24px rgb(31 42 36 / 0.12);
+}
+
+/* Tema oscuro "Tinta de noche": DESIGN.md §2.5. Solo en pantalla: la impresión sale siempre en claro. */
+@media screen {
+  .dark {
+    color-scheme: dark;
+
+    /* Paleta */
+    --background: #141b17; /* fondo */
+    --foreground: #eee9de; /* texto */
+    --card: #1b241f; /* superficie */
+    --card-foreground: #eee9de;
+    --popover: #1b241f;
+    --popover-foreground: #eee9de;
+    --primary: #7cc49a; /* hierba */
+    --primary-foreground: #10241a;
+    --primary-hover: #94d2ae;
+    --secondary: #1f3a2b; /* brote */
+    --secondary-foreground: #9fd8b5;
+    --muted: #222c26; /* harina */
+    --muted-foreground: #a3b0a7;
+    --accent: #1f3a2b;
+    --accent-foreground: #9fd8b5;
+    --destructive: #f0a08c; /* tomate de texto */
+    --border: #2e3a33;
+    --input: #7a887f;
+    --ring: #7cc49a;
+
+    /* Estados propios de la app */
+    --destino: #9fd8b5;
+    --destino-soft: #1f3a2b;
+    --ingrediente: #d9a62e;
+    --ingrediente-soft: #4a3d17;
+    --pendiente: #d86a52;
+    --pendiente-soft: #43221b;
+    --pendiente-foreground: #f0a08c;
+
+    /* Barra lateral */
+    --sidebar: #141b17;
+    --sidebar-foreground: #eee9de;
+    --sidebar-primary: #7cc49a;
+    --sidebar-primary-foreground: #10241a;
+    --sidebar-accent: #1f3a2b;
+    --sidebar-accent-foreground: #9fd8b5;
+    --sidebar-border: #2e3a33;
+    --sidebar-ring: #7cc49a;
+
+    --float-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  }
 }
 
 @theme inline {
@@ -55,6 +111,8 @@
   --radius-sm: calc(var(--radius) - 8px); /* 4 px */
   --radius-md: calc(var(--radius) - 4px); /* 8 px */
   --radius-lg: var(--radius); /* 12 px */
+
+  --shadow-float: var(--float-shadow);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
