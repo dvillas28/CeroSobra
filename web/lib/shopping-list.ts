@@ -111,3 +111,12 @@ export function buildShoppingList(input: {
 
   return { toBuy, staples, pending: pending.sort(byName), cart }
 }
+
+/**
+ * Why the cart is empty: "in-home" when what is not marked is already covered by
+ * what is at home (usually after buying), "marked" when the person marked it all.
+ */
+export function emptyCartReason(list: ShoppingList): "in-home" | "marked" {
+  const items = [...list.toBuy.flatMap((g) => g.items), ...list.staples]
+  return items.some((i) => !i.alreadyHave) ? "in-home" : "marked"
+}

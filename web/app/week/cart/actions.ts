@@ -7,6 +7,7 @@ import { buildCartUrl, CART_MESSAGES } from "@/lib/cart-link"
 import { isMealPast } from "@/lib/dates"
 import { loadShoppingList, recordPurchase } from "@/lib/db/queries/purchases"
 import { PEOPLE_MESSAGES } from "@/lib/people"
+import { emptyCartReason } from "@/lib/shopping-list"
 import { ownedActiveWeek } from "@/lib/session"
 
 /**
@@ -17,7 +18,9 @@ export async function buildCart(weekId: string): Promise<{ error: string } | voi
   if (!(await ownedActiveWeek(weekId))) return { error: PEOPLE_MESSAGES.unexpected }
   const now = new Date()
   const { state, list } = await loadShoppingList(weekId, now)
-  if (list.cart.length === 0) return { error: CART_MESSAGES.nothing }
+  if (list.cart.length === 0) {
+    return { error: emptyCartReason(list) === "in-home" ? CART_MESSAGES.inHome : CART_MESSAGES.nothing }
+  }
 
   try {
     const items = list.cart.map(({ code, sku, qty }) => ({ code, sku, qty }))

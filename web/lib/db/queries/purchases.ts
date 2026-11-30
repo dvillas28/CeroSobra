@@ -1,8 +1,9 @@
-import { desc, eq, sql } from "drizzle-orm"
+import { asc, desc, eq, inArray, sql } from "drizzle-orm"
 
 import { db } from "@/lib/db"
 import { loadWeekState, type WeekState } from "@/lib/db/queries/week"
-import { purchase } from "@/lib/db/schema"
+import { purchase, week } from "@/lib/db/schema"
+import { computePantry, type PantryWeek } from "@/lib/pantry"
 import { canonicalItems, type PurchaseItem } from "@/lib/purchases"
 import { buildShoppingList, type ShoppingList } from "@/lib/shopping-list"
 
@@ -12,22 +13,61 @@ export async function loadPurchases(weekId: string): Promise<PurchaseRow[]> {
   return db.select().from(purchase).where(eq(purchase.weekId, weekId)).orderBy(desc(purchase.createdAt))
 }
 
-/** The week, its purchases and the shopping list computed from both. */
+/** Every week of the household, oldest first, with its meals and purchases (pantry.ts). */
+export async function loadPantryInput(householdId: string): Promise<PantryWeek[]> {
+  const weeks = await db
+    .select({ id: week.id, start: week.startDate })
+    .from(week)
+    .where(eq(week.householdId, householdId))
+    .orderBy(asc(week.startDate))
+  if (weeks.length === 0) return []
+  const [states, purchases] = await Promise.all([
+    Promise.all(weeks.map((w) => loadWeekState(w.id))),
+    db
+      .select()
+      .from(purchase)
+      .where(
+        inArray(
+          purchase.weekId,
+          weeks.map((w) => w.id),
+        ),
+      ),
+  ])
+  return weeks.map((w, i) => ({
+    start: w.start,
+    meals: states[i].meals,
+    purchases: purchases.filter((p) => p.weekId === w.id).map((p) => ({ items: p.items, mealIds: p.mealIds })),
+  }))
+}
+
+/** What is at home now for the household, per product code. */
+export async function loadPantry(householdId: string, now: Date = new Date()): Promise<Map<string, number>> {
+  return computePantry(await loadPantryInput(householdId), now)
+}
+
+/**
+ * The week, its purchases and the shopping list computed from both and from what
+ * is at home: after buying, the next cart brings only what is missing.
+ */
 export async function loadShoppingList(
   weekId: string,
   now: Date = new Date(),
-): Promise<{ state: WeekState; purchases: PurchaseRow[]; list: ShoppingList }> {
-  const [state, purchases] = await Promise.all([loadWeekState(weekId), loadPurchases(weekId)])
+): Promise<{ state: WeekState; purchases: PurchaseRow[]; list: ShoppingList; pantry: Map<string, number> }> {
+  const [state, purchases, [owner]] = await Promise.all([
+    loadWeekState(weekId),
+    loadPurchases(weekId),
+    db.select({ householdId: week.householdId }).from(week).where(eq(week.id, weekId)),
+  ])
+  const pantry = await loadPantry(owner.householdId, now)
   const coveredIds = new Set(purchases.flatMap((p) => p.mealIds))
   const list = buildShoppingList({
     meals: state.meals,
     now,
     alreadyHave: state.alreadyHave,
-    // What is at home across weeks (pantry.ts) arrives with the week tracking phase (APP-07).
-    pantry: new Map(),
+    pantry,
     covered: (mealId) => coveredIds.has(mealId),
   })
-  return { state, purchases, list }
+  return { state, purchases, list, pantry }
 }
 
 /**

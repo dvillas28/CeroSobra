@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { CATEGORIES } from "@/lib/catalog"
-import { buildShoppingList, type ListItem, type ShoppingList } from "@/lib/shopping-list"
+import { buildShoppingList, emptyCartReason, type ListItem, type ShoppingList } from "@/lib/shopping-list"
 import type { Ingredient, PlannedMeal } from "@/lib/types"
 
 // 09:00 in Chile on Monday 30 Nov 2026 (UTC-3).
@@ -167,5 +167,18 @@ describe("buildShoppingList", () => {
     ]
     const order = build(meals).toBuy.map((g) => g.category)
     expect(order).toEqual([...CATEGORIES])
+  })
+})
+
+describe("emptyCartReason", () => {
+  it("says the cart is empty because everything is at home", () => {
+    const list = build(twoRiceMeals, { pantry: { arroz: 1000 } })
+    expect(list.cart).toHaveLength(0)
+    expect(emptyCartReason(list)).toBe("in-home")
+  })
+
+  it("says the cart is empty because everything is marked", () => {
+    const list = build(twoRiceMeals, { alreadyHave: ["arroz"] })
+    expect(emptyCartReason(list)).toBe("marked")
   })
 })

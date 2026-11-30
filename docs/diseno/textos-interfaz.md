@@ -242,6 +242,7 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
 | Sin conexión con la IA | No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo. | **Volver a armar el menú** |
 | Todo marcado como "ya lo tengo" | Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo. | (botón del carrito desactivado) |
+| Todo lo que queda ya está en casa (después de comprar) | Lo que necesitan las comidas que quedan ya está en casa, así que no hay nada para el carrito. Si cambias un plato, aquí aparece lo que falte. | (botón del carrito desactivado) |
 | Plato pendiente que no cabe en la semana | Tallarines con salsa boloñesa no cabe en ninguna comida que queda. Pasará a la semana siguiente y entrará primero. | **Ir a Mi semana** |
 | Crear enlace sin decir para quién | Escribe para quién es el enlace, así lo reconoces después. | — |
 | Duración del enlace no válida | Elige cuántos días dura el enlace, entre 1 y 30. | — |

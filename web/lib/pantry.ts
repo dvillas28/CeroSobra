@@ -1,0 +1,68 @@
+import { getEntry } from "@/lib/catalog"
+import { isMealPast } from "@/lib/dates"
+import type { PurchaseItem } from "@/lib/purchases"
+import { mealNeeds, roundQty } from "@/lib/quantities"
+import type { PlannedMeal } from "@/lib/types"
+
+export type PantryPurchase = { items: PurchaseItem[]; mealIds: string[] }
+
+/** One week of the household, as the pantry sees it. start is YYYY-MM-DD. */
+export type PantryWeek = { start: string; purchases: PantryPurchase[]; meals: PlannedMeal[] }
+
+/** A purchase of the week was built while this meal had its dish. */
+export function isCovered(meal: PlannedMeal, week: PantryWeek): boolean {
+  return week.purchases.some((p) => p.mealIds.includes(meal.id))
+}
+
+/**
+ * What is at home now, per product code and in the catalog unit (design §5.7).
+ * Weeks go in order: purchases add packages, cooked meals (past, still "planned",
+ * with a dish) subtract what they used, and nothing goes below 0. "Ya lo tengo"
+ * adds nothing, because the person does not say how much they have.
+ * A perishable product lasts one week: what was bought in a week can carry to the
+ * next one, but not further. Meals of a closed week that fall on or after the next
+ * week's start were never cooked in that week, so they do not count.
+ */
+export function computePantry(weeks: PantryWeek[], now: Date): Map<string, number> {
+  const ordered = [...weeks].sort((a, b) => a.start.localeCompare(b.start))
+  const stock = new Map<string, number>()
+  let boughtLastWeek = new Map<string, number>()
+
+  ordered.forEach((week, i) => {
+    for (const [code, qty] of stock) {
+      if (getEntry(code)?.perishable) stock.set(code, Math.min(qty, boughtLastWeek.get(code) ?? 0))
+    }
+
+    const bought = new Map<string, number>()
+    for (const purchase of week.purchases) {
+      for (const { code, qty } of purchase.items) {
+        const entry = getEntry(code)
+        if (!entry) continue
+        bought.set(code, (bought.get(code) ?? 0) + qty * entry.packageSize)
+      }
+    }
+    for (const [code, qty] of bought) stock.set(code, (stock.get(code) ?? 0) + qty)
+
+    const nextStart = ordered[i + 1]?.start
+    const cooked = week.meals.filter(
+      (m) => m.dish && m.state === "planned" && isMealPast(m, now) && (!nextStart || m.date < nextStart),
+    )
+    for (const meal of cooked) {
+      for (const [code, qty] of mealNeeds(meal, isCovered(meal, week))) {
+        stock.set(code, Math.max(0, (stock.get(code) ?? 0) - qty))
+      }
+    }
+
+    boughtLastWeek = bought
+  })
+
+  for (const [code, qty] of stock) stock.set(code, roundQty(qty))
+  return stock
+}
+
+/** The pantry as a short list for the menu prompt and Mi semana: only what is left. */
+export function pantryLeftovers(pantry: Map<string, number>): { code: string; qty: number }[] {
+  return [...pantry]
+    .filter(([code, qty]) => qty >= 1 && getEntry(code) && !getEntry(code)?.staple)
+    .map(([code, qty]) => ({ code, qty }))
+}
