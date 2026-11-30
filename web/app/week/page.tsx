@@ -29,7 +29,18 @@ function Panel({ icon: Icon, title, children }: { icon: typeof House; title: str
   )
 }
 
-export default async function Page() {
+function ateOutMessage(meal: { date: string; meal: "lunch" | "dinner"; dish: unknown; attendees: { alias: string; ateOut: boolean }[] }) {
+  const out = meal.attendees.filter((a) => a.ateOut).map((a) => a.alias)
+  if (!meal.dish) {
+    return `Listo. Nadie come en casa el ${formatDayLong(meal.date)}, ${MEAL_LABELS[meal.meal]}: su plato salió de la lista.`
+  }
+  if (out.length === 0) return null
+  const who = out.length === 1 ? out[0] : `${out.slice(0, -1).join(", ")} y ${out.at(-1)}`
+  return `Listo. ${who} ${out.length === 1 ? "comió" : "comieron"} afuera: el plato se cocina igual para el resto.`
+}
+
+export default async function Page(props: PageProps<"/week">) {
+  const { ateOut, moved } = await props.searchParams
   const { householdId } = await requireOwner()
   const weekId = await findActiveWeekId(householdId)
   if (!weekId) redirect(await nextOwnerRoute(householdId))
@@ -59,6 +70,13 @@ export default async function Page() {
     .map(({ code, qty }) => ({ entry: getEntry(code)!, qty }))
     .sort((a, b) => a.entry.ingredient.localeCompare(b.entry.ingredient, "es"))
   const last = purchases[0]
+  const ateOutMeal = typeof ateOut === "string" ? meals.find((m) => m.id === ateOut) : undefined
+  const movedMeal = typeof moved === "string" ? meals.find((m) => m.id === moved) : undefined
+  const confirmation = ateOutMeal
+    ? ateOutMessage(ateOutMeal)
+    : movedMeal?.dish
+      ? `${movedMeal.dish.name} quedó para el ${formatDayLong(movedMeal.date)}, ${MEAL_LABELS[movedMeal.meal]}.`
+      : null
 
   return (
     <main className="flex flex-col gap-8">
@@ -76,6 +94,12 @@ export default async function Page() {
           Armar semana siguiente
         </Link>
       </div>
+
+      {confirmation && (
+        <p role="status" className="text-body-lg text-secondary-foreground">
+          {confirmation}
+        </p>
+      )}
 
       <p className="max-w-[65ch] text-base">
         Abre Mi semana antes de cocinar: te dice qué toca hoy y qué ingredientes usa. Si alguien come afuera, márcalo
@@ -123,8 +147,8 @@ export default async function Page() {
               <p className="flex items-start gap-2 text-base">
                 <Flag className="mt-0.5 size-5 shrink-0 stroke-[1.75]" aria-hidden />
                 <span>
-                  <strong>{m.dish?.name}</strong> quedó pendiente del {formatDayLong(m.date)}, {MEAL_LABELS[m.meal]}. Sus
-                  ingredientes ya están en casa.
+                  <strong>{m.dish?.name}</strong> quedó pendiente y sus ingredientes ya están en casa. Córrelo a otra
+                  comida o pasará primero a la semana siguiente.
                 </span>
               </p>
               <Link

@@ -117,7 +117,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
 | Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
 | Próxima comida (si hoy ya no queda ninguna, agregado en APP-07) | Próxima comida · jueves 3 · almuerzo |
-| Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente del miércoles 2, cena. Sus ingredientes ya están en casa. · **Correr plato** |
+| Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente y sus ingredientes ya están en casa. Córrelo a otra comida o pasará primero a la semana siguiente. · **Correr plato** |
 | Quien comió afuera (APP-07) | Comió afuera: Seba |
 | Invitados de cada comida (APP-07) | 2 invitados · lector de pantalla: Sumar un invitado al jue 3 dic, cena · Quitar un invitado del jue 3 dic, cena |
 | Compra sin carrito todavía (APP-07) | Todavía no armas el carrito de esta semana. |
@@ -196,14 +196,15 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Ayuda | Si marcas a todos, el plato queda pendiente y sus ingredientes se guardan para otra comida. Si marcas solo a algunos, el plato se cocina igual. |
 | Botón | **Marcar comí afuera** |
 | Confirmación (algunos) | Listo. Seba comió afuera: el plato se cocina igual para el resto. |
+| Confirmación (todos, antes de comprar; APP-07) | Listo. Nadie come en casa el miércoles 2, cena: su plato salió de la lista. |
 | **Plato pendiente** · Título | El plato quedó pendiente |
-| Texto | Nadie comió **Tallarines con salsa boloñesa** en casa. Sus ingredientes ya están en casa, así que no se vuelven a comprar. |
+| Texto | **Tallarines con salsa boloñesa** no se cocinó en su comida. Sus ingredientes ya están en casa, así que no se vuelven a comprar. (APP-07: antes decía "Nadie comió… en casa", pero un plato que queda fuera por correr otro tampoco se comió y nadie comió afuera) |
 | Perecible | Lleva carne molida, que es perecible. Te conviene correrlo a una comida cercana. |
 | Pregunta | ¿A qué comida lo corres? |
 | Opciones | Jueves 3, cena (los platos que siguen se corren una comida) · Sábado 5, cena (Tortilla de papas pasa a la semana siguiente) · A la semana siguiente |
 | Ayuda | Solo aparecen las comidas donde cabe por tiempo para cocinar. |
 | Botones | **Correr plato** · **Decidir después** |
-| Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena |
+| Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena. |
 
 ### 8. Enlaces compartidos (Ajustes del hogar)
 
@@ -250,6 +251,8 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Sin conexión con la IA | No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo. | **Volver a armar el menú** |
 | Todo marcado como "ya lo tengo" | Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo. | (botón del carrito desactivado) |
 | Todo lo que queda ya está en casa (después de comprar) | Lo que necesitan las comidas que quedan ya está en casa, así que no hay nada para el carrito. Si cambias un plato, aquí aparece lo que falte. | (botón del carrito desactivado) |
+| Alguien cambió la semana al mismo tiempo (APP-07) | Alguien cambió la semana mientras la editabas. Revisa cómo quedó y vuelve a intentarlo. | (la pantalla se actualiza) |
+| Correr plato sin elegir comida (APP-07) | Elige a qué comida corres el plato para continuar. | — |
 | Plato pendiente que no cabe en la semana | Tallarines con salsa boloñesa no cabe en ninguna comida que queda. Pasará a la semana siguiente y entrará primero. | **Ir a Mi semana** |
 | Crear enlace sin decir para quién | Escribe para quién es el enlace, así lo reconoces después. | — |
 | Duración del enlace no válida | Elige cuántos días dura el enlace, entre 1 y 30. | — |

@@ -75,7 +75,7 @@ export function WeekMealRow({ meal, repeated, today }: { meal: WeekMealView; rep
             {mealDetails(meal)}
           </p>
         )}
-        {outside.length > 0 && (
+        {outside.length > 0 && !pending && (
           <p className="text-sm text-muted-foreground">Comió afuera: {outside.join(", ")}</p>
         )}
 
