@@ -173,3 +173,18 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 2 | Pantalla del carrito | Ver `/week/cart` | Indicador en el paso 3; "Abrir carrito en Jumbo" (único botón principal), "Copiar enlace", el enlace visible, el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles." antes de la lista, "Lista enviada (15 productos)" con "para lun cena, …" y "Ver ficha"; "Guardamos tu compra…" con "Ir a Mi semana" y "Volver a la lista" | ✅ La lista enviada salía en el orden de los SKU; se ordenó por categoría, como la lista |
 | 3 | Copiar enlace | "Copiar enlace" | "Copiaste el enlace del carrito." en su propia línea, bajo el enlace, sin mover los botones ni cambiar el tamaño de la tarjeta | ✅ Tras la revisión del autor: antes el mensaje aparecía bajo el botón, ensanchaba su columna y agrandaba la tarjeta; ahora la línea queda reservada (tarjeta de 178 px y botón de 164 px, antes y después de copiar) |
 | 4 | Carrito de invitado | Abrir el enlace en el perfil incógnito | Jumbo carga los 15 productos con sus cantidades (suma de `qty` = 23) | ✅ "15 productos (23 unidades)" |
+
+## 2026-11-30 · Primer despliegue en producción (DB-01 y VC-01)
+
+- **Qué se probó:** el flujo del nivel 1 en https://p3-iic-103-g.vercel.app, desplegado desde `main` (PR #27), con la rama `production` de Neon conectada por la integración Neon ↔ Vercel. Se usó una cuenta de prueba nueva (`prueba-produccion-20261130@example.com`) en el perfil incógnito del navegador, en computador (1280 × 800).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Portada | Abrir la URL de producción | Portada de CeroSobra con "Crear cuenta" e "Iniciar sesión" | ✅ |
+| 2 | Crear cuenta | "Crear cuenta" con correo y contraseña | `POST /api/auth/sign-up/email` responde 200 y se abre `/onboarding/people`, así que Better Auth y la base de producción funcionan | ✅ |
+| 3 | Primer uso | Una persona ("Prueba", adulto, normal) → rutina por defecto → inicio lun 30 nov | Cada paso guarda y avanza; el resumen dice "lun 30 nov – dom 6 dic · 14 comidas en casa" | ✅ |
+| 4 | Menú con Gemini | "Armar menú de la semana" | "Tu menú está listo. Revísalo y cambia lo que no te guste." y ninguna comida "Sin plato todavía" | ✅ |
+| 5 | Lista | "Ver lista de compras" | Secciones por categoría y básicos; "22 productos van al carrito · 3 marcados" | ✅ |
+| 6 | "Ya lo tengo" | Marcar y desmarcar Brócoli | El resumen pasa a 21 / 4 y vuelve a 22 / 3 | ✅ |
+| 7 | Carrito | "Armar carrito en Jumbo" | `/week/cart` con "Lista enviada (22 productos)", el aviso fijo y un enlace con 22 SKU y 23 unidades | ✅ |
+| 8 | Carrito de invitado | Borrar cookies y almacenamiento de jumbo.cl → abrir el enlace | Jumbo carga "22 productos (23 unidades)" | ✅ El primer intento mostró 27 productos (31 unidades), porque el perfil incógnito conservaba el carrito de invitado de la prueba local; después de borrar cookies y almacenamiento, el carrito coincidió con el enlace |
