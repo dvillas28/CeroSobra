@@ -2,6 +2,7 @@ import { getEntry } from "@/lib/catalog"
 import type { MenuResponse } from "@/lib/menu-schema"
 import { portionRange } from "@/lib/ranges"
 import { COOK_TIME_MINUTES, dishConflicts } from "@/lib/restrictions"
+import { normalizeText } from "@/lib/text"
 import type { Attendee, CookTime, Dish, Slot } from "@/lib/types"
 
 export type MealRequest = Slot & {
@@ -19,12 +20,7 @@ export function mealKey(slot: Slot): string {
 }
 
 export function normalizeDishName(name: string): string {
-  return name
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim()
+  return normalizeText(name)
 }
 
 /** Rules 1, 2, 3 and 5 of SPEC.md §6, for one meal. */

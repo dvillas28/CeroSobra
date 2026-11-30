@@ -78,6 +78,10 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Alimentos que no come | Busca un ingrediente, ej.: champiñones |
 | Botones | **Quitar persona** · **Editar** · **Agregar persona** · **Calcular porción** · **Continuar a la rutina** |
 | Confirmación al agregar | Agregaste a Flo a tu casa. |
+| Ajuste a mano | Porción a mano (ej.: 1,3) · ayuda: Déjalo vacío para usar la porción según cuánto come. |
+| Confirmar quitar persona | ¿Quitas a Flo de tu casa? También sale de la rutina. · **Quitar persona** · **Mantener a Flo** |
+| Ficha cerrada | Flo · Niño o niña · Normal · porción pequeña (0,6×) · no come champiñones |
+| Buscar alimento sin resultados | No encontramos ese alimento en el catálogo. Prueba con otro nombre. |
 | **Paso 2** · Título | ¿Quién come en casa cada día? |
 | Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Lo configuras una vez; si un día cambia el plan, usa "Comí afuera". |
 | Tiempo para cocinar | Toca el tiempo para cambiarlo: rápido (hasta 20 min), normal (hasta 45 min) o sin apuro. |
@@ -217,6 +221,7 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Hogar sin personas | Agrega al menos una persona para continuar. | **Agregar persona** |
 | Persona sin alias | Escribe un alias para cada persona para continuar. | — |
 | Alias repetido | Ya hay una persona llamada Cami. Usa otro alias para distinguirlas. | — |
+| Porción a mano fuera de rango | Revisa la porción de Cami: escribe un número entre 0,4 y 1,6. | — |
 | Datos del cuerpo incompletos | Completa peso, altura, edad, sexo y actividad para calcular la porción, o elige cuánto come. | **Calcular porción** |
 | Dato del cuerpo fuera de rango | Revisa el peso: escribe un número entre 2 y 300 kg. | — |
 | Altura fuera de rango | Revisa la altura: escribe un número entre 50 y 250 cm. | — |

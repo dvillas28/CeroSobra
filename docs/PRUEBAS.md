@@ -88,3 +88,19 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 4 | Contraseña equivocada | `/sign-in` con la contraseña mala → "Iniciar sesión" | "El correo o la contraseña no coinciden. Revísalos y vuelve a intentarlo." | ✅ Mensaje bajo los campos, con ícono y borde en tomate |
 | 5 | Ruta protegida sin sesión | Sin sesión, abrir `/week` | Redirige a `/sign-in` | ✅ |
 | 6 | Volver a entrar | `/sign-in` con la contraseña correcta | Llega al primer paso pendiente (`/onboarding/people`) sin crear otro hogar | ✅ Sigue habiendo 1 hogar |
+
+## 2026-11-29 · Primer uso, paso 1: personas (APP-02, Task 9)
+
+- **Qué se probó:** `/onboarding/people` con la cuenta de prueba, en el navegador de vista previa en computador (1536 × 960) y en celular (iPhone SE, 375 × 667). Lo guardado se revisó con una consulta a la rama `dev` de Neon. La pantalla `/onboarding/routine` todavía no existe (Task 10), así que el caso 6 comprueba solo la ruta de llegada.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (79 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Alias vacío | Hogar nuevo → "Continuar a la rutina" sin escribir alias | "Escribe un alias para cada persona para continuar." y no avanza | ✅ Mensaje bajo el campo Alias |
+| 2 | Hogar sin personas | "Quitar persona" → confirmar "Quitar persona" → "Continuar a la rutina" | Pide confirmación ("¿Quitas a … de tu casa? También sale de la rutina.") y luego "Agrega al menos una persona para continuar." | ✅ |
+| 3 | Confirmación al agregar | Alias "Cami", Vegetariano → "Agregar persona" | "Agregaste a Cami a tu casa." y su ficha cerrada dice "Normal · porción normal (1,0×) · vegetariano" | ✅ |
+| 4 | Alias repetido | Segunda persona con alias "cami" → "Agregar persona" | "Ya hay una persona llamada Cami. Usa otro alias para distinguirlas." | ✅ |
+| 5 | Porción en palabras y a mano | Seba con "Come harto"; Flo "Niño o niña" con porción a mano "0,6" (con coma) | Seba: "grande (1,25×)"; Flo: "pequeña (0,6×)" | ✅ |
+| 6 | Alimento que no come y guardado de 3 personas | Flo: buscar "champi" → "Champiñones" → "Continuar a la rutina" | Llega a `/onboarding/routine`; la base guarda 3 personas en orden, Flo con `factor_source = manual`, `0.60` y `champinones` | ✅ |
+| 7 | Volver al paso | Abrir `/onboarding/people` de nuevo → "Editar a Flo" | Las 3 fichas cargan y la porción a mano aparece como "0,6" | ✅ |
+| 8 | Celular | iPhone SE | Una columna, botones a todo el ancho, sin scroll horizontal; el indicador muestra solo el nombre del paso actual | ✅ |
