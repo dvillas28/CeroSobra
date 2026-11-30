@@ -96,6 +96,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Resumen | Tu semana · lun 30 nov – dom 6 dic · 11 comidas en casa · 3 almuerzos sin nadie en casa · 1 plato pendiente de la semana pasada |
 | Cargando | Armando tu menú con lo que hay en el catálogo… |
 | Botones | **Volver a la rutina** · **Armar menú de la semana** · **Repetir el menú de la semana pasada** |
+| Botón de tiempo (lector de pantalla) | Tiempo para cocinar del lun 30 nov, almuerzo: rápido. Toca para cambiarlo. |
+| Invitados por comida | Invitados del lun 30 nov, almuerzo |
 | Confirmación | Tu menú está listo. Revísalo y cambia lo que no te guste. |
 
 ### 2. Mi semana
@@ -226,6 +228,9 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Dato del cuerpo fuera de rango | Revisa el peso: escribe un número entre 2 y 300 kg. | — |
 | Altura fuera de rango | Revisa la altura: escribe un número entre 50 y 250 cm. | — |
 | Edad fuera de rango | Revisa la edad: escribe un número entre 1 y 120 años. | — |
+| Primer día no válido | Elige un día desde hoy en adelante para continuar. | — |
+| Máximo de repeticiones no válido | Elige cuántas veces se puede repetir un plato, entre 1 y 7. | — |
+| Invitados no válidos | Indica entre 0 y 20 invitados por comida. | — |
 | Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
 | El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |

@@ -125,7 +125,7 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 - Margen lateral de la página: 16 px en celular y 32 px en computador.
 - Separación entre filas de una lista: 12 px arriba y abajo, con divisor de 1 px en color borde.
 - Separación entre secciones de una pantalla: 32 px.
-- Ancho máximo del contenido: 1120 px. El asistente de primer uso: 640 px.
+- Ancho máximo del contenido: 1120 px. El asistente de primer uso: 640 px, salvo el paso de rutina, que usa hasta 960 px para que la grilla de 7 días quepa en computador (agregado en APP-02).
 
 ### Sombras y bordes
 
@@ -256,6 +256,12 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 - Paso siguiente: círculo de contorno en borde de campo, número y nombre en gris hoja.
 - Entre pasos, una línea de 2 px (hierba si el paso anterior está hecho; borde si no).
 - En celular se muestran los tres círculos y solo el nombre del paso actual.
+
+### 6.7 bis Grilla de la rutina (agregado en APP-02)
+
+- **Computador (desde 768 px):** una tabla con una columna por día (con su fecha, "lun 30 nov") y dos bloques, almuerzo y cena. Cada bloque tiene una fila por persona ("Cami come en casa") con una casilla por día, y una fila "Tiempo para cocinar" con un botón secundario pequeño por día.
+- **Celular:** 7 botones de día arriba (el elegido en hierba, como el paso actual del indicador) y una tarjeta con ese día: almuerzo y cena, cada uno con sus casillas por persona y su botón de tiempo.
+- El botón de tiempo cambia en ciclo entre rápido, normal y sin apuro al tocarlo, con ícono `Clock`, y su `aria-label` dice la comida y el valor actual.
 
 ### 6.8 Formularios (`Field`, `Input`, `Select`, `Checkbox`, `RadioGroup`)
 

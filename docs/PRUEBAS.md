@@ -104,3 +104,18 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 6 | Alimento que no come y guardado de 3 personas | Flo: buscar "champi" → "Champiñones" → "Continuar a la rutina" | Llega a `/onboarding/routine`; la base guarda 3 personas en orden, Flo con `factor_source = manual`, `0.60` y `champinones` | ✅ |
 | 7 | Volver al paso | Abrir `/onboarding/people` de nuevo → "Editar a Flo" | Las 3 fichas cargan y la porción a mano aparece como "0,6" | ✅ |
 | 8 | Celular | iPhone SE | Una columna, botones a todo el ancho, sin scroll horizontal; el indicador muestra solo el nombre del paso actual | ✅ |
+
+## 2026-11-29 · Primer uso, pasos 2 y 3: rutina e inicio de la semana (APP-02, Task 10)
+
+- **Qué se probó:** `/onboarding/routine` y `/onboarding/start` con el hogar de prueba (Cami, Seba y Flo), en computador (1280 × 900) y celular (iPhone SE, 375 × 667). Lo guardado se revisó con consultas a la rama `dev` de Neon. El caso "nadie come en casa" y el de "solo invitados" también están cubiertos por `lib/week-builder.test.ts`. La pantalla `/week/menu` todavía no existe (Task 11), así que el caso 7 comprueba la ruta de llegada y la base.
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (93 pruebas) y `npm run build`, ejecutados desde `web/`, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Grilla en computador | Abrir el paso 2 | Columnas con fecha ("lun 30 nov" … "dom 6 dic"), bloques Almuerzo y Cena, "Cami come en casa" con una casilla por día y "Tiempo para cocinar"; por defecto todos en casa y normal | ✅ |
+| 2 | Cambiar tiempo y asistencia | Desmarcar a los 3 el mar 1 dic al almuerzo; tocar 2 veces el tiempo de los almuerzos de lunes a viernes | El tiempo pasa normal → sin apuro → rápido; el `aria-label` dice "Tiempo para cocinar del lun 30 nov, almuerzo: rápido. Toca para cambiarlo." | ✅ |
+| 3 | Celular, un día a la vez | iPhone SE → botón "mar" | Tarjeta "mar 1 dic" con almuerzo (rápido, nadie marcado) y cena; sin scroll horizontal | ✅ El estado se conserva al cambiar de tamaño |
+| 4 | Guardar la rutina | "Continuar al inicio de la semana" | Llega a `/onboarding/start`; la base tiene 14 `routine_slot` (almuerzos de semana `quick`) y asistencia en 13 comidas | ✅ |
+| 5 | Resumen de la semana | Paso 3 → primer día lun 30 nov | "lun 30 nov – dom 6 dic", "13 comidas en casa", "1 almuerzo sin nadie en casa" | ✅ |
+| 6 | Errores del paso 3 | Máximo de repeticiones 0; luego 25 invitados en una comida | "Elige cuántas veces se puede repetir un plato, entre 1 y 7." y "Indica entre 0 y 20 invitados por comida." | ✅ |
+| 7 | Comida solo con invitados y crear la semana | 2 invitados el mar 1 dic al almuerzo → el resumen sube a 14 → "Armar menú de la semana" | Va a `/week/menu`; la base tiene 1 semana activa con 14 comidas, el martes al almuerzo con 2 invitados y 0 personas, y los 12 básicos marcados como "ya lo tengo" | ✅ |
