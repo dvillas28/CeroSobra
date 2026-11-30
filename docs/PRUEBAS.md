@@ -244,3 +244,16 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 |---|---|---|---|---|
 | 1 | Días agrupados | Ver "Lo que queda de la semana" | Cada día aparece una vez a la izquierda ("lun 14 dic"), con su almuerzo y su cena juntos a la derecha, cada uno encabezado por "Almuerzo" o "Cena"; la línea separa días, no comidas | ✅ Antes el día se repetía en cada comida y la línea separaba también el almuerzo de la cena |
 | 2 | Celular | Ver la misma sección en iPhone 12 Pro | El día queda arriba de sus dos comidas, sin scroll horizontal | ✅ |
+
+## 2026-11-30 · Revisión del autor: cambios sin guardar en Ajustes del hogar (APP-07)
+
+- **Qué se probó:** `/settings/people` y `/settings/routine` con la cuenta de prueba, en celular (647 × 952).
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Aviso | "Agregar persona" en Personas | Antes del botón: "Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos." | ✅ Antes no había ningún aviso y el cambio se perdía al volver |
+| 2 | Volver y cancelar | "Volver a Ajustes del hogar" → cancelar | Pregunta "Tienes cambios sin guardar. ¿Sales sin guardarlos?"; al cancelar se queda en la página con el borrador | ✅ |
+| 3 | Salir por la navegación | Pestaña "Menú" → aceptar | Pregunta lo mismo y, al aceptar, va al menú sin guardar | ✅ |
+| 4 | Guardar | Cambiar un tiempo en Rutina → "Guardar rutina" | Aparece el aviso; al guardar vuelve a Ajustes con "Guardaste la rutina…" sin preguntar | ✅ |
+| 5 | Sin cambios | Abrir Personas → "Volver a Ajustes del hogar" | Vuelve sin preguntar | ✅ |

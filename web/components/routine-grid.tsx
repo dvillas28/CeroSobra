@@ -5,6 +5,8 @@ import Link from "next/link"
 import { useState, useTransition } from "react"
 
 import { saveRoutineAction } from "@/app/onboarding/routine/actions"
+import { UnsavedNotice } from "@/components/unsaved-notice"
+import { useUnsavedChanges } from "@/hooks/use-unsaved-changes"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -36,6 +38,8 @@ export function RoutineGrid({
   const [day, setDay] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const dirty = place === "settings" && JSON.stringify(routine) !== JSON.stringify(initial)
+  useUnsavedChanges(dirty && !pending)
 
   const slot = (weekday: number, meal: Meal) =>
     routine.find((s) => s.weekday === weekday && s.meal === meal) as RoutineSlot
@@ -204,6 +208,8 @@ export function RoutineGrid({
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
+
+      {dirty && <UnsavedNotice saveLabel="Guardar rutina" />}
 
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
         <Link

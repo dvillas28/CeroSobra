@@ -248,6 +248,7 @@ Es el elemento propio de la app (principio 1). Parte de `Badge`.
 
 - El aviso del carrito va siempre junto al botón "Abrir carrito en Jumbo", antes de la lista enviada, y no se puede cerrar.
 - Los avisos no se apilan: si hay dos, el de error va primero.
+- **Cambios sin guardar** (agregado en APP-07, tras la revisión del autor): en Ajustes del hogar, mientras un formulario tiene cambios sin guardar, va un aviso de atención justo antes de su botón de guardar. Salir por un enlace pide confirmación con el diálogo del navegador, y recargar o cerrar la pestaña muestra el aviso propio del navegador.
 
 ### 6.7 Indicador de pasos
 

@@ -5,7 +5,9 @@ import Link from "next/link"
 import { useState, useTransition } from "react"
 
 import { savePeople } from "@/app/onboarding/people/actions"
+import { useUnsavedChanges } from "@/hooks/use-unsaved-changes"
 import { type PersonDraft, PersonForm } from "@/components/person-form"
+import { UnsavedNotice } from "@/components/unsaved-notice"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { AGE_BAND_LABELS } from "@/lib/labels"
@@ -52,6 +54,9 @@ export function PeopleEditor({
   const [error, setError] = useState<PeopleError | null>(null)
   const [status, setStatus] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const [saved] = useState(() => JSON.stringify(initial.map(toInput)))
+  const dirty = place === "settings" && JSON.stringify(drafts.map(toInput)) !== saved
+  useUnsavedChanges(dirty && !pending)
 
   /** Validates everyone; a problem opens the person it belongs to. */
   function check(): boolean {
@@ -161,6 +166,8 @@ export function PeopleEditor({
           <AlertDescription>{error.message}</AlertDescription>
         </Alert>
       )}
+
+      {dirty && <UnsavedNotice saveLabel="Guardar personas" />}
 
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
         {place === "settings" && (

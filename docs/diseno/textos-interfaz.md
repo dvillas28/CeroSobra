@@ -228,6 +228,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Mismo plato | Máximo de veces que se repite un plato en la semana · ayuda: Se usa al armar el menú y al cambiar un plato. |
 | Botones | **Editar personas** · **Editar rutina** · **Guardar máximo de repeticiones** · **Guardar personas** · **Guardar rutina** · **Volver a Ajustes del hogar** |
 | Confirmaciones | Guardaste las personas de tu casa. · Guardaste la rutina. Se usa al armar la semana siguiente. · Guardaste el máximo de repeticiones. |
+| Cambios sin guardar (aviso de atención junto al botón) | Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos. (o "Guardar rutina", "Guardar máximo de repeticiones") |
+| Salir con cambios sin guardar (confirmación al tocar un enlace) | Tienes cambios sin guardar. ¿Sales sin guardarlos? |
 | Rutina en Ajustes · Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente; si un día cambia el plan, usa "Comí afuera". |
 
 ### 8. Enlaces compartidos (Ajustes del hogar)
