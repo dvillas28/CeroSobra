@@ -30,6 +30,12 @@
       "sourceType": "github",
       "skillPath": "SKILL.md",
       "computedHash": "ead60ffd6ef203088c2b957cf3ed4682b82d389cdb3f1e209ba0429bfdba693a"
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "computedHash": "c2647b5bf067be353a893e5a39a632cbbeb7ad81e61fa5ae227ece5490029073"
     }
   }
 }

@@ -30,14 +30,14 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | DIS-05 | Sistema de diseño `DESIGN.md` | ✅ | `DESIGN.md` v1 (paleta y tipografía del moodboard con contraste AA medido, reglas por componente y bloque CSS para shadcn), escrito con `frontend-design` y aprobado por el autor; registro en `docs/evidencia-ia.md`. Se revisa en FG-04 | 2026-11-27 |
 | DIS-06 | Wireframes computador y celular | ✅ | `docs/diseno/wireframes/`: prototipo clickeable de 9 pantallas (computador y celular) y 22 capturas, generado con `wireframer` y revisado por el autor; sirve de prototipo para FG-02 | 2026-11-25 |
 | DIS-07 | Textos de interfaz | ✅ | `docs/diseno/textos-interfaz.md` (textos por pantalla, errores y estados sin pantalla, revisados contra `AGENTS.md`), aplicados al prototipo local y publicado (versión 2); prueba en `docs/PRUEBAS.md` | 2026-11-26 |
-| DIS-08 | Plan de construcción | ⬜ | | |
+| DIS-08 | Plan de construcción | ✅ | Skill `writing-plans` instalada (`skills-lock.json`); [diseño de construcción](docs/superpowers/specs/2026-11-29-build-plan-design.md) (decisiones de `SPEC.md` §10, con revisión de un agente constructor) y [plan](docs/superpowers/plans/2026-11-29-cerosobra-build.md) de 27 tareas en 6 fases, aprobados por el autor; `SPEC.md` v2.1; registro en `docs/evidencia-ia.md`. Rama `docs/build-plan` | 2026-11-29 |
 | CAT-01 | Catálogo curado v1 con SKU verificados | ✅ | `data/catalog.json` (81 entradas verificadas en su ficha), `docs/catalogo/platos-base.md` (36 platos) y `scripts/catalog/` (search, verify, coverage); probado con carrito de invitado (81/81 productos; granel `qty=1` = un tramo) en `docs/PRUEBAS.md`. PR #11, commit `c1868aa` | 2026-11-26 |
 
 ## Preparación del agente
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | 🟡 | `CLAUDE.md` importa `AGENTS.md`; borrador con reglas de código, Git y prohibiciones. Datos y Jumbo, Tareas y Skills y reglas de merge completadas (commits `b6b0761`, `d6decaa`). Se completa cuando `AGENTS.md` no tenga ningún `<!-- TODO -->` (pendientes: nombre de la app, estructura del repo, comandos de lint/build; reglas de diseño completadas con DIS-05) | 2026-11-24 |
+| AGT-03 | `AGENTS.md` v1 y `CLAUDE.md` | ✅ | `CLAUDE.md` importa `AGENTS.md`, que ya no tiene ningún `<!-- TODO -->`: reglas de código, diseño, Datos y Jumbo, Git, prohibiciones y Tareas y Skills (commits `b6b0761`, `d6decaa`); estructura y comandos de `web/` con APP-01; nombre de la app (**CeroSobra**) elegido por el autor con `brainstorming` y búsqueda web, aplicado en `AGENTS.md`, `docs/diseno/textos-interfaz.md` v3 y `web/app/`; registro en `docs/evidencia-ia.md` y prueba en `docs/PRUEBAS.md` | 2026-11-29 |
 | AGT-04 | `docs/evidencia-ia.md` | ✅ | `docs/evidencia-ia.md` creado con la entrada de DIS-02; se completa con cada pieza (DIS-03, DIS-04, DIS-06). Sin skill `evidencia-ia` por decisión del autor | 2026-11-25 |
 | AGT-05 | Skill `catalogo-sku-jumbo` | ✅ | `.agents/skills/catalogo-sku-jumbo/SKILL.md`, alineada con `data/catalog.json` y `scripts/catalog/`; skill adicional escrita con IA (el mínimo de 2 propias lo cubre AGT-02, confirmado por el profesor); registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
 | AGT-06 | Skill `enlace-carrito-jumbo` | ✅ | `.agents/skills/enlace-carrito-jumbo/SKILL.md` (cálculo de envases y granel, formato del enlace, 7 casos con carrito de invitado); skill adicional escrita con IA; registro en `docs/evidencia-ia.md`. PR #12, commit `902d44b` | 2026-11-26 |
@@ -56,13 +56,16 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| APP-01 | Proyecto Next.js + shadcn | ⬜ | | |
-| APP-02 | Datos del hogar y menú semanal con IA | ⬜ | | |
-| APP-03 | Lista de compras y enlace al carrito de Jumbo | ⬜ | | |
+| APP-01 | Proyecto Next.js + shadcn | ✅ | Proyecto en `web/`: Next.js 16 + shadcn (`base-nova`, Base UI, `lucide-react`) y Tailwind v4. `DESIGN.md` aplicado: tokens de color y radio en `web/app/globals.css`, Fraunces y Atkinson Hyperlegible Next con `next/font`, escala tipográfica y variantes de `Button`; solo tema claro. Lint, typecheck y build sin errores; pruebas en `docs/PRUEBAS.md`. El catálogo pasó a `web/data/catalog.json` y `AGENTS.md` tiene la estructura y los comandos | 2026-11-28 |
+| APP-02 | Datos del hogar y menú semanal con IA | ✅ | PR #23 (squash `d667510` en `dev`), fase 1 del [plan](docs/superpowers/plans/2026-11-29-cerosobra-build.md): cuentas con Better Auth, Neon + Drizzle con migraciones, primer uso en 3 pasos (personas con porción, rutina, inicio con invitados), menú con Gemini (`gemini-3.5-flash-lite`) validado por código con las reglas 1 a 5 y reintentos, recetario y pantalla del menú. 94 pruebas de `web/lib/` con Vitest; lint, typecheck y build sin errores; pruebas en el navegador en `docs/PRUEBAS.md` (Tasks 8 a 11 y correcciones de la revisión del autor) | 2026-11-29 |
+| APP-03 | Lista de compras y enlace al carrito de Jumbo | ✅ | PR #25 (squash `fea13df` en `dev`), fase 2 del [plan](docs/superpowers/plans/2026-11-29-cerosobra-build.md) (Tasks 12 a 16): `category` en las 81 entradas del catálogo, lista con destinos, sobrantes, "Ya lo tengo", básicos e imprimir, enlace al carrito validado contra el catálogo, pantalla del carrito con aviso y "Ver ficha" como plan B, y registro de compra que guarda una sola fila ante un doble clic. 126 pruebas de `web/lib/`; lint, typecheck y build sin errores; pruebas en el navegador en `docs/PRUEBAS.md`, con carrito de invitado (15 productos, 23 unidades). Tras la revisión del autor, la confirmación de "Copiar enlace" ya no cambia el tamaño de la tarjeta | 2026-11-30 |
+| APP-07 | Nivel 2: la semana en marcha | ⬜ | | |
+| APP-08 | Nivel 3: enlaces compartidos y datos del cuerpo | ⬜ | | |
 | APP-04 | Responsive y prueba con una persona real | ⬜ | | |
 | APP-05 | Instrucciones de instalación y ejecución | ⬜ | | |
-| DB-01 | Base de datos conectada | ⬜ | | |
+| DB-01 | Base de datos conectada | 🟡 | La app ya lee y escribe en Neon (rama `dev`) con Drizzle y migraciones en `web/drizzle/`, y las credenciales solo están en `web/.env.local` (`web/.env.example` lista los nombres) — PR #23. Falta aplicar las migraciones en la rama principal de Neon y conectarla en Vercel | |
 | VC-01 | Despliegue en Vercel | ⬜ | | |
+| APP-06 | Modo oscuro (P3, si sobra tiempo) | ⬜ | | |
 
 ## Entrega
 

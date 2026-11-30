@@ -97,6 +97,7 @@ Fraunces se usa con `SOFT` en 50 y peso 500 o 600, para que se lea cálida y no 
 | `body` | 16 / 24 px | Atkinson 400 | Texto, campos y botones (botones en 700) |
 | `small` | 14 / 20 px | Atkinson 400 o 700 | Etiquetas, envase, tiempo, ayudas bajo un campo |
 
+- En el código, la escala está en `web/app/globals.css` como utilidades `text-display`, `text-title`, `text-dish` y `text-body-lg`; `body` y `small` son `text-base` y `text-sm` de Tailwind. Los `h1`, `h2` y `h3` usan Fraunces por defecto.
 - El tamaño mínimo es 14 px y solo para texto de apoyo. Nada que haya que leer para decidir va bajo 16 px.
 - Las cantidades ("2 envases", "~800 ml") usan cifras tabulares (`font-variant-numeric: tabular-nums`) para que se alineen en la lista.
 - No se usan mayúsculas sostenidas en etiquetas ni se destaca una sola palabra de un título con otro color o en cursiva.
@@ -124,7 +125,7 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 - Margen lateral de la página: 16 px en celular y 32 px en computador.
 - Separación entre filas de una lista: 12 px arriba y abajo, con divisor de 1 px en color borde.
 - Separación entre secciones de una pantalla: 32 px.
-- Ancho máximo del contenido: 1120 px. El asistente de primer uso: 640 px.
+- Ancho máximo del contenido: 1120 px. El asistente de primer uso: 640 px, salvo el paso de rutina, que usa hasta 960 px para que la grilla de 7 días quepa en computador (agregado en APP-02).
 
 ### Sombras y bordes
 
@@ -172,7 +173,7 @@ Cada componente parte del de shadcn indicado y cambia solo lo que dice aquí. Lo
 | Principal (`default`) | Fondo hierba, texto papel en Atkinson 700, alto 44 px, radio md | "Armar carrito en Jumbo", "Armar menú de la semana" |
 | Secundario (`outline`) | Fondo hoja, borde de campo, texto tinta; hover en brote | "Cambiar plato", "Comí afuera", "Agregar persona" |
 | Enlace (`link`) | Texto hierba oscura subrayado, sin fondo | "Ver ficha", "Calcular la porción con sus datos (opcional)" |
-| Destructivo (`destructive`) | Fondo hoja, borde y texto tomate oscuro; siempre pide confirmación | "Revocar enlace", "Quitar persona" |
+| Destructivo (`destructive`) | Fondo hoja, borde y texto tomate oscuro; hover en tomate suave; siempre pide confirmación | "Revocar enlace", "Quitar persona" |
 
 - Un solo botón principal por pantalla (principio 3).
 - El texto nombra la acción (verbo + objeto). Un botón con ícono solo lleva `aria-label`.
@@ -181,7 +182,7 @@ Cada componente parte del de shadcn indicado y cambia solo lo que dice aquí. Lo
 
 ### 6.2 Fila de comida (Mi semana y Menú)
 
-Es la pieza de las pantallas de semana. En computador, el menú es una grilla de 7 columnas (días) por 2 filas (almuerzo y cena); en celular, una tarjeta por día con sus dos comidas.
+Es la pieza de las pantallas de semana. En pantallas desde 1536 px, el menú es una grilla de 7 columnas (días) por 2 filas (almuerzo y cena); bajo ese ancho, una tarjeta por día con sus dos comidas (1 columna en celular, 2 o 3 en computador), porque con la barra lateral las 7 columnas quedan demasiado angostas para el nombre del plato (ajustado en APP-02).
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -255,6 +256,12 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 - Paso siguiente: círculo de contorno en borde de campo, número y nombre en gris hoja.
 - Entre pasos, una línea de 2 px (hierba si el paso anterior está hecho; borde si no).
 - En celular se muestran los tres círculos y solo el nombre del paso actual.
+
+### 6.7 bis Grilla de la rutina (agregado en APP-02)
+
+- **Computador (desde 768 px):** una tabla con una columna por día (con su fecha, "lun 30 nov") y dos bloques, almuerzo y cena. Cada bloque tiene una fila por persona ("Cami come en casa") con una casilla por día, y una fila "Tiempo para cocinar" con un botón secundario pequeño por día.
+- **Celular:** 7 botones de día arriba (el elegido en hierba, como el paso actual del indicador) y una tarjeta con ese día: almuerzo y cena, cada uno con sus casillas por persona y su botón de tiempo.
+- El botón de tiempo cambia en ciclo entre rápido, normal y sin apuro al tocarlo, y su `aria-label` dice la comida y el valor actual. En celular lleva el ícono `Clock`; en la tabla de computador el ícono va solo en el encabezado de la fila, y las columnas de días tienen ancho fijo e igual, para que "sin apuro" quepa en una línea sin ensanchar su columna.
 
 ### 6.8 Formularios (`Field`, `Input`, `Select`, `Checkbox`, `RadioGroup`)
 

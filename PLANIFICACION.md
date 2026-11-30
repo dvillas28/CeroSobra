@@ -62,16 +62,19 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | AGT-05 | Skill adicional `catalogo-sku-jumbo` | P2 | CAT-01 | J3 (adelantada de J7 *(6)) |
 | FG-02 | Preparar el focus group: propuesta concreta, prototipo clickeable, preguntas abiertas, consentimiento y prueba de grabación | P1 | DIS-01, DIS-06, FG-01 | J4 (adelantada de J5; el material quedó listo en J3 y la logística y la prueba de grabación se cierran en J4, antes de la sesión) |
 | FG-03 | Realizar y grabar el focus group el vie 27 nov, 19:00 (3 personas juntas por decisión del autor, consentimiento, grabación sin caras, extracto ≤ 7 min) | P1 | FG-02 | J4 (adelantada de J6) |
-| DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-05, DIS-06 | J8 *(7) |
+| DIS-08 | Plan de construcción (`writing-plans`) | P1 | DIS-05, DIS-06 | J6 (adelantada de J8 *(7)) |
 | FG-04 | Reporte del focus group y cambios aplicados al `SPEC.md` | P1 | FG-03 | J5 (adelantada de J7) |
-| APP-01 | Proyecto Next.js + shadcn con el sistema de diseño | P2 | DIS-05, DIS-08 | J8 (base sin `DESIGN.md` adelantada a J5) |
-| APP-02 | Datos del hogar y menú semanal con IA (salida JSON validada por código) | P2 | APP-01, FG-04 | J9 |
+| APP-01 | Proyecto Next.js + shadcn con el sistema de diseño | P2 | DIS-05 | J8 (base sin `DESIGN.md` adelantada a J5) |
+| APP-02 | Datos del hogar y menú semanal con IA (salida JSON validada por código) | P2 | APP-01, FG-04, DIS-08 | J7 (adelantada de J9) |
 | AGT-06 | Skill adicional `enlace-carrito-jumbo` | P2 | CAT-01 | J3 (adelantada de J9) |
-| APP-03 | Lista de compras, enlace al carrito de Jumbo y plan B por producto | P2 | APP-02, CAT-01 | J10 |
-| DB-01 | Base de datos conectada al flujo principal (credenciales solo en variables de entorno) | P2 | APP-02 | J10 |
+| APP-03 | Lista de compras, enlace al carrito de Jumbo y plan B por producto | P2 | APP-02, CAT-01 | J7 (adelantada de J10) |
+| DB-01 | Base de datos conectada al flujo principal (credenciales solo en variables de entorno) | P2 | APP-02 | J7 (adelantada de J10; iniciada en J6) |
 | APP-04 | Responsive y prueba con al menos 1 persona real, con registro en `docs/PRUEBAS.md` | P2 | APP-03 | J11 |
 | APP-05 | Instrucciones de instalación y ejecución local | P2 | APP-03 | J11 |
 | VC-01 | Despliegue en Vercel (Preview y luego producción) | P2 | APP-04, DB-01 | J11 |
+| APP-07 | Nivel 2 de `SPEC.md` §5.9: Mi semana, comí afuera, platos pendientes y corridos, lo que hay en casa entre semanas, cambiar plato, repetir la semana y ajustes del hogar (plan, fase 3) | P2 | APP-03 | J11 |
+| APP-08 | Nivel 3 de `SPEC.md` §5.9: enlaces compartidos con permisos, vista por enlace y porción con datos del cuerpo y consentimiento (plan, fase 4) | P2 | APP-07 | J12 |
+| APP-06 | Modo oscuro: tokens oscuros en `DESIGN.md` con contraste AA medido y selector de tema | P3 | APP-01 | Sin jornada (si sobra tiempo) |
 | ENT-01 | Documento de diseño PDF de exactamente 3 páginas | P1 | DIS-03, DIS-06, FG-04 | J12 |
 | ENT-02 | Grabar el video (≤ 7 min, cámara siempre visible) | P1 | ENT-01, VC-01 | J12 |
 | ENT-03 | Revisión final: sin secretos en el historial, PDF en `docs/`, accesos al repo, código igual a Vercel | P1 | ENT-01, ENT-02 | J13 |
@@ -86,13 +89,13 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | J3 · jue 26 nov | FG-02 (adelantada; material listo, logística pendiente), CAT-01 (adelantada) ✅ | DIS-07 (adelantada) ✅, AGT-05 y AGT-06 (adelantadas) ✅ |
 | J4 · vie 27 nov | FG-01 *(2) ✅; FG-03 (adelantada) — sesión a las 19:00 con prueba de grabación de 1 minuto al comenzar, según `docs/focus-group/grabacion.md`; DIS-05 (adelantada) ✅ — `DESIGN.md` v1 a partir del moodboard y los wireframes | FG-02 (adelantada) — mensaje enviado y equipo listo; falta la prueba de grabación de 1 minuto al comenzar |
 | J5 · sáb 28 nov | FG-04 (adelantada) ✅ — reporte y `SPEC.md` v2 | APP-01 (base adelantada) — Next.js + shadcn con lint y build, sin `DESIGN.md`; resolver los TODO de AGT-03 que dependen del proyecto |
-| J6 · dom 29 nov | — (holgura) | — |
-| J7 · lun 30 nov | — (holgura) | — |
-| J8 · mar 1 dic | APP-01 — aplicar `DESIGN.md` y cerrar | DIS-08 *(7), AGT-03 *(2) |
-| J9 · mié 2 dic | APP-02 | — |
-| J10 · jue 3 dic | APP-03, DB-01 | — |
-| J11 · vie 4 dic | APP-04, VC-01 | APP-05 |
-| J12 · sáb 5 dic | ENT-01, ENT-02 | — |
+| J6 · dom 29 nov | APP-02 (adelantada) ✅ — fase 1 del plan, PR #23 | AGT-03 (adelantada) ✅ — nombre de la app: CeroSobra; DIS-08 (adelantada) ✅ — diseño y plan de construcción; DB-01 (iniciada) — Neon conectado en local |
+| J7 · lun 30 nov | APP-03 (adelantada) ✅ — plan, fase 2, PR #25; DB-01 (adelantada) — rama principal de Neon con las migraciones | APP-02 ✅ (cerrada en J6); primer despliegue en Vercel al cerrar APP-03 (parte de VC-01, cuando el autor lo pida) |
+| J8 · mar 1 dic | APP-01 ✅ (cerrada en J5) | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
+| J9 · mié 2 dic | — (holgura; APP-02 adelantada a J7) | — |
+| J10 · jue 3 dic | — (holgura; APP-03 y DB-01 adelantadas a J7) | — |
+| J11 · vie 4 dic | APP-07, VC-01 | APP-04 (prueba con persona real sobre los niveles 1 y 2), APP-05 |
+| J12 · sáb 5 dic | ENT-01, ENT-02 | APP-08 (y nuevo despliegue al cerrarla) |
 | J13 · dom 6 dic | ENT-03, ENT-04 | — |
 
 ## Riesgos
@@ -102,6 +105,12 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Revisión J3 (2026-11-26):** DIS-07 cerrada. FG-02 queda iniciada: el material (`docs/focus-group/`) está listo y faltan la hora, el lugar y la prueba de grabación. FG-01 sigue abierta y pasa a J4 *(2). **Decisión del autor:** el focus group se hace igual el dom 29 nov con 3 personas, presencial y grabado sin mostrar caras. Se pierden los 6 puntos de "≥5 personas" (criterio sin nota parcial); el autor lo compensa con los bonus. Si se suman 2 personas antes del domingo, se recuperan sin cambiar el material.
 - **Revisión J3, continuación (2026-11-26):** CAT-01 se cerró en J3 (PR #11). AGT-05 y AGT-06 también se cerraron en J3 (PR #12). **Decisión del autor:** el profesor confirmó que las skills del proyecto 2 cuentan como propias, así que `autocommitear` y `revision-planificacion` (AGT-02) cubren el mínimo de 2 y estas dos quedan como skills adicionales escritas con IA. La base de APP-01 (sin `DESIGN.md`) se adelanta a J5; APP-01 se cierra en J8 al aplicar el sistema de diseño, así que su dependencia de DIS-05 y DIS-08 no cambia. J7 queda con FG-04 y holgura. **Decisión del autor:** DIS-05 se adelanta a J4 como `DESIGN.md` v1, antes del focus group; los ajustes que salgan del focus group se aplican junto con FG-04 en J7. Esto reemplaza lo dicho en el ajuste del 2026-11-24 ("el sistema de diseño pasa después del focus group").
 - **Revisión J4 (2026-11-27):** FG-01 cerrada con 3 personas confirmadas. **Decisión del autor:** el focus group se adelanta del dom 29 nov (J6) a hoy vie 27 nov (J4), 19:00, en su casa. FG-02 pasa a J4 (enviar el mensaje y la prueba de grabación antes de la sesión), FG-03 a J4 y FG-04 a J5. J6 y J7 quedan como holgura. APP-02 sigue en J9, así que nada más se mueve.
+- **Revisión J5 (2026-11-28):** FG-04 cerrada (PR #17). **Decisión del autor:** APP-01 deja de depender de DIS-08, porque crear el proyecto y aplicar `DESIGN.md` no usan ninguna decisión del plan de construcción. La dependencia pasa a APP-02, que es donde empiezan las decisiones abiertas de `SPEC.md` §10 (tablas, rutas, componentes y formato del JSON del menú). Las jornadas no cambian.
+- **Revisión J5, continuación (2026-11-28):** APP-01 se cerró completa en J5, con `DESIGN.md` aplicado. **Decisión del autor:** la app vive en `web/` y el catálogo pasó a `web/data/catalog.json`, para separar el código de la documentación. J8 queda con DIS-08 y AGT-03. **Decisión del autor:** la v1 queda solo con tema claro y el modo oscuro pasa a APP-06 (P3), sin jornada, para hacerlo solo si sobra tiempo.
+- **Revisión J6 (2026-11-29):** AGT-03 se adelanta a J6 y se cierra. **Decisión del autor:** la app se llama **CeroSobra**, porque dice en una palabra la promesa de comprar lo justo y la búsqueda web no encontró otra app ni marca con ese nombre. J8 queda solo con DIS-08.
+- **Revisión J6, continuación (2026-11-29):** DIS-08 se adelanta a J6 y se cierra con el [diseño de construcción](docs/superpowers/specs/2026-11-29-build-plan-design.md) y el [plan](docs/superpowers/plans/2026-11-29-cerosobra-build.md), aprobados por el autor. **Decisión del autor:** la app se construye completa (los tres niveles de `SPEC.md` §5.9), con Google Gemini (plan gratuito) como proveedor de IA; lo que sobra de los envases pasa a la semana siguiente (`SPEC.md` v2.1). **Decisión del autor:** se agregan APP-07 (nivel 2, J11) y APP-08 (nivel 3, J12); el primer despliegue se hace al cerrar APP-03 para tener una versión segura para el video, y se vuelve a desplegar al cerrar cada nivel. Para no pasar la capacidad de J11, APP-04 pasa de principal a paralela de J11 y su prueba con una persona real se hace sobre los niveles 1 y 2. **Decisión del autor:** APP-02 se adelanta de J9 a J7 (lun 30 nov), porque sus dependencias ya están cerradas; J8 y J9 quedan como holgura para la fase 1 si se alarga.
+- **Revisión J6, cierre (2026-11-29):** APP-02 se cerró en J6, un día antes de lo previsto (PR #23, mergeado en `dev`). DB-01 queda iniciada: la base funciona en local con la rama `dev` de Neon; falta la rama principal y Vercel, que se cierran con el primer despliegue. J7, J8 y J9 quedan como holgura. **Decisión del autor:** APP-03 y el cierre de DB-01 se adelantan de J10 a J7 (lun 30 nov), junto con el primer despliegue en Vercel cuando el autor lo pida. J8, J9 y J10 quedan como holgura para APP-07 y APP-08 o por si la fase 2 se alarga.
+- **Revisión J7 (2026-11-30):** APP-03 se cerró en J7, como estaba previsto (PR #25, mergeado en `dev`), con la revisión del autor aplicada. DB-01 sigue iniciada: faltan las migraciones en la rama principal de Neon y la conexión en Vercel, que se cierran con el primer despliegue cuando el autor lo pida. Ninguna jornada se mueve; J8, J9 y J10 siguen como holgura para APP-07 y APP-08. Quedan dos pendientes anotados: lo que hay en casa entre semanas (`pantry.ts`) entra con APP-07, y el botón principal fijo en celular (`DESIGN.md` §6.1) con APP-04.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).

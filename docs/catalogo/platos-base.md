@@ -1,6 +1,6 @@
 # Platos base del catálogo v1 (CAT-01)
 
-Lista de platos caseros a partir de la cual se armó el catálogo curado (`data/catalog.json`), según el enfoque A del [diseño](../superpowers/specs/2026-11-26-catalog-v1-design.md). Cada ingrediente se escribe con su `code` del catálogo.
+Lista de platos caseros a partir de la cual se armó el catálogo curado (`web/data/catalog.json`), según el enfoque A del [diseño](../superpowers/specs/2026-11-26-catalog-v1-design.md). Cada ingrediente se escribe con su `code` del catálogo.
 
 Sirve para dos cosas:
 1. **Revisar la cobertura:** todo plato se puede cocinar solo con productos del catálogo, y todo producto del catálogo lo usa al menos un plato.

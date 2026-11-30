@@ -1,20 +1,31 @@
 # Qué estamos construyendo
 
-<!-- TODO: reemplazar "(su nombre sigue pendiente)" por el nombre de la app. -->
-
-Estamos construyendo (su nombre sigue pendiente) una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo lo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quede sin destino cuando los planes cambian.
+Estamos construyendo **CeroSobra**, una aplicación que permite a un usuario armar un menú semanal para su hogar y comprar solo lo que ese menú necesita. Le dice para qué comida es cada producto, y arma el carrito en Jumbo con un enlace. Además, lo acompaña durante la semana para que nada quede sin destino cuando los planes cambian.
 
 En el archivo de [especificaciones](SPEC.md) encontrarás información más detallada sobre la aplicación.
 
 # Stack y estructura
 
-<!-- TODO: describir la estructura del repositorio (carpetas y qué va en cada una) cuando exista el proyecto Next.js (APP-01). -->
+El stack es Next.js (App Router), shadcn (estilo `base-nova`, con Base UI y `lucide-react`), Tailwind v4, Neon y Better Auth.
 
-El stack será Next.js, shadcn, Neon y Better Auth.
+- `web/`: la aplicación Next.js. Todo el código y sus dependencias viven aquí; en Vercel es el *Root Directory*.
+  - `web/app/`: rutas y pantallas.
+  - `web/components/ui/`: componentes de shadcn, que se agregan con `npx shadcn@latest add` desde `web/`.
+  - `web/lib/`: lógica sin interfaz (cálculo de envases, enlace al carrito, validaciones).
+  - `web/data/catalog.json`: el catálogo curado de Jumbo.
+  - `web/AGENTS.md`: reglas de Next.js que escribe `next dev`; se commitea tal como queda.
+- `scripts/catalog/`: scripts para curar y verificar el catálogo. No son parte de la app.
+- `docs/`: documentación del proceso (diseño, focus group, investigación, pruebas y evidencia de IA).
+- `.agents/skills/`: skills del proyecto y de terceros.
 
 # Reglas de código
 
-<!-- TODO: completar los comandos exactos de lint y build cuando exista el proyecto Next.js (APP-01). -->
+Los comandos se ejecutan dentro de `web/`, con npm:
+
+- `npm run dev`: servidor local en `http://localhost:3000`.
+- `npm run lint`: ESLint.
+- `npm run typecheck`: TypeScript sin generar archivos.
+- `npm run build`: build de producción.
 
 - Los mensajes de commit se escriben en inglés y en formato conventional commits.
 - El código, los nombres de variables, funciones, componentes y archivos se escriben en inglés.
@@ -38,7 +49,7 @@ El stack será Next.js, shadcn, Neon y Better Auth.
 - Cada entrada del catálogo tiene SKU, nombre, URL de la ficha, gramaje del envase y fecha de última verificación.
 - El carrito se arma únicamente con el enlace `https://www.jumbo.cl/?sku=A,B&qty=1,2`. Está prohibido usar Playwright, scraping o la API privada de Jumbo.
 - Las cantidades del enlace se calculan a partir del gramaje del envase y de lo que necesita el menú.
-- El catálogo vive en `data/catalog.json`. Para curarlo o volver a verificarlo se pueden leer las fichas públicas de Jumbo con los scripts de `scripts/catalog/` (una petición por segundo). La app nunca lee páginas de Jumbo.
+- El catálogo vive en `web/data/catalog.json`. Para curarlo o volver a verificarlo se pueden leer las fichas públicas de Jumbo con los scripts de `scripts/catalog/` (una petición por segundo). La app nunca lee páginas de Jumbo.
 - Los productos a granel se registran en g con el tramo de venta como envase: `qty=1` es un tramo (por ejemplo, 500 g de camote).
 - Las pruebas del carrito se hacen siempre con carrito de invitado. Nunca ingreses credenciales de Jumbo.
 - Precio, stock y comuna están fuera de alcance: la app no los muestra ni los calcula.
@@ -83,6 +94,7 @@ Las siguientes reglas aplican en todo momento:
 | Tarea                                                            | Skill                                               |
 | ---------------------------------------------------------------- | --------------------------------------------------- |
 | Cualquier funcionalidad o cambio nuevo, antes de escribir código | `brainstorming`                                     |
+| Plan de construcción, después de `brainstorming`                 | `writing-plans`                                     |
 | Diagramas de flujo y de organización                             | `show-me`                                           |
 | Wireframes                                                       | `wireframer`                                        |
 | Componentes e interfaz                                           | `shadcn` y `frontend-design`, siguiendo `DESIGN.md` |
