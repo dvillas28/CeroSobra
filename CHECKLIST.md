@@ -63,8 +63,8 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | APP-08 | Nivel 3: enlaces compartidos y datos del cuerpo | ⬜ | | |
 | APP-04 | Responsive y prueba con una persona real | ⬜ | | |
 | APP-05 | Instrucciones de instalación y ejecución | ⬜ | | |
-| DB-01 | Base de datos conectada | 🟡 | La app ya lee y escribe en Neon (rama `dev`) con Drizzle y migraciones en `web/drizzle/`, y las credenciales solo están en `web/.env.local` (`web/.env.example` lista los nombres) — PR #23. Falta aplicar las migraciones en la rama principal de Neon y conectarla en Vercel | |
-| VC-01 | Despliegue en Vercel | ⬜ | | |
+| DB-01 | Base de datos conectada | ✅ | La app lee y escribe en Neon con Drizzle y migraciones en `web/drizzle/` (PR #23). Las migraciones están aplicadas en la rama `production` de Neon (autor), y la integración Neon ↔ Vercel entrega `DATABASE_URL` a Production (rama `production`) y a cada Preview (rama propia). Las credenciales solo están en `web/.env.local` y en las variables de Vercel (`web/.env.example` lista los nombres). Flujo completo probado en producción, con cuenta, menú, "Ya lo tengo" y compra guardados en la base, en `docs/PRUEBAS.md` | 2026-11-30 |
+| VC-01 | Despliegue en Vercel | 🟡 | Primer despliegue en producción en https://p3-iic-103-g.vercel.app desde `main` (PR #27, merge commit `3422347`), con Root Directory `web` y las variables de entorno en Vercel; flujo del nivel 1 probado en producción en `docs/PRUEBAS.md`. Falta volver a desplegar con APP-07 y APP-08 y la prueba de APP-04 | |
 | APP-06 | Modo oscuro (P3, si sobra tiempo) | ⬜ | | |
 
 ## Entrega
