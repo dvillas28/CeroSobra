@@ -165,6 +165,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Enlace secundario | Imprimir lista |
 | Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
 | Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
+| Lista vacía | Todavía no hay nada que comprar: ninguna de las comidas que quedan tiene plato. · **Ir al menú** |
+| Vista para imprimir | Lista de compras · semana del lun 30 nov · Básicos que te faltan · **Imprimir lista** · Volver a la lista |
 
 ### 6. Carrito listo
 

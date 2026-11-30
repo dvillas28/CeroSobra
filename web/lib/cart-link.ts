@@ -2,6 +2,12 @@ import { entryBySku } from "@/lib/catalog"
 
 export const JUMBO_CART_BASE = "https://www.jumbo.cl/"
 
+export const CART_MESSAGES = {
+  nothing:
+    'Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo.',
+  warning: "Revisa tu carrito: Jumbo puede omitir productos no disponibles.",
+}
+
 /**
  * Jumbo cart link: https://www.jumbo.cl/?sku=A,B&qty=1,2 (skill `enlace-carrito-jumbo`).
  * A single unknown SKU empties the whole cart in Jumbo, so any bad line stops the build

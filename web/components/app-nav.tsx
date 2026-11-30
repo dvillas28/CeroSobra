@@ -1,6 +1,6 @@
 "use client"
 
-import { CookingPot, LogOut } from "lucide-react"
+import { CookingPot, ListChecks, LogOut } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -9,10 +9,13 @@ import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 /**
- * DESIGN.md §6.9. Only screens that exist are listed; Mi semana, Lista de
- * compras and Ajustes del hogar join as their phases are built.
+ * DESIGN.md §6.9. Only screens that exist are listed; Mi semana and Ajustes
+ * del hogar join as their phases are built.
  */
-const LINKS = [{ href: "/week/menu", label: "Menú", short: "Menú", icon: CookingPot }]
+const LINKS = [
+  { href: "/week/menu", label: "Menú", short: "Menú", icon: CookingPot },
+  { href: "/week/list", label: "Lista de compras", short: "Lista", icon: ListChecks },
+]
 
 function SignOutButton({ className }: { className?: string }) {
   const router = useRouter()
@@ -40,7 +43,7 @@ export function AppNav() {
   return (
     <>
       {/* Computer: sidebar */}
-      <aside className="sticky top-0 hidden h-svh w-60 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex">
+      <aside className="sticky top-0 hidden h-svh print:hidden w-60 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex">
         <div className="flex flex-col gap-8">
           <Link href="/week" className="px-3 pt-2 font-display text-title text-sidebar-foreground">
             CeroSobra
@@ -71,7 +74,7 @@ export function AppNav() {
       </aside>
 
       {/* Phone: top bar and bottom tabs */}
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-border bg-background px-4 md:hidden">
+      <header className="sticky top-0 z-10 flex h-14 print:hidden items-center justify-between border-b border-border bg-background px-4 md:hidden">
         <Link href="/week" className="font-display text-title">
           CeroSobra
         </Link>
@@ -79,7 +82,7 @@ export function AppNav() {
       </header>
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-10 flex h-16 border-t border-border bg-background md:hidden"
+        className="fixed inset-x-0 bottom-0 z-10 flex h-16 print:hidden border-t border-border bg-background md:hidden"
       >
         {LINKS.map(({ href, short, icon: Icon }) => (
           <Link

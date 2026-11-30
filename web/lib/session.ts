@@ -55,3 +55,13 @@ export async function nextOwnerRoute(householdId: string): Promise<OwnerRoute> {
   if (active.length === 0) return "/onboarding/start"
   return "/week"
 }
+
+/** The signed-in owner's active week with this id, or null if it is not theirs or is closed. */
+export async function ownedActiveWeek(weekId: string): Promise<string | null> {
+  const { householdId } = await requireOwner()
+  const [owned] = await db
+    .select({ id: week.id })
+    .from(week)
+    .where(and(eq(week.id, weekId), eq(week.householdId, householdId), eq(week.status, "active")))
+  return owned?.id ?? null
+}
