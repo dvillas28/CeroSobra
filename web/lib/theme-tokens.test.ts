@@ -26,12 +26,21 @@ const TEXT_PAIRS: [string, string][] = [
   ["destructive", "card"],
   ["secondary-foreground", "secondary"],
   ["accent-foreground", "accent"],
+  ["foreground", "popover"],
+  ["sidebar-foreground", "sidebar"],
+  ["sidebar-accent-foreground", "sidebar-accent"],
+  ["sidebar-primary-foreground", "sidebar-primary"],
 ]
 
 const BORDER_PAIRS: [string, string][] = [
   ["input", "background"],
   ["ring", "background"],
   ["pendiente", "background"],
+  ["input", "card"],
+  ["ring", "card"],
+  // The chosen theme option is marked with a hierba ring on the sidebar (DESIGN.md §6.9).
+  ["primary", "sidebar"],
+  ["primary", "sidebar-accent"],
 ]
 
 describe("contrastRatio", () => {
@@ -69,7 +78,12 @@ describe("theme tokens", () => {
     expect(themes.dark["primary-foreground"]).toBe("#10241a")
   })
 
-  it("dark tokens apply only on screen", () => {
+  it("dark tokens and the dark: variant apply only on screen", () => {
     expect(css).toMatch(/@media screen\s*\{\s*\.dark\s*\{/)
+    expect(css).toMatch(/@custom-variant dark\s*\{\s*@media screen\s*\{/)
+  })
+
+  it("rejects colors that are not #RRGGBB", () => {
+    expect(() => contrastRatio("#abc", "#ffffff")).toThrow()
   })
 })

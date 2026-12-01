@@ -310,3 +310,14 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 7 | Carrito | Abrir `/week/cart` | — | ⚠️ No se revisó: la cuenta de prueba no ha armado el carrito y la página redirige a la lista. Usa los mismos componentes y tokens que la lista |
 
 Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al leer la sesión) y una vez el servidor de desarrollo no tomó un cambio de archivo, por la carga de la máquina. Se reintentó y se reinició el servidor; no son problemas del tema oscuro.
+
+## 2026-11-30 · Modo oscuro: correcciones de la revisión de la rama (APP-06)
+
+- **Qué se probó:** las correcciones que pidió la revisión final de la rama (un subagente revisor), en `/week` con la misma cuenta de prueba y en el CSS del build de producción.
+- **Lint, typecheck, pruebas y build:** sin errores (175 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | `color-scheme` al imprimir | Con "Oscuro" elegido, revisar el estilo de `<html>` | `next-themes` ya no escribe `color-scheme` en línea (`enableColorScheme={false}`); lo define `globals.css`, que vuelve a `light` fuera de pantalla | ✅ Sin estilo en línea; `color-scheme: dark` sale del CSS en pantalla. Antes el estilo en línea dejaba el esquema oscuro también al imprimir |
+| 2 | Variante `dark:` al imprimir | Buscar en el CSS del build las utilidades `dark:` | Quedan dentro de `@media screen`, como el bloque `.dark` | ✅ Por ejemplo `dark:has-data-checked:border-primary/20` está dentro de `@media screen` |
+| 3 | Opción elegida visible | Ver la opción marcada en el grupo "Tema" de la barra lateral | Además del fondo brote, un borde interior de 1 px en hierba (8,52:1 sobre la barra en oscuro; la prueba de tokens lo cubre en los dos temas) | ✅ |

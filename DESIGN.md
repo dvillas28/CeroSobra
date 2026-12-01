@@ -120,7 +120,7 @@ En oscuro, "tomate oscuro" pasa a ser un tomate claro, pero conserva su nombre y
 
 - Mostaza y tomate siguen sin usarse como texto, aunque en oscuro superen 4,5:1, para que la regla sea la misma en los dos temas.
 - El tema se elige con el selector de la navegación (§6.9): Sistema, Claro u Oscuro. Por defecto sigue al sistema.
-- La impresión sale siempre en claro: el bloque `.dark` se aplica solo en pantalla (`@media screen`).
+- La impresión sale siempre en claro: el bloque `.dark` y la variante `dark:` de Tailwind se aplican solo en pantalla (`@media screen`), y `color-scheme` lo define `globals.css`, no `next-themes` (`enableColorScheme={false}`).
 - La prueba `web/lib/theme-tokens.test.ts` comprueba que cada token claro tenga su valor oscuro y que los pares de texto y de bordes cumplan AA en los dos temas.
 
 ## 3. Tipografía
@@ -332,7 +332,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 - **Celular:** barra superior con el nombre de la app y el acceso a Mi cuenta, y barra inferior de 4 pestañas (Mi semana, Menú, Lista, Ajustes) con ícono y texto. La pestaña actual usa hierba oscura.
 - **Vista por enlace compartido:** sin Ajustes. Arriba, una franja en harina con "Entraste con un enlace compartido".
 - El primer uso no muestra la navegación de la app, como en los wireframes.
-- **Selector de tema (APP-06):** en computador, la etiqueta "Tema" y un grupo de tres botones de ícono (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote y texto hierba oscura, como el enlace actual. En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
+- **Selector de tema (APP-06):** en computador, la etiqueta "Tema" y un grupo de tres botones de ícono (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote, texto hierba oscura y un borde interior de 1 px en hierba, para que se distinga sin depender solo del fondo (WCAG 1.4.11). En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
 
 ### 6.10 Estados vacíos y de carga
 
@@ -465,7 +465,13 @@ APP-01 reemplaza las variables de color y radio que genera `shadcn init` por est
 `app/globals.css` agrega la variante `dark` de Tailwind y el bloque oscuro con los valores de §2.5, solo en pantalla. La sombra de lo que flota (`--float-shadow`, expuesta como `shadow-float`) y el fondo detrás de un diálogo (`--overlay`, expuesto como `bg-overlay`) son tokens con un valor por tema.
 
 ```css
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark {
+  @media screen {
+    &:is(.dark *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;

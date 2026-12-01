@@ -38,7 +38,14 @@ export default function RootLayout({
       className={cn("antialiased", fraunces.variable, atkinson.variable)}
     >
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        {/* globals.css owns color-scheme, so printing stays light (DESIGN.md §2.5). */}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          enableColorScheme={false}
+          disableTransitionOnChange
+        >
           {children}
         </ThemeProvider>
       </body>

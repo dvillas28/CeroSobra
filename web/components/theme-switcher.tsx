@@ -62,7 +62,7 @@ export function ThemeSwitcher({ variant }: { variant: "group" | "menu" }) {
               value={value}
               aria-label={label}
               title={label}
-              className="size-11 rounded-md text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
+              className="size-11 text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground aria-pressed:ring-1 aria-pressed:ring-primary aria-pressed:ring-inset"
             >
               <Icon className="size-5 stroke-[1.75]" aria-hidden />
             </ToggleGroupItem>
@@ -81,7 +81,7 @@ export function ThemeSwitcher({ variant }: { variant: "group" | "menu" }) {
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuRadioGroup value={current ?? ""} onValueChange={(value) => setTheme(value as string)}>
           {OPTIONS.map(({ value, label, icon: Icon }) => (
-            <DropdownMenuRadioItem key={value} value={value} className="h-11 gap-3 px-3 text-base">
+            <DropdownMenuRadioItem key={value} value={value} className="h-11 gap-3 pr-8 pl-3 text-base">
               <Icon className="size-5 stroke-[1.75]" aria-hidden />
               {label}
             </DropdownMenuRadioItem>

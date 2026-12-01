@@ -9,7 +9,8 @@ function channel(value: number): number {
 }
 
 function luminance(hex: string): number {
-  const h = hex.replace("#", "")
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Expected a #RRGGBB color, got "${hex}"`)
+  const h = hex.slice(1)
   const [r, g, b] = [0, 2, 4].map((i) => channel(parseInt(h.slice(i, i + 2), 16)))
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
@@ -40,6 +41,6 @@ function readVariables(body: string): Record<string, string> {
 export function readThemeTokens(css: string): { light: Record<string, string>; dark: Record<string, string> } {
   return {
     light: readVariables(blockBody(css, /:root\s*\{/)),
-    dark: readVariables(blockBody(css, /\.dark\s*\{/)),
+    dark: readVariables(blockBody(css, /@media screen\s*\{\s*\.dark\s*\{/)),
   }
 }

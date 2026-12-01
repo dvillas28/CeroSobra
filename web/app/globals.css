@@ -2,8 +2,14 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* La clase `dark` en <html> (next-themes) activa el tema oscuro. */
-@custom-variant dark (&:is(.dark *));
+/* La clase `dark` en <html> (next-themes) activa el tema oscuro, solo en pantalla: la impresión sale en claro. */
+@custom-variant dark {
+  @media screen {
+    &:is(.dark *) {
+      @slot;
+    }
+  }
+}
 
 /* Sistema de diseño: DESIGN.md §8. Tema claro y oscuro (§2 y §2.5). */
 :root {
