@@ -34,7 +34,7 @@
 | Lista | Lista de compras | Lista |
 | Ajustes | Ajustes del hogar | Ajustes |
 | Cuenta | Mi cuenta | (ícono de persona) |
-| Tema (agregado en APP-06) | Tema: Sistema · Claro · Oscuro (íconos con su nombre) | Cambiar tema (menú con Sistema, Claro y Oscuro) |
+| Tema (agregado en APP-06) | Sistema · Claro · Oscuro (íconos con su nombre; el grupo se llama "Tema" solo para lectores de pantalla) | Cambiar tema (menú con Sistema, Claro y Oscuro) |
 | Vista compartida | Entraste con un enlace compartido | enlace compartido · Salir |
 | Pasos del armado | 1 Menú —— 2 Lista de compras —— 3 Carrito en Jumbo | igual |
 

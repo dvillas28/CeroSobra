@@ -2,7 +2,7 @@
 
 import { Monitor, Moon, Sun, SunMoon } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useId, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -38,17 +38,14 @@ function useMounted() {
 export function ThemeSwitcher({ variant }: { variant: "group" | "menu" }) {
   const { theme, setTheme } = useTheme()
   const mounted = useMounted()
-  const labelId = useId()
   const current = mounted ? theme : undefined
 
   if (variant === "group") {
     return (
-      <div className="flex items-center justify-between gap-2 px-3">
-        <span id={labelId} className="text-sm text-muted-foreground">
-          Tema
-        </span>
+      // No visible label: the three icons speak for themselves. The icons line up with the nav icons.
+      <div className="flex items-center">
         <ToggleGroup
-          aria-labelledby={labelId}
+          aria-label="Tema"
           spacing={0}
           value={current ? [current] : []}
           onValueChange={(values) => {
