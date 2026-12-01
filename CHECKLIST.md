@@ -4,7 +4,7 @@ Fuente de verdad del **avance**. Una tarea se marca como completada solo con evi
 
 Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.app/daniel-villasenor/project/p3-iic103g-4a9d9a9d8ffa), con el mismo ID al inicio del título. La skill `revision-planificacion` mantiene Linear al día con este archivo. Si no coinciden, manda este archivo.
 
-**Estados:** ✅ completada · 🟡 iniciada · ⬜ no iniciada · ⛔ bloqueada
+**Estados:** ✅ completada · 🟡 iniciada · ⬜ no iniciada · ⛔ bloqueada · ⚪ cancelada
 
 ## Preparación
 
@@ -83,7 +83,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 |---|---|---|---|---|
 | PWA-01 | Habilitar la instalación de CeroSobra | ✅ | [PR #43](https://github.com/dvillas28/CeroSobra/pull/43), squash `ee53bdf` en `dev`. Lint, typecheck y build de Vercel aprobados. Daniel instaló y abrió la PWA en Android desde el Preview HTTPS. Prueba física en iPhone diferida por decisión del autor hasta tener equipo. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--instalación-de-cerosobra-en-el-celular-pwa-01) | 2026-12-01 |
 | PWA-02 | Guiar la instalación y revisar el uso desde el ícono | ✅ | [PR #45](https://github.com/dvillas28/CeroSobra/pull/45), squash `2785a37` en `dev`. Build de Vercel aprobado. Daniel confirmó desde el ícono que se conservan la sesión y el progreso al volver de Jumbo. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02) | 2026-12-01 |
-| PWA-03 | Validar el recorrido completo en iPhone y Android | ⬜ | | |
+| PWA-03 | Validar el recorrido completo en iPhone y Android | ⚪ | Consolidada en APP-04. El [PR #45](https://github.com/dvillas28/CeroSobra/pull/45) documenta la prueba desde el ícono y el regreso de Jumbo. Daniel confirmó que los cambios hechos en la PWA se reflejan en la web. La instalación y apertura en iPhone físico quedan como caso opcional de APP-04. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02) | 2026-12-01 |
 
 ## Mejora posterior al hito de PWA
 
