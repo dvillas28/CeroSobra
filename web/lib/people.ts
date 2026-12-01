@@ -11,6 +11,11 @@ export type PersonInput = {
   appetite: Appetite
   /** Set when the person adjusted the portion by hand. */
   manualFactor?: number
+  /**
+   * Set when the saved portion came from body data. The server keeps the stored
+   * factor and never trusts this number; changing age band or appetite clears it.
+   */
+  bodyFactor?: number
   restrictions: Restriction[]
   excludedCodes: string[]
 }
@@ -75,8 +80,9 @@ export function validatePeople(people: PersonInput[]): string | null {
   return findPeopleError(people)?.message ?? null
 }
 
-export function resolveFactor(p: PersonInput): { factor: number; source: "quick" | "manual" } {
+export function resolveFactor(p: PersonInput): { factor: number; source: "quick" | "manual" | "body" } {
   if (p.manualFactor !== undefined) return { factor: p.manualFactor, source: "manual" }
+  if (p.bodyFactor !== undefined) return { factor: p.bodyFactor, source: "body" }
   return { factor: quickFactor(p.ageBand, p.appetite), source: "quick" }
 }
 
