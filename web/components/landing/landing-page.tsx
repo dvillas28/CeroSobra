@@ -94,8 +94,8 @@ export function LandingPage() {
         </ol>
       </section>
 
-      <section className={cn(SECTION, "grid items-center gap-8 overflow-x-clip md:grid-cols-2")}>
-        <div aria-hidden className="order-last flex px-2 py-3 md:order-first">
+      <section className={cn(SECTION, "grid items-center gap-8 md:grid-cols-2")}>
+        <div aria-hidden className="order-last flex px-3 py-3 md:order-first">
           <PaperCutout tilt="slight" className="w-[88%] max-w-96">
             <p className="text-sm text-muted-foreground">Miércoles · Almuerzo</p>
             <p className="mt-1 flex items-start gap-2">
