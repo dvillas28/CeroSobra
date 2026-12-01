@@ -293,3 +293,20 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 6 | Pantallas sin navegación | Pedir `/`, `/sign-in` y `/sign-up` sin sesión | Cada una trae el script de tema, así que respeta el tema elegido | ✅ Comprobado en el HTML. No se vieron en el navegador para no cerrar la sesión de prueba |
 | 7 | Avisos de hidratación | Revisar la consola después de cargar y de cambiar el tema | Sin "Hydration failed" ni avisos de React | ✅ Solo hay avisos de precarga de CSS del servidor de desarrollo, que ya existían |
 | 8 | Impresión | En oscuro, abrir `/week/list/print` y revisar las hojas de estilo cargadas | La única regla `.dark` está dentro de `@media screen`, así que al imprimir se usan los tokens claros | ✅ En pantalla se ve oscura; al imprimir usa papel y tinta |
+
+## 2026-11-30 · Modo oscuro: pantallas e impresión (APP-06, Task 3)
+
+- **Qué se probó:** cada página de la app en tema oscuro, con la misma cuenta de prueba y servidor que en la Task 2. En cada página se corrió en el navegador una auditoría que calcula, para cada texto visible, su contraste contra el fondo real (mezclando las transparencias) y busca superficies claras que no respondan al tema. Antes se buscaron en el código colores escritos a mano (`#hex`, `bg-white`, `text-black`, sombras de Tailwind y colores de su paleta): no hay ninguno.
+- **Lint, typecheck, pruebas y build:** sin errores (174 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Semana y menú | Auditar `/week` y `/week/menu` en computador | Todo texto ≥ 4,5:1 (≥ 3:1 si es grande) y ninguna superficie clara | ✅ 129 textos en `/week`, sin fallas. `/week/menu` revisado también a ojo en la Task 2 |
+| 2 | Lista e impresión | Auditar `/week/list` y `/week/list/print`, en computador y en iPhone 12 Pro | Igual que el caso 1; etiquetas de destino, "Ya lo tienes" y casillas marcadas legibles | ✅ 142 y 54 textos sin fallas; la única superficie clara es el botón principal hierba, como corresponde |
+| 3 | Semana siguiente y Ajustes del hogar | Auditar `/week/new`, `/settings`, `/settings/people` y `/settings/routine` | Igual que el caso 1; campos y casillas con borde visible | ✅ Sin fallas. Bordes de campos en `#7A887F` (4,72:1 sobre el fondo) |
+| 4 | Comida | Auditar `/week/meals/[mealId]/change` y `/ate-out` | Igual que el caso 1 | ✅ Sin fallas. `/move` responde 404 con esa comida porque no está pendiente, y el 404 de Next también sale en oscuro |
+| 5 | Diálogo "¿Sales sin guardar?" | `/settings/people` → "Agregar persona" → "Menú" en la barra lateral | El diálogo se ve sobre la pantalla atenuada y lleva la sombra de `DESIGN.md` §4 | ❌ → ✅ El fondo del diálogo usaba `foreground/20`, que en oscuro es tinta clara y **aclaraba** la pantalla. Se agregó el token `--overlay` (tinta al 20 % en claro, negro al 60 % en oscuro) y el diálogo ahora usa `shadow-float`, que antes no tenía. En claro el fondo sigue igual que antes |
+| 6 | Impresión | Revisar las hojas de estilo cargadas en `/week/list/print` | El bloque `.dark` solo se aplica en pantalla | ✅ La única regla `.dark` está dentro de `@media screen` |
+| 7 | Carrito | Abrir `/week/cart` | — | ⚠️ No se revisó: la cuenta de prueba no ha armado el carrito y la página redirige a la lista. Usa los mismos componentes y tokens que la lista |
+
+Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al leer la sesión) y una vez el servidor de desarrollo no tomó un cambio de archivo, por la carga de la máquina. Se reintentó y se reinició el servidor; no son problemas del tema oscuro.
