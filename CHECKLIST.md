@@ -76,3 +76,17 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | ENT-02 | Video (≤ 7 min, cámara visible) | ⬜ | | |
 | ENT-03 | Revisión final | ⬜ | | |
 | ENT-04 | Entrega en Canvas antes de las 22:00 | ⬜ | | |
+
+## PWA móvil (opcional)
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| PWA-01 | Habilitar la instalación de CeroSobra | ✅ | [PR #43](https://github.com/dvillas28/CeroSobra/pull/43), squash `ee53bdf` en `dev`. Lint, typecheck y build de Vercel aprobados. Daniel instaló y abrió la PWA en Android desde el Preview HTTPS. Prueba física en iPhone diferida por decisión del autor hasta tener equipo. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--instalación-de-cerosobra-en-el-celular-pwa-01) | 2026-12-01 |
+| PWA-02 | Guiar la instalación y revisar el uso desde el ícono | ⬜ | | |
+| PWA-03 | Validar el recorrido completo en iPhone y Android | ⬜ | | |
+
+## Mejora posterior al hito de PWA
+
+| ID | Tarea | Estado | Evidencia | Fecha |
+|---|---|---|---|---|
+| PWA-04 | Recordatorios de CeroSobra | ⬜ | | |
