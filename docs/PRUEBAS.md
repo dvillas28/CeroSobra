@@ -349,3 +349,18 @@ Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al le
 | 1 | `color-scheme` al imprimir | Con "Oscuro" elegido, revisar el estilo de `<html>` | `next-themes` ya no escribe `color-scheme` en línea (`enableColorScheme={false}`); lo define `globals.css`, que vuelve a `light` fuera de pantalla | ✅ Sin estilo en línea; `color-scheme: dark` sale del CSS en pantalla. Antes el estilo en línea dejaba el esquema oscuro también al imprimir |
 | 2 | Variante `dark:` al imprimir | Buscar en el CSS del build las utilidades `dark:` | Quedan dentro de `@media screen`, como el bloque `.dark` | ✅ Por ejemplo `dark:has-data-checked:border-primary/20` está dentro de `@media screen` |
 | 3 | Opción elegida visible | Ver la opción marcada en el grupo "Tema" de la barra lateral | Además del fondo brote, un borde interior de 1 px en hierba (8,52:1 sobre la barra en oscuro; la prueba de tokens lo cubre en los dos temas) | ✅ |
+
+## 2026-11-30 · Instrucciones de instalación y ejecución local (APP-05)
+
+- **Qué se probó:** las instrucciones de la sección "Instalación y ejecución local" del `README.md` de la raíz, siguiéndolas en orden sobre un clon nuevo del repositorio (rama `docs/local-setup-instructions`) en una carpeta temporal, con Node 22.19. Se usaron los valores de `web/.env.local` del autor (rama `dev` de Neon), copiados sin mostrarlos.
+- **Lint, typecheck y build:** sin errores en el repositorio. En el clon, `npm run test` pasó las 191 pruebas.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Instalar desde cero | `git clone` → `cd web` → `npm install` | Se instalan las dependencias sin errores; el clon trae `.env.example` y no trae `.env.local` | ✅ 614 paquetes en 13 s; solo `.env.example` |
+| 2 | Variables de entorno | `cp .env.example .env.local` y completar los valores | Las 5 variables del `README.md` coinciden con las de `.env.example` y con las que lee el código (`DATABASE_URL`, `GEMINI_MODEL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`) | ✅ Coinciden. El `.env.local` del autor trae además `DATABASE_URL_UNPOOLED`, que agrega la integración de Neon y la app no usa |
+| 3 | Crear las tablas | `npm run db:migrate` | Drizzle lee `.env.local` y aplica las migraciones de `web/drizzle/` | ✅ "migrations applied successfully" (ya estaban aplicadas en esa rama, así que no hubo cambios) |
+| 4 | Pruebas sin servicios externos | `npm run test` | Pasan sin conectarse a la base ni a Gemini | ✅ 24 archivos y 191 pruebas |
+| 5 | Ejecutar y leer la base | `npm run dev` → abrir http://localhost:3000 en el navegador de vista previa con la sesión de la cuenta de prueba | La app abre en el puerto 3000 y muestra datos guardados en Neon | ✅ Se abrió `/week/menu` con el menú de Cami y Seba (lun 14 – dom 20 dic, 14 comidas) |
+| 6 | Crear cuenta en local | `POST /api/auth/sign-up/email` con un correo desechable (`readme-app05-…@example.com`) → abrir `/week` con la cookie recibida | Better Auth crea la cuenta y la sesión con `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`; sin hogar, `/week` lleva al primer uso | ✅ Cuenta creada sin verificar el correo; `/week` redirige a `/onboarding/people` ("Personas · CeroSobra"). La cuenta quedó en la rama `dev` de Neon. Se probó con la API porque los dos perfiles del navegador ya tenían una sesión abierta |
+| 7 | Sin Gemini | Revisar `web/lib/ai/menu-generate.ts` y `web/lib/menu-build.ts` | Sin `GEMINI_MODEL` o sin clave la app abre y marca el menú como no disponible, como dice el `README.md` | ✅ `AiUnavailableError` deja las comidas con `buildError = unavailable` y la pantalla lo avisa; no se probó apagando la variable |
