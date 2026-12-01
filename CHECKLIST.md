@@ -82,7 +82,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
 | PWA-01 | Habilitar la instalación de CeroSobra | ✅ | [PR #43](https://github.com/dvillas28/CeroSobra/pull/43), squash `ee53bdf` en `dev`. Lint, typecheck y build de Vercel aprobados. Daniel instaló y abrió la PWA en Android desde el Preview HTTPS. Prueba física en iPhone diferida por decisión del autor hasta tener equipo. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--instalación-de-cerosobra-en-el-celular-pwa-01) | 2026-12-01 |
-| PWA-02 | Guiar la instalación y revisar el uso desde el ícono | 🟡 | Guía de iPhone y Android en el menú y en Ajustes. Descarte, regreso desde Jumbo y reapertura con sesión vigente probados en Chromium. Pendientes el build completo y la reapertura desde el ícono. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02) | |
+| PWA-02 | Guiar la instalación y revisar el uso desde el ícono | 🟡 | [PR #45](https://github.com/dvillas28/CeroSobra/pull/45). Build de Vercel aprobado. Daniel confirmó desde el ícono que se conservan la sesión y el progreso al volver de Jumbo. Pendiente integrar a `dev`. [Registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02) | |
 | PWA-03 | Validar el recorrido completo en iPhone y Android | ⬜ | | |
 
 ## Mejora posterior al hito de PWA

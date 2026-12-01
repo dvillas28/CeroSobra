@@ -19,6 +19,6 @@
 
 - [x] Probar antes del primer menú, menú listo, ancho móvil, escritorio, modo independiente simulado, descarte tras recargar y acceso desde Ajustes. Comprobar pasos de iPhone y Android, evento de un solo uso y recuperación si el evento falla.
 - [x] Guardar un cambio de compra, abrir Jumbo como invitado y regresar a CeroSobra. Cerrar la pestaña, reabrir desde `/` y verificar sesión y progreso.
-- [ ] Repetir la reapertura desde el ícono de la app instalada en un teléfono disponible.
+- [x] Repetir la reapertura desde el ícono de la app instalada en un teléfono disponible.
 - [x] Ejecutar lint, tests y typecheck desde `web/`. Registrar pasos, expectativas y resultados en `docs/PRUEBAS.md`.
-- [ ] Verificar el build completo de producción.
+- [x] Verificar el build completo de producción en el Preview de Vercel.
