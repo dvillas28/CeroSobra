@@ -1,7 +1,6 @@
 "use server"
 
 import { eq } from "drizzle-orm"
-import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { AiUnavailableError, generateMenu } from "@/lib/ai/menu-generate"
@@ -19,7 +18,8 @@ import { leftoversAfterWeek, pantryLeftovers } from "@/lib/pantry"
 import { PEOPLE_MESSAGES } from "@/lib/people"
 import { recipeOptions } from "@/lib/recipe-options"
 import { MOVE_MESSAGES, StaleWeekError } from "@/lib/reschedule"
-import { requireOwner } from "@/lib/session"
+import { revalidateWeek } from "@/lib/revalidate"
+import { authorize, weekBase } from "@/lib/viewer"
 
 export type ChangeChoice = { recipeId: string } | { generate: true }
 
@@ -33,8 +33,11 @@ export async function changeDish(
   mealId: string,
   choice: ChangeChoice,
   from: ChangeFrom,
+  token?: string,
 ): Promise<{ error: string } | void> {
-  const { householdId } = await requireOwner()
+  const viewer = await authorize(token, "change_dish")
+  if ("error" in viewer) return viewer
+  const { householdId } = viewer
   const owned = await loadOwnedMeal(householdId, mealId)
   const now = new Date()
   if (!owned || owned.state.week.id !== weekId || owned.meal.state !== "planned" || isMealPast(owned.meal, now)) {
@@ -88,6 +91,6 @@ export async function changeDish(
     return { error: PEOPLE_MESSAGES.unexpected }
   }
 
-  revalidatePath("/week", "layout")
-  redirect(`${returnPath(from)}?changed=${meal.id}`)
+  revalidateWeek()
+  redirect(`${returnPath(from, weekBase(viewer))}?changed=${meal.id}`)
 }

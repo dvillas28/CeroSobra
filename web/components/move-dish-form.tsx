@@ -21,11 +21,16 @@ export function MoveDishForm({
   version,
   pendingId,
   options,
+  base = "/week",
+  token,
 }: {
   weekId: string
   version: number
   pendingId: string
   options: MoveOption[]
+  /** Mi semana of this viewer: /week or /h/{token}. */
+  base?: string
+  token?: string
 }) {
   const router = useRouter()
   const [choice, setChoice] = useState(options[0]?.id ?? NEXT_WEEK)
@@ -34,12 +39,12 @@ export function MoveDishForm({
 
   function submit() {
     if (choice === NEXT_WEEK) {
-      router.push("/week")
+      router.push(base)
       return
     }
     startTransition(async () => {
       try {
-        const result = await moveDish(weekId, version, pendingId, choice)
+        const result = await moveDish(weekId, version, pendingId, choice, token)
         if (result?.error) {
           setError(result.error)
           if (result.error === MOVE_MESSAGES.stale) router.refresh()
@@ -73,7 +78,7 @@ export function MoveDishForm({
         <Button className="w-full sm:w-fit" disabled={pending} onClick={submit}>
           Correr plato
         </Button>
-        <Button variant="outline" className="w-full sm:w-fit" onClick={() => router.push("/week")}>
+        <Button variant="outline" className="w-full sm:w-fit" onClick={() => router.push(base)}>
           Decidir después
         </Button>
       </div>

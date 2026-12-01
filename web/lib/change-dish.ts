@@ -7,6 +7,7 @@ export const CHANGE_MESSAGES = {
 /** Where "Cambiar plato" goes back to. */
 export type ChangeFrom = "week" | "menu"
 
-export function returnPath(from: ChangeFrom): "/week" | "/week/menu" {
-  return from === "menu" ? "/week/menu" : "/week"
+/** `base` is /week for the owner and /h/{token} for a shared link. */
+export function returnPath(from: ChangeFrom, base = "/week"): string {
+  return from === "menu" ? `${base}/menu` : base
 }

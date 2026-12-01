@@ -11,10 +11,12 @@ export function BuildCartButton({
   weekId,
   disabled,
   disabledReason,
+  token,
 }: {
   weekId: string
   disabled: boolean
   disabledReason?: string
+  token?: string
 }) {
   const [pending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
@@ -27,7 +29,7 @@ export function BuildCartButton({
         aria-describedby={message ? "build-cart-message" : undefined}
         onClick={() =>
           startTransition(async () => {
-            const result = await buildCart(weekId)
+            const result = await buildCart(weekId, token)
             setError(result?.error ?? null)
           })
         }

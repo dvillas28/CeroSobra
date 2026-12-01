@@ -9,14 +9,17 @@ import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 /**
- * DESIGN.md §6.9: Mi semana, Menú, Lista de compras and Ajustes del hogar.
+ * DESIGN.md §6.9: Mi semana, Menú, Lista de compras and Ajustes del hogar. Through a
+ * shared link (`base` /h/{token}) there is no Ajustes and no session to close.
  */
-const LINKS = [
-  { href: "/week", label: "Mi semana", short: "Mi semana", icon: House },
-  { href: "/week/menu", label: "Menú", short: "Menú", icon: CookingPot },
-  { href: "/week/list", label: "Lista de compras", short: "Lista", icon: ListChecks },
-  { href: "/settings", label: "Ajustes del hogar", short: "Ajustes", icon: SlidersHorizontal },
-]
+function navLinks(base: string, shared: boolean) {
+  return [
+    { href: base, label: "Mi semana", short: "Mi semana", icon: House },
+    { href: `${base}/menu`, label: "Menú", short: "Menú", icon: CookingPot },
+    { href: `${base}/list`, label: "Lista de compras", short: "Lista", icon: ListChecks },
+    ...(shared ? [] : [{ href: "/settings", label: "Ajustes del hogar", short: "Ajustes", icon: SlidersHorizontal }]),
+  ]
+}
 
 function SignOutButton({ className }: { className?: string }) {
   const router = useRouter()
@@ -37,18 +40,21 @@ function SignOutButton({ className }: { className?: string }) {
   )
 }
 
-export function AppNav() {
+export function AppNav({ base = "/week", shared = false }: { base?: string; shared?: boolean }) {
   const pathname = usePathname()
-  // "/week" is Mi semana only: its subpages belong to the other links.
+  const LINKS = navLinks(base, shared)
+  // The base is Mi semana only: its subpages belong to the other links.
   const isActive = (href: string) =>
-    pathname === href || (href !== "/week" && pathname.startsWith(`${href}/`)) || (href === "/week" && pathname.startsWith("/week/meals/"))
+    pathname === href ||
+    (href !== base && pathname.startsWith(`${href}/`)) ||
+    (href === base && pathname.startsWith(`${base}/meals/`))
 
   return (
     <>
       {/* Computer: sidebar */}
       <aside className="sticky top-0 hidden h-svh print:hidden w-60 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex">
         <div className="flex flex-col gap-8">
-          <Link href="/week" className="px-3 pt-2 font-display text-title text-sidebar-foreground">
+          <Link href={base} className="px-3 pt-2 font-display text-title text-sidebar-foreground">
             CeroSobra
           </Link>
           <nav aria-label="Principal">
@@ -73,15 +79,28 @@ export function AppNav() {
             </ul>
           </nav>
         </div>
-        <SignOutButton className="justify-start" />
+        {shared ? (
+          <p className="px-3 text-sm text-muted-foreground">Entraste con un enlace compartido</p>
+        ) : (
+          <SignOutButton className="justify-start" />
+        )}
       </aside>
 
       {/* Phone: top bar and bottom tabs */}
       <header className="sticky top-0 z-10 flex h-14 print:hidden items-center justify-between border-b border-border bg-background px-4 md:hidden">
-        <Link href="/week" className="font-display text-title">
+        <Link href={base} className="font-display text-title">
           CeroSobra
         </Link>
-        <SignOutButton />
+        {shared ? (
+          <p className="text-sm text-muted-foreground">
+            enlace compartido ·{" "}
+            <Link href="/" className="font-bold text-secondary-foreground underline underline-offset-4">
+              Salir
+            </Link>
+          </p>
+        ) : (
+          <SignOutButton />
+        )}
       </header>
       <nav
         aria-label="Principal"

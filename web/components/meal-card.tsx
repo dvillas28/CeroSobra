@@ -3,8 +3,7 @@ import { CircleAlert, Clock, Repeat } from "lucide-react"
 import Link from "next/link"
 
 import { Button, buttonVariants } from "@/components/ui/button"
-import { PendingTag } from "@/components/week-meal-row"
-import type { WeekMealView } from "@/lib/db/queries/week"
+import { type MealView, PendingTag } from "@/components/week-meal-row"
 import { MEAL_LABELS } from "@/lib/labels"
 import type { Meal } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -12,7 +11,7 @@ import { cn } from "@/lib/utils"
 const NOBODY: Record<Meal, string> = { lunch: "Nadie almuerza en casa", dinner: "Nadie cena en casa" }
 
 export type SlotView =
-  | { kind: "meal"; meal: WeekMealView; repeated: boolean; past: boolean }
+  | { kind: "meal"; meal: MealView; repeated: boolean; past: boolean }
   | { kind: "empty"; meal: Meal }
   | { kind: "past"; meal: Meal }
 
@@ -22,11 +21,13 @@ export function MealCard({
   today,
   heading,
   canChangeDish,
+  base = "/week",
 }: {
   slot: SlotView
   today: boolean
   heading?: string
   canChangeDish: boolean
+  base?: string
 }) {
   if (slot.kind !== "meal") {
     return (
@@ -108,7 +109,7 @@ export function MealCard({
       {!past && meal.state === "planned" && (eaters.length > 0 || meal.guests > 0) && (
         canChangeDish ? (
           <Link
-            href={`/week/meals/${meal.id}/change?from=menu`}
+            href={`${base}/meals/${meal.id}/change?from=menu`}
             className={buttonVariants({
               variant: "outline",
               size: "sm",
