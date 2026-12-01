@@ -1,0 +1,59 @@
+%% Modelo de datos v2 (2026-12-01): SPEC.md v2.1, después del focus group.
+%% Cambios respecto de la v1: invitados en COMIDA, categoria en PRODUCTO y estados de COMIDA según la app.
+erDiagram
+    CUENTA ||--|| HOGAR : "es dueña de"
+    HOGAR ||--|{ PERSONA : "tiene"
+    PERSONA ||--o| DATOS_CUERPO : "solo con consentimiento"
+    HOGAR ||--|{ FRANJA : "rutina: 14 comidas"
+    PERSONA }o--o{ FRANJA : "come en casa"
+    HOGAR ||--o{ SEMANA : "arma"
+    SEMANA ||--|{ COMIDA : "hasta 14"
+    COMIDA }o--|| PLATO : "sirve"
+    COMIDA }o--o{ PERSONA : "comen / comió afuera"
+    HOGAR ||--o{ PLATO : "recetario"
+    PLATO ||--|{ INGREDIENTE : "lleva"
+    INGREDIENTE }o--|| PRODUCTO : "del catálogo"
+    SEMANA ||--|{ ITEM_LISTA : "lista de compras"
+    ITEM_LISTA }o--|| PRODUCTO : "es"
+    ITEM_LISTA }o--|{ COMIDA : "destino"
+    SEMANA ||--o{ COMPRA : "enlaces generados"
+    HOGAR ||--o{ ENLACE_COMPARTIDO : "comparte"
+
+    PERSONA {
+        texto alias
+        lista restricciones
+        numero factor_porcion
+    }
+    FRANJA {
+        texto dia
+        texto almuerzo_o_cena
+        texto tiempo_disponible
+    }
+    COMIDA {
+        numero invitados "focus group"
+        texto estado "por cocinar, pendiente o corrida"
+    }
+    PLATO {
+        texto nombre
+        numero minutos
+    }
+    INGREDIENTE {
+        numero cantidad_base "por porción 1,0x"
+    }
+    PRODUCTO {
+        texto sku
+        texto categoria "focus group"
+        numero envase
+        lista etiquetas
+        bool perecible
+        fecha verificado
+    }
+    ITEM_LISTA {
+        numero envases
+        bool ya_lo_tengo
+        numero sobrante
+    }
+    ENLACE_COMPARTIDO {
+        lista permisos
+        fecha vence
+    }

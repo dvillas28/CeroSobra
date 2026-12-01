@@ -16,6 +16,7 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
 | Reporte del focus group y `SPEC.md` v2 (FG-04) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` | "Vamos con las tareas de Linear de hoy" y aprobación de la clasificación de observaciones y del diseño corto `docs/superpowers/specs/2026-11-28-fg-04-design.md` | [`docs/focus-group/reporte.md`](focus-group/reporte.md) y [`SPEC.md`](../SPEC.md) v2 | 2026-11-28 |
 | Nombre de la app (AGT-03) | Claude Code (Claude Opus 5.5) con la skill `brainstorming` y búsqueda web | "Me interesa primero cerrar el AGT-03. Veamos posibles nombres para la aplicación" (contexto: `AGENTS.md`, `SPEC.md`, `docs/MOODBOARD.md` y `docs/diseno/textos-interfaz.md`) | **CeroSobra**, aplicado en [`AGENTS.md`](../AGENTS.md), [`docs/diseno/textos-interfaz.md`](diseno/textos-interfaz.md) v3 y `web/app/` | 2026-11-29 |
 | Diseño y plan de construcción (DIS-08) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `writing-plans` y un subagente revisor | "Hola, quiero comenzar con la tarea DIS-08" y aprobación del diseño `docs/superpowers/specs/2026-11-29-build-plan-design.md` (contexto: `SPEC.md` v2, DIS-02, DIS-03, wireframes, `DESIGN.md`, textos de interfaz y el catálogo) | [diseño](superpowers/specs/2026-11-29-build-plan-design.md), [plan](superpowers/plans/2026-11-29-cerosobra-build.md) y [`SPEC.md`](../SPEC.md) v2.1 | 2026-11-29 |
+| Diagramas v2: flujo de pantallas y mapa de datos (ENT-01) | Claude Code (Claude Opus 5.5) con las skills `brainstorming` y `show-me` | "Esta bien, modificarias los archivos originales o lo harias sobre nuevos?" y aprobación de diagramas v2 en archivos nuevos, con los cambios del focus group marcados (contexto: `SPEC.md` v2.1, `docs/focus-group/reporte.md`, los diagramas v1 y `web/lib/db/schema.ts`) | [`flujo-dueno-v2`](diseno/flujo-pantallas/README.md), [`modelo-datos-v2` y `mapa-datos-v2`](diseno/organizacion/README.md) | 2026-12-01 |
 
 ## Detalle
 
@@ -179,3 +180,16 @@ Anexo del documento de diseño (enunciado, sección 1.1). No cuenta dentro de su
   4. Después de la revisión del subagente: lo que sobra de los envases pasa a la semana siguiente (cambio a `SPEC.md` v2.1) y el calendario con despliegue tras APP-03 y las tareas nuevas APP-07 y APP-08.
 - **Iteraciones:** el subagente revisor hizo 6 preguntas. La IA resolvió 4 con el `SPEC.md` (volver a generar el enlace sin comprar, "comí afuera" antes de comprar, revisar restricciones al correr un plato y quién crea las credenciales) y llevó 2 al autor. Al escribir el plan, la IA corrigió el tiempo de "sin apuro" (sin límite, como dicen los textos de interfaz) y agregó a la tabla de compras las comidas que cubre cada compra.
 - **Intervención del autor:** tomó las decisiones de arriba y aprobó el diseño y el plan. No hubo retoque a mano.
+
+### Diagramas v2 después del focus group (ENT-01)
+
+- **Herramienta:** Claude Code con el modelo Claude Opus 5.5 y las skills de terceros `brainstorming` y `show-me`.
+- **Prompts del autor:**
+  1. "Hola, según Linear, ENT-01 no esta bloqueada, comencemos con ella". La IA advirtió que los diagramas eran la v1, anterior al focus group, y que no mostraban los cambios que el documento cuenta.
+  2. "Que podriamos hacer con esto? quizas mencionar el PR y los commits donde se aplico se trabajo esto?" La IA propuso citar los PR en la tabla de cambios y además regenerar los diagramas con los cambios marcados, y el autor aceptó.
+  3. "Esta bien, modificarias los archivos originales o lo harias sobre nuevos?" Se acordó hacerlos en archivos nuevos para conservar lo que vio el focus group.
+- **Contexto que usó la IA:** `SPEC.md` v2.1, `docs/focus-group/reporte.md`, los diagramas v1, las rutas de `web/app/` y el esquema de la base (`web/lib/db/schema.ts`).
+- **Qué generó la IA:** el flujo v2 en tres etapas con los pasos del focus group en verde, el modelo de datos v2 (entidad-relación completo) y un mapa de datos compacto para el PDF.
+- **Iteraciones:** la IA revisó cada render como imagen. El flujo pasó por tres versiones: la primera, de izquierda a derecha, medía 3156 × 684 px y no se leía en una hoja A4. La segunda tenía filas con espacio vacío. La tercera ordena tres filas, una por etapa. El modelo entidad-relación no se leía a ningún ancho de la hoja (930 × 1959 px de arriba abajo, 2888 × 718 de izquierda a derecha), así que la IA agregó el mapa compacto (1387 × 527 px) y dejó el modelo completo como referencia. Al cotejar con el esquema, la IA corrigió los estados de una comida.
+- **Render:** el script `render_mermaid.py` de `show-me` falla con `mermaidx` 0.11 ("Backend 'quickjs' is not of the form '<kind>:<name>'"). Se corrió con `mermaidx` 0.10 (`uv run --with "mermaidx[rust]>=0.9,<0.11"`), sin modificar la skill.
+- **Intervención del autor:** decidió hacer la v2, en archivos nuevos y con los PR citados. No hubo retoque a mano.
