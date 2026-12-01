@@ -53,7 +53,7 @@ export function LandingPage() {
           Ejemplo: el menú del martes, la pechuga de pollo que se compra para el almuerzo del martes y la
           cena del jueves, y 15 productos listos para tu carrito en Jumbo.
         </p>
-        <div aria-hidden className="flex flex-col px-2 py-3">
+        <div aria-hidden className="flex flex-col px-2 py-4 md:px-6 md:py-6">
           <PaperCutout tilt="left" align="start" className="w-[78%] max-w-80">
             <p className="text-dish">Martes</p>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -94,8 +94,8 @@ export function LandingPage() {
         </ol>
       </section>
 
-      <section className={cn(SECTION, "grid items-center gap-8 md:grid-cols-2")}>
-        <div aria-hidden className="order-last flex px-3 py-3 md:order-first">
+      <section className={cn(SECTION, "grid items-center gap-8 overflow-x-clip md:grid-cols-2")}>
+        <div aria-hidden className="order-last flex px-3 py-4 md:order-first md:px-6 md:py-6">
           <PaperCutout tilt="slight" className="w-[88%] max-w-96">
             <p className="text-sm text-muted-foreground">Miércoles · Almuerzo</p>
             <p className="mt-1 flex items-start gap-2">

@@ -31,7 +31,7 @@ export function PaperCutout({
         className
       )}
     >
-      <span className="absolute -top-[7px] left-1/2 h-3.5 w-11 -translate-x-1/2 rounded-[2px] bg-ingrediente-soft" />
+      <span className="absolute -top-[7px] left-1/2 h-3.5 w-11 -translate-x-1/2 rounded-xs bg-ingrediente-soft" />
       {children}
     </div>
   )
