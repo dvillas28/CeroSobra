@@ -1,0 +1,38 @@
+%% Flujo de quien tiene la cuenta, v2 (2026-12-01): SPEC.md v2.1, después del focus group.
+%% Tres etapas en filas para que quepa a lo ancho de una hoja A4.
+%% La leyenda va en el texto del documento. Ajustes del hogar y los enlaces compartidos están en la v1 y en flujo-enlace-compartido.
+%% Los nodos con la clase "focus" cambiaron por lo que se aprendió en el focus group.
+flowchart TB
+    subgraph S1["1 · Primera vez"]
+        direction LR
+        A["Portada"] --> B["Crear cuenta"] --> C["Personas del hogar<br/>alias · restricciones<br/>porción"] --> D["Rutina semanal<br/>quién come en casa<br/>tiempo por comida"]
+    end
+
+    subgraph S2["2 · Cada semana: del menú al carrito"]
+        direction LR
+        E["Armar semana<br/>fecha de cada día<br/>invitados por comida"] --> F["IA propone<br/>el código valida"]
+        E -.-> R["Repetir el menú<br/>de la semana pasada"]
+        F --> G["Menú semanal<br/>cambiar plato:<br/>recetario o IA"]
+        R --> G
+        G --> L["Lista de compras<br/>por tipo de producto<br/>destino · ya lo tengo"]
+        L --> P["Imprimir lista"]
+        L --> J["Carrito listo<br/>aviso · fichas<br/>como plan B"]
+        J --> K[("jumbo.cl<br/>?sku=…&qty=…")]
+    end
+
+    subgraph S3["3 · Durante la semana"]
+        direction LR
+        H["Mi semana<br/>qué toca hoy"] -->|Comí afuera| M["¿Quiénes comieron<br/>afuera?"]
+        M -->|todos| N["Plato pendiente<br/>correr a otra comida"]
+        M -->|algunos| H2["Se cocina igual"]
+        N --> W["Armar semana siguiente<br/>pendientes primero"]
+    end
+
+    S1 --> S2
+    S2 --> S3
+
+    style S1 fill:#FFFDF8,stroke:#DCD5C6
+    style S2 fill:#FFFDF8,stroke:#DCD5C6
+    style S3 fill:#FFFDF8,stroke:#DCD5C6
+    classDef focus fill:#E4EFE7,stroke:#3E7C59,stroke-width:2px,color:#1F2A24
+    class E,R,L,P focus

@@ -1,0 +1,19 @@
+%% Mapa de datos v2 (2026-12-01): versión compacta de modelo-datos-v2.mmd para el documento de diseño (ENT-01).
+%% Las cardinalidades y los atributos completos están en modelo-datos-v2.mmd.
+%% Los nodos con la clase "focus" cambiaron por lo que se aprendió en el focus group.
+flowchart LR
+    HO["Cuenta y hogar"]
+    HO -->|tiene| PE["Persona<br/>alias · restricciones<br/>factor de porción"]
+    PE -.->|solo con consentimiento| DC["Datos del cuerpo"]
+    HO -->|rutina| RU["Franja · 14 por semana<br/>quién come en casa<br/>tiempo para cocinar"]
+    HO -->|comparte| EN["Enlace compartido<br/>permisos · vence"]
+    HO -->|arma| SE["Semana<br/>fecha de inicio"]
+    SE -->|hasta 14| CO["Comida<br/>fecha · quiénes comen<br/>invitados · estado"]
+    SE -->|enlaces generados| CM["Compra<br/>lo enviado a Jumbo"]
+    CO -->|sirve| PL["Plato del recetario<br/>nombre · minutos<br/>ingredientes por porción"]
+    CO -->|es destino de| IL["Producto de la lista<br/>envases · ya lo tengo<br/>sobrante"]
+    PL -->|usa| PR[("Producto del catálogo<br/>SKU verificado · envase<br/>categoría · perecible")]
+    IL -->|es| PR
+
+    classDef focus fill:#E4EFE7,stroke:#3E7C59,stroke-width:2px,color:#1F2A24
+    class CO,PR focus
