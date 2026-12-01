@@ -22,15 +22,21 @@ export async function savePeople(
   if (invalid) return { error: invalid }
 
   const existing = await db
-    .select({ id: person.id })
+    .select({ id: person.id, factor: person.portionFactor, source: person.factorSource })
     .from(person)
     .where(eq(person.householdId, householdId))
+  const stored = new Map(existing.map((p) => [p.id, p]))
   const existingIds = new Set(existing.map((p) => p.id))
   const keptIds = new Set(people.flatMap((p) => (p.id && existingIds.has(p.id) ? [p.id] : [])))
   const removedIds = [...existingIds].filter((id) => !keptIds.has(id))
 
   const queries = people.map((p, position) => {
-    const { factor, source } = resolveFactor(p)
+    // A body-data portion is kept as stored: the client only says to keep it.
+    const kept = p.id ? stored.get(p.id) : undefined
+    const { factor, source } =
+      p.manualFactor === undefined && p.bodyFactor !== undefined && kept?.source === "body"
+        ? { factor: kept.factor, source: "body" as const }
+        : resolveFactor({ ...p, bodyFactor: undefined })
     const values = {
       alias: p.alias.trim(),
       ageBand: p.ageBand,

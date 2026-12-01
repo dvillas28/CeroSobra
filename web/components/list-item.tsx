@@ -15,11 +15,14 @@ export function ListItem({
   item,
   weekId,
   canMarkHave,
+  token,
   pending = false,
 }: {
   item: Item
   weekId: string
   canMarkHave: boolean
+  /** The shared link, when the list is seen through one. */
+  token?: string
   pending?: boolean
 }) {
   const [checked, setChecked] = useOptimistic(item.alreadyHave)
@@ -32,7 +35,7 @@ export function ListItem({
   function toggle(value: boolean) {
     startTransition(async () => {
       setChecked(value)
-      const result = await toggleAlreadyHave(weekId, item.code, value)
+      const result = await toggleAlreadyHave(weekId, item.code, value, token)
       setError(result?.error ?? null)
     })
   }

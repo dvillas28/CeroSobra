@@ -10,10 +10,19 @@ import { FieldDescription, FieldError, FieldLegend, FieldSet } from "@/component
 import { Label } from "@/components/ui/label"
 import { validateAteOut } from "@/lib/ate-out"
 import { PEOPLE_MESSAGES } from "@/lib/people"
-import type { Attendee } from "@/lib/types"
+import type { SharedAttendee } from "@/lib/shared-view"
 
 /** Wireframe 7: who ate out, with the current marks already checked. */
-export function AteOutForm({ mealId, attendees }: { mealId: string; attendees: Attendee[] }) {
+export function AteOutForm({
+  mealId,
+  attendees,
+  token,
+}: {
+  mealId: string
+  /** Only alias, id and the mark reach the browser (rule 8). */
+  attendees: SharedAttendee[]
+  token?: string
+}) {
   const [selected, setSelected] = useState(() => new Set(attendees.filter((a) => a.ateOut).map((a) => a.personId)))
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
@@ -35,7 +44,7 @@ export function AteOutForm({ mealId, attendees }: { mealId: string; attendees: A
     }
     startTransition(async () => {
       try {
-        const result = await markAteOut(mealId, personIds)
+        const result = await markAteOut(mealId, personIds, token)
         if (result?.error) setError(result.error)
       } catch (e) {
         if (e && typeof e === "object" && "digest" in e) throw e

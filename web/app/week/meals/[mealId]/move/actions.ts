@@ -1,7 +1,6 @@
 "use server"
 
 import { eq } from "drizzle-orm"
-import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { db } from "@/lib/db"
@@ -10,21 +9,25 @@ import { claimWeekVersion } from "@/lib/db/queries/week-version"
 import { weekMeal } from "@/lib/db/schema"
 import { PEOPLE_MESSAGES } from "@/lib/people"
 import { MOVE_MESSAGES, StaleWeekError, applyMove, moveOptions } from "@/lib/reschedule"
-import { requireOwner } from "@/lib/session"
+import { revalidateWeek } from "@/lib/revalidate"
+import { authorize, weekBase } from "@/lib/viewer"
 
 /**
  * "Correr plato": moves a pending dish to a later meal, with the cascade. A dish with
  * no room left stays pending in the original meal, so it goes to next week first.
+ * It continues "Comí afuera", so a link needs that permission.
  */
 export async function moveDish(
   weekId: string,
   version: number,
   pendingId: string,
   targetId: string,
+  token?: string,
 ): Promise<{ error: string } | void> {
+  const viewer = await authorize(token, "mark_ate_out")
+  if ("error" in viewer) return viewer
   if (!targetId) return { error: MOVE_MESSAGES.noTarget }
-  const { householdId } = await requireOwner()
-  const owned = await loadOwnedMeal(householdId, pendingId)
+  const owned = await loadOwnedMeal(viewer.householdId, pendingId)
   if (!owned || owned.state.week.id !== weekId || owned.meal.state !== "pending") {
     return { error: PEOPLE_MESSAGES.unexpected }
   }
@@ -55,6 +58,6 @@ export async function moveDish(
     return { error: PEOPLE_MESSAGES.unexpected }
   }
 
-  revalidatePath("/week", "layout")
-  redirect(`/week?moved=${targetId}`)
+  revalidateWeek()
+  redirect(`${weekBase(viewer)}?moved=${targetId}`)
 }

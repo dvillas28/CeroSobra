@@ -37,6 +37,7 @@ function toInput(draft: PersonDraft): PersonInput {
     restrictions: draft.restrictions,
     excludedCodes: draft.excludedCodes,
     manualFactor: text ? (parseDecimal(text) ?? Number.NaN) : undefined,
+    bodyFactor: draft.bodyFactor,
   }
 }
 
@@ -121,6 +122,7 @@ export function PeopleEditor({
                 errors={errorInCard && error.field ? { [error.field]: error.message } : {}}
                 onChange={(next) => setDrafts(drafts.map((d) => (d.key === next.key ? next : d)))}
                 onRemove={() => removePerson(draft.key)}
+                bodyDataHref={place === "settings" && draft.id ? `/settings/people/${draft.id}` : undefined}
               />
             </li>
           ) : (

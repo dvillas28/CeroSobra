@@ -6,9 +6,28 @@ import { buttonVariants } from "@/components/ui/button"
 import { formatDay } from "@/lib/dates"
 import type { WeekMealView } from "@/lib/db/queries/week"
 import { COOK_TIME_LABELS, MEAL_LABELS } from "@/lib/labels"
+import type { SharedMeal } from "@/lib/shared-view"
 import { cn } from "@/lib/utils"
 
 const MEAL_TITLES = { lunch: "Almuerzo", dinner: "Cena" } as const
+
+/** A meal as the week screens show it: who eats carries only alias, id and the mark. */
+export type MealView = SharedMeal<WeekMealView>
+
+/** Where the meal's links go and which of its actions the viewer has. */
+export type MealAccess = {
+  base: string
+  canMarkAteOut: boolean
+  canChangeDish: boolean
+  canEditGuests: boolean
+}
+
+export const OWNER_ACCESS: MealAccess = {
+  base: "/week",
+  canMarkAteOut: true,
+  canChangeDish: true,
+  canEditGuests: true,
+}
 
 export function PendingTag() {
   return (
@@ -29,7 +48,7 @@ export function SameDishTag() {
 }
 
 /** Who eats, cook time and minutes: "Cami, Seba · normal · 45 min". */
-export function mealDetails(meal: WeekMealView): string {
+export function mealDetails(meal: MealView): string {
   const eaters = meal.attendees.filter((a) => !a.ateOut).map((a) => a.alias)
   const parts = [
     eaters.join(", ") || null,
@@ -67,9 +86,11 @@ export function WeekDayGroup({
 export function WeekMealRow({
   meal,
   repeated,
+  access = OWNER_ACCESS,
 }: {
-  meal: WeekMealView
+  meal: MealView
   repeated: boolean
+  access?: MealAccess
 }) {
   const label = `${formatDay(meal.date)}, ${MEAL_LABELS[meal.meal]}`
   const pending = meal.state === "pending"
@@ -115,17 +136,19 @@ export function WeekMealRow({
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {pending ? (
-          <Link
-            href={`/week/meals/${meal.id}/move`}
-            className={buttonVariants({ variant: "link", className: "px-0" })}
-          >
-            Correr plato
-          </Link>
+          access.canMarkAteOut && (
+            <Link
+              href={`${access.base}/meals/${meal.id}/move`}
+              className={buttonVariants({ variant: "link", className: "px-0" })}
+            >
+              Correr plato
+            </Link>
+          )
         ) : (
           <>
-            {eaters > 0 && (
+            {eaters > 0 && access.canMarkAteOut && (
               <Link
-                href={`/week/meals/${meal.id}/ate-out`}
+                href={`${access.base}/meals/${meal.id}/ate-out`}
                 className={buttonVariants({
                   variant: "link",
                   className: "px-0",
@@ -134,9 +157,9 @@ export function WeekMealRow({
                 Comí afuera
               </Link>
             )}
-            {!nobody && (
+            {!nobody && access.canChangeDish && (
               <Link
-                href={`/week/meals/${meal.id}/change`}
+                href={`${access.base}/meals/${meal.id}/change`}
                 className={buttonVariants({
                   variant: "link",
                   className: "px-0",
@@ -147,7 +170,7 @@ export function WeekMealRow({
             )}
           </>
         )}
-        {!pending && (
+        {!pending && access.canEditGuests && (
           <GuestsStepper mealId={meal.id} guests={meal.guests} label={label} />
         )}
       </div>

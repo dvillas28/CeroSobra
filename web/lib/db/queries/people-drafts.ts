@@ -23,5 +23,6 @@ export async function loadPeopleDrafts(householdId: string): Promise<PersonDraft
     excludedCodes: p.excludedCodes,
     // A hand-set portion comes back as typed text ("1,3").
     manualText: p.factorSource === "manual" ? formatFactor(p.portionFactor).replace("×", "") : "",
+    ...(p.factorSource === "body" ? { bodyFactor: p.portionFactor } : {}),
   }))
 }

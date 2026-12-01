@@ -34,7 +34,7 @@
 | Lista | Lista de compras | Lista |
 | Ajustes | Ajustes del hogar | Ajustes |
 | Cuenta | Mi cuenta | (ícono de persona) |
-| Tema (agregado en APP-06) | Tema: Sistema · Claro · Oscuro (íconos con su nombre) | Cambiar tema (menú con Sistema, Claro y Oscuro) |
+| Tema (agregado en APP-06) | Sistema · Claro · Oscuro (íconos con su nombre; el grupo se llama "Tema" solo para lectores de pantalla) | Cambiar tema (menú con Sistema, Claro y Oscuro) |
 | Vista compartida | Entraste con un enlace compartido | enlace compartido · Salir |
 | Pasos del armado | 1 Menú —— 2 Lista de compras —— 3 Carrito en Jumbo | igual |
 
@@ -115,8 +115,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | En casa | Sobra de envases: arroz ~350 g, lentejas ~450 g, huevos ~4. La próxima semana el menú intentará usarlos. |
 | Etiquetas | pendiente · mismo plato |
 | Botones y enlaces | **Comí afuera** · **Cambiar plato** · **Armar semana siguiente** · Ver lista de compras · Ver lo que enviaste a Jumbo · Administrar enlaces |
-| Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
-| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
+| Vista compartida | Entraste con un enlace compartido. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
+| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. |
 | Próxima comida (si hoy ya no queda ninguna, agregado en APP-07) | Próxima comida · jueves 3 · almuerzo |
 | Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente y sus ingredientes ya están en casa. Córrelo a otra comida o pasará primero a la semana siguiente. · **Correr plato** |
 | Quien comió afuera (APP-07) | Comió afuera: Seba |
@@ -176,7 +176,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Botón | **Armar carrito en Jumbo** |
 | Enlace secundario | Imprimir lista |
 | Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
-| Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
+| Permiso no habilitado | "Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. (APP-08: sigue el patrón general de la sección 9) |
 | Lista vacía | Todavía no hay nada que comprar: ninguna de las comidas que quedan tiene plato. · **Ir al menú** |
 | Vista para imprimir | Lista de compras · semana del lun 30 nov · Básicos que te faltan · **Imprimir lista** · Volver a la lista |
 
@@ -246,6 +246,12 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Lista de enlaces | Tus enlaces · activo · vencido · revocado · vence el mar 1 dic · Puede: comí afuera, ya lo tengo |
 | Botones | **Crear enlace** · **Copiar enlace** · **Revocar enlace** · Ver como lo ve la casa |
 | Confirmaciones | Creaste el enlace. Cópialo y compártelo con tu casa. · Revocaste el enlace: quien lo abra verá que ya no está activo |
+| Pantalla (APP-08) | Título: Enlaces compartidos · **Volver a Ajustes del hogar** · En Ajustes del hogar, sección "Enlaces compartidos" con la misma ayuda y **Administrar enlaces** |
+| Estados de un enlace (APP-08) | activo: …/h/k7f2x9qa · vence el mar 1 dic · vencido: venció el dom 22 nov · revocado: revocado el lun 30 nov |
+| Sin permisos marcados (APP-08) | Puede: solo ver el menú y la lista |
+| Sin enlaces (APP-08) | Todavía no creas enlaces. Crea uno para que el resto de la casa vea la semana. |
+| Confirmación al copiar | Copiaste el enlace. Compártelo con tu casa. |
+| Confirmar revocar (APP-08) | ¿Revocas el enlace de Seba y Flo? · Quien lo abra verá que ya no está activo. No se puede deshacer: si lo necesitas de nuevo, crea otro enlace. · **Mantener enlace** · **Revocar enlace** |
 
 ### 9. Vista por enlace compartido y enlace vencido
 
@@ -254,6 +260,28 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Al entrar | Estás viendo la semana como el resto de la casa |
 | Enlace vencido · Título | Este enlace ya no está activo |
 | Texto | Venció o lo revocó quien te lo compartió. Pídele un enlace nuevo para ver el menú de la semana. |
+| Aviso de arriba según los permisos (APP-08) | Entraste con un enlace compartido. Puedes ver el menú y la lista[, y marcar "Comí afuera" y "Ya lo tengo"][, cambiar platos][ y armar el carrito en Jumbo]. Las partes entre corchetes aparecen solo con ese permiso. |
+| Permisos no habilitados (APP-08) | Patrón: "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. Con uno solo: "…" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. Se usa también como respuesta si alguien llama a una acción no habilitada. No nombra a nadie: la app no sabe cuál de las personas del hogar es la dueña de la cuenta. |
+| Hogar sin semana armada (APP-08) | Todavía no hay una semana armada · Cuando quien te compartió el enlace la arme, aquí verás el menú y la lista. |
+
+### 10. Porción con datos del cuerpo (agregado en APP-08)
+
+Se abre desde "Calcular la porción con sus datos (opcional)" en la ficha de una persona guardada, en Ajustes del hogar › Personas.
+
+| Elemento | Texto |
+|---|---|
+| Título | Porción de Flo con sus datos |
+| Ayuda | Hoy su porción es pequeña (0,6×). Con peso, altura, edad, sexo y actividad física la calculamos más ajustada. |
+| Campos | Peso (kg) · Altura (cm) · Edad · Sexo: Mujer, Hombre · Actividad física: Sedentaria, Ligera, Moderada, Alta |
+| Resultado | Según sus datos, su porción es grande (1,3×). Puedes ajustarla a mano. · ayuda del ajuste: Déjalo vacío para usar la porción según sus datos. |
+| Ficha de la persona | Su porción es grande (1,3×) según sus datos. Puedes ajustarla a mano. |
+| Botones | **Calcular porción** · **Guardar porción** · **Borrar sus datos del cuerpo** · Volver a las personas |
+| Confirmación al guardar | Guardaste la porción de Flo: grande (1,3×). |
+| Datos guardados | Guardaste los datos del cuerpo de Flo con tu consentimiento. Si los borras, su porción se mantiene. |
+| Confirmar borrar | ¿Borras los datos del cuerpo de Flo? · Su porción queda en 0,6×. No se puede deshacer. · **Mantener datos** · **Borrar sus datos del cuerpo** |
+| Ajustes del hogar · Datos del cuerpo (solo con consentimiento) | Diste tu consentimiento para guardar los datos del cuerpo de tu hogar. Si lo retiras, los borramos todos y las porciones quedan como estaban. · **Retirar consentimiento** |
+| Confirmar retirar | ¿Retiras el consentimiento? · Borramos los datos del cuerpo de todas las personas de tu hogar. Las porciones quedan como estaban. No se puede deshacer. · **Mantener consentimiento** · **Retirar consentimiento** |
+| Confirmación al retirar | Retiraste el consentimiento: borramos los datos del cuerpo de tu hogar. Las porciones quedan como estaban. |
 
 ## Mensajes de error y estados sin pantalla
 
@@ -311,7 +339,7 @@ Salen del [reporte del focus group](../focus-group/reporte.md). No se aplican al
 Al revisar los wireframes contra estas reglas, se cambió lo siguiente en `wireframes/index.html` y en la versión publicada:
 
 1. **"Quitar" → "Quitar persona"**, para que el botón diga qué quita.
-2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a Cami".
+2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a quien te compartió el enlace".
 3. **La ayuda de la rutina en celular** ahora incluye "sin apuro", igual que en computador.
 4. **El paso 1 del primer uso valida el alias.** Si un alias queda vacío, aparece "Escribe un alias para cada persona para continuar" y no avanza.
 5. **"Copiar enlace" muestra una confirmación** ("Copiaste el enlace del carrito." / "Copiaste el enlace. Compártelo con tu casa.").

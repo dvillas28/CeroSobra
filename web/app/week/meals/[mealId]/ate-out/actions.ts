@@ -1,7 +1,6 @@
 "use server"
 
 import { and, eq, sql } from "drizzle-orm"
-import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { applyAteOut, validateAteOut } from "@/lib/ate-out"
@@ -10,18 +9,24 @@ import { loadPurchases } from "@/lib/db/queries/purchases"
 import { loadOwnedMeal } from "@/lib/db/queries/week"
 import { week, weekMeal, weekMealAttendee } from "@/lib/db/schema"
 import { PEOPLE_MESSAGES } from "@/lib/people"
-import { requireOwner } from "@/lib/session"
+import { revalidateWeek } from "@/lib/revalidate"
+import { authorize, weekBase } from "@/lib/viewer"
 
 /**
  * "Marcar comí afuera". `personIds` is everyone who ate out. If the dish becomes
  * pending it opens "¿A qué comida lo corres?"; otherwise it goes back to Mi semana.
  */
-export async function markAteOut(mealId: string, personIds: string[]): Promise<{ error: string } | void> {
+export async function markAteOut(
+  mealId: string,
+  personIds: string[],
+  token?: string,
+): Promise<{ error: string } | void> {
+  const viewer = await authorize(token, "mark_ate_out")
+  if ("error" in viewer) return viewer
   const invalid = validateAteOut(personIds)
   if (invalid) return { error: invalid }
 
-  const { householdId } = await requireOwner()
-  const owned = await loadOwnedMeal(householdId, mealId)
+  const owned = await loadOwnedMeal(viewer.householdId, mealId)
   if (!owned || !owned.meal.dish || owned.meal.state === "moved") return { error: PEOPLE_MESSAGES.unexpected }
   const { meal, state } = owned
 
@@ -57,6 +62,7 @@ export async function markAteOut(mealId: string, personIds: string[]): Promise<{
     return { error: PEOPLE_MESSAGES.unexpected }
   }
 
-  revalidatePath("/week", "layout")
-  redirect(result.state === "pending" ? `/week/meals/${meal.id}/move` : `/week?ateOut=${meal.id}`)
+  revalidateWeek()
+  const base = weekBase(viewer)
+  redirect(result.state === "pending" ? `${base}/meals/${meal.id}/move` : `${base}?ateOut=${meal.id}`)
 }

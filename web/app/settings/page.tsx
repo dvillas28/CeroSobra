@@ -1,10 +1,12 @@
-import { CalendarDays, Repeat, Users } from "lucide-react"
+import { CalendarDays, Link2, Lock, Repeat, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { withdrawConsent } from "@/app/settings/people/[personId]/actions"
+import { ConfirmButton } from "@/components/confirm-button"
 import { MaxRepeatsForm } from "@/components/max-repeats-form"
 import { buttonVariants } from "@/components/ui/button"
-import { loadMaxRepeats, loadPeople } from "@/lib/db/queries/household"
+import { loadBodyDataConsent, loadMaxRepeats, loadPeople } from "@/lib/db/queries/household"
 import { formatFactor } from "@/lib/portion"
 import { requireOwner } from "@/lib/session"
 
@@ -14,6 +16,7 @@ const SAVED: Record<string, string> = {
   people: "Guardaste las personas de tu casa.",
   routine: "Guardaste la rutina. Se usa al armar la semana siguiente.",
   repeats: "Guardaste el máximo de repeticiones.",
+  consent: "Retiraste el consentimiento: borramos los datos del cuerpo de tu hogar. Las porciones quedan como estaban.",
 }
 
 function Section({ icon: Icon, title, children }: { icon: typeof Users; title: string; children: React.ReactNode }) {
@@ -31,7 +34,11 @@ function Section({ icon: Icon, title, children }: { icon: typeof Users; title: s
 export default async function Page(props: PageProps<"/settings">) {
   const { saved } = await props.searchParams
   const { householdId } = await requireOwner()
-  const [people, maxRepeats] = await Promise.all([loadPeople(householdId), loadMaxRepeats(householdId)])
+  const [people, maxRepeats, consentAt] = await Promise.all([
+    loadPeople(householdId),
+    loadMaxRepeats(householdId),
+    loadBodyDataConsent(householdId),
+  ])
   const confirmation = typeof saved === "string" ? SAVED[saved] : undefined
 
   return (
@@ -70,6 +77,31 @@ export default async function Page(props: PageProps<"/settings">) {
       <Section icon={Repeat} title="Mismo plato">
         <MaxRepeatsForm initial={maxRepeats} />
       </Section>
+
+      <Section icon={Link2} title="Enlaces compartidos">
+        <p className="text-base text-muted-foreground">
+          Comparte la semana con el resto de la casa sin que creen una cuenta. Tú eliges qué puede hacer cada enlace.
+        </p>
+        <Link href="/settings/links" className={buttonVariants({ variant: "outline", className: "w-full sm:w-fit" })}>
+          Administrar enlaces
+        </Link>
+      </Section>
+
+      {consentAt && (
+        <Section icon={Lock} title="Datos del cuerpo">
+          <p className="text-base text-muted-foreground">
+            Diste tu consentimiento para guardar los datos del cuerpo de tu hogar. Si lo retiras, los borramos todos
+            y las porciones quedan como estaban.
+          </p>
+          <ConfirmButton
+            label="Retirar consentimiento"
+            title="¿Retiras el consentimiento?"
+            description="Borramos los datos del cuerpo de todas las personas de tu hogar. Las porciones quedan como estaban. No se puede deshacer."
+            keepLabel="Mantener consentimiento"
+            action={withdrawConsent}
+          />
+        </Section>
+      )}
     </main>
   )
 }

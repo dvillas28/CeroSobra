@@ -28,6 +28,7 @@ export function ChangeDishOptions({
   maxRepeats,
   options,
   recipeCount,
+  token,
 }: {
   weekId: string
   version: number
@@ -36,6 +37,7 @@ export function ChangeDishOptions({
   maxRepeats: number
   options: OptionView[]
   recipeCount: number
+  token?: string
 }) {
   const router = useRouter()
   const [busy, setBusy] = useState<string | null>(null)
@@ -47,7 +49,7 @@ export function ChangeDishOptions({
     setBusy(key)
     startTransition(async () => {
       try {
-        const result = await changeDish(weekId, version, mealId, choice, from)
+        const result = await changeDish(weekId, version, mealId, choice, from, token)
         if (result?.error) {
           setError(result.error)
           if (result.error === MOVE_MESSAGES.stale) router.refresh()

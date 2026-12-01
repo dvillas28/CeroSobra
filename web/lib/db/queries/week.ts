@@ -154,3 +154,12 @@ export async function loadOwnedMeal(
   const meal = state.meals.find((m) => m.id === mealId)
   return meal ? { state, meal } : null
 }
+
+/** True if the week is the household's active week. */
+export async function isActiveWeekOf(householdId: string, weekId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ id: week.id })
+    .from(week)
+    .where(and(eq(week.id, weekId), eq(week.householdId, householdId), eq(week.status, "active")))
+  return Boolean(row)
+}

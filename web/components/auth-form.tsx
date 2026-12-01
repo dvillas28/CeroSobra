@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+import { BrandMark } from "@/components/brand-mark"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -65,7 +66,8 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-[440px] flex-col justify-center gap-8 px-4 py-12">
-      <Link href="/" className="font-display text-title text-foreground">
+      <Link href="/" className="flex w-fit items-center gap-2.5 font-display text-title text-foreground">
+        <BrandMark />
         CeroSobra
       </Link>
 

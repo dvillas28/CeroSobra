@@ -207,6 +207,8 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 
 El ícono de la pestaña adapta la etiqueta de destino (6.4). Usa `UtensilsCrossed` en hierba oscura (`--destino`) sobre un cuadrado de esquinas redondeadas en brote (`--destino-soft`). El trazo se ajusta para que se lea a 16 px. El SVG independiente incorpora los valores de esos tokens porque el navegador lo carga fuera de la página.
 
+El mismo ícono acompaña al nombre "CeroSobra" (componente `BrandMark`, agregado en APP-08): un cuadrado de 28 px con `--radius-md` en `destino-soft` y `UtensilsCrossed` de 18 px en `destino`, a 10 px del nombre. Como usa los tokens, en tema oscuro cambia solo. Va en la barra lateral (centrado con los íconos de la navegación), en la barra superior del celular, en inicio de sesión y registro, en el onboarding y en "Este enlace ya no está activo". En la barra superior de la vista por enlace se oculta bajo 400 px, para que "enlace compartido · Salir" y el selector de tema quepan en una línea.
+
 ## 5. Movimiento
 
 - Solo hay movimiento como respuesta a una acción: abrir un diálogo, marcar "Ya lo tengo" o correr un plato. Dura entre 150 y 200 ms, con `ease-out`.
@@ -289,6 +291,7 @@ Es el elemento propio de la app (principio 1). Parte de `Badge`.
 | Persona (alias) | Contorno de 1 px en borde de campo, texto tinta, radio full |
 | Pendiente / Por vencer | Fondo tomate suave, texto tomate oscuro, ícono `CalendarClock` o `Hourglass`, radio sm |
 | Básico / Mismo plato | Contorno de 1 px en borde de campo, texto gris hoja, radio sm |
+| Estado del enlace compartido (agregado en APP-08) | Contorno de 1 px en borde de campo, radio sm. "activo" en tinta con ícono `Link2`; "vencido" (`Clock`) y "revocado" (`Ban`) en gris hoja, y su tarjeta pasa a fondo harina con borde punteado y sin botones |
 
 ### 6.6 Avisos (`Alert`)
 
@@ -330,9 +333,9 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 
 - **Computador:** barra lateral de 240 px a la izquierda, con el nombre de la app arriba y los enlaces Mi semana, Menú, Lista de compras y Ajustes del hogar. El enlace actual lleva fondo brote y texto hierba oscura en 700.
 - **Celular:** barra superior con el nombre de la app y el acceso a Mi cuenta, y barra inferior de 4 pestañas (Mi semana, Menú, Lista, Ajustes) con ícono y texto. La pestaña actual usa hierba oscura.
-- **Vista por enlace compartido:** sin Ajustes. Arriba, una franja en harina con "Entraste con un enlace compartido".
+- **Vista por enlace compartido:** sin Ajustes ni "Cerrar sesión". Arriba del contenido, una franja en harina con borde punteado e ícono `Link2` que dice que entraste con un enlace compartido y qué permite (`textos-interfaz.md` §9). Al pie de la barra lateral, "Entraste con un enlace compartido"; en celular, la barra superior lleva "enlace compartido · Salir" y la inferior tiene 3 pestañas (ajustado en APP-08). El selector de tema también aparece aquí, en el mismo lugar que en la vista del dueño: es una preferencia de cada navegador y no da acceso a nada del hogar.
 - El primer uso no muestra la navegación de la app, como en los wireframes.
-- **Selector de tema (APP-06):** en computador, la etiqueta "Tema" y un grupo de tres botones de ícono (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote, texto hierba oscura y un borde interior de 1 px en hierba, para que se distinga sin depender solo del fondo (WCAG 1.4.11). En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
+- **Selector de tema (APP-06):** en computador, un grupo de tres botones de ícono sin etiqueta visible (el grupo se anuncia como "Tema" a los lectores de pantalla; ajustado en APP-08) (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote, texto hierba oscura y un borde interior de 1 px en hierba, para que se distinga sin depender solo del fondo (WCAG 1.4.11). En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
 
 ### 6.10 Estados vacíos y de carga
 
