@@ -179,6 +179,7 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 
 - Las tarjetas no llevan sombra: se separan con borde de 1 px y la superficie hoja.
 - Solo los elementos que flotan llevan sombra (diálogo, menú desplegable, aviso emergente), con la utilidad `shadow-float`: `0 8px 24px rgb(31 42 36 / 0.12)` en claro y `0 8px 24px rgb(0 0 0 / 0.4)` en oscuro, porque la sombra tinta no se ve sobre fondo oscuro.
+- Excepción: los recortes de la portada (§6.11) llevan `shadow-float` para verse "sobre la mesa" (agregado en APP-09).
 - Sin degradados.
 
 ### Íconos
@@ -341,7 +342,25 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 
 - Vacío: un título en `title`, una línea que explica qué falta y el botón que lo resuelve (por ejemplo, Mi semana sin menú: "Todavía no armas la semana" y "Armar menú de la semana").
 - Carga del menú con IA: texto "Armando tu menú…" con un indicador de progreso indeterminado en hierba. La grilla aparece con espacios en harina del tamaño de cada comida (`Skeleton`).
-- Sin ilustraciones decorativas en la v1.
+- Sin ilustraciones decorativas. La portada (§6.11) usa recortes de la propia interfaz, no ilustraciones (ajustado en APP-09).
+
+### 6.11 Portada (agregado en APP-09)
+
+Es la página de `/` para quien llega sin sesión; quien tiene sesión va directo a su semana. Diseño en [`docs/superpowers/specs/2026-11-30-landing-page-design.md`](docs/superpowers/specs/2026-11-30-landing-page-design.md). No lleva fotos: lo visual son piezas de la propia app.
+
+- **Estructura:** ancho máximo de 1120 px. Arriba, `BrandMark` y "CeroSobra". Después, tres secciones separadas por 48 px y una línea de 1 px en borde:
+  - **Portada:** 2 columnas desde `md`, con el texto a la izquierda (h1 en `display`, ayuda en `body-lg` gris hoja, **Crear cuenta** y el enlace "Iniciar sesión") y los recortes a la derecha. En celular va en 1 columna, con los recortes bajo los botones.
+  - **Pasos:** 4 columnas desde `lg` y 2 × 2 por debajo. El título "Cómo se usa" existe solo para lectores de pantalla.
+  - **Cierre:** 2 columnas desde `md`, con el recorte a la izquierda y el título en `title` a la derecha.
+- **Recorte:** superficie hoja, borde de 1 px, radio lg, padding de 16 px y `shadow-float`. Tiene un giro fijo de −3°, 2° o −1° desde `md`, y la mitad en celular. Lleva una cinta de 44 × 14 px en mostaza suave (`ingrediente-soft`, radio de 2 px), centrada sobre el borde superior. En la portada, los recortes se superponen 12 px y alternan su alineación (inicio, final, inicio). Son decorativos: llevan `aria-hidden`, y un texto equivalente con `sr-only` cuenta lo que muestran.
+- **Bloque de paso:** un cuadrado de 56 px con radio lg y un ícono de 28 px con trazo de 1,75:
+  - `Users` sobre `destino-soft` en `destino`;
+  - `CookingPot` sobre `ingrediente-soft` en tinta;
+  - `ShoppingBasket` sobre `destino-soft` en `destino`;
+  - `ExternalLink` sobre harina en tinta.
+
+  Debajo va "Paso N" en `small` 700 gris hoja y la frase en `body` 700.
+- **Sin movimiento:** los recortes son estáticos y el giro nunca agrega scroll horizontal (las secciones recortan lo que sobresale).
 
 ## 7. Qué no se hace
 

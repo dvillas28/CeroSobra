@@ -42,13 +42,22 @@
 
 ### 0. Portada y cuenta
 
-Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían estas pantallas. La cuenta pide solo correo y contraseña.
+Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían estas pantallas. La portada se amplió en APP-09 (2026-11-30). La cuenta pide solo correo y contraseña.
 
 | Elemento | Texto |
 |---|---|
-| **Portada** · Título | CeroSobra |
+| **Portada** · Título | Que nada de lo que compres quede sin usar *(APP-09; antes "CeroSobra", que ahora va en el encabezado)* |
 | Ayuda | Arma el menú de tu semana y compra solo lo que necesita. Cada producto de la lista sabe para qué comida es. |
 | Botones | **Crear cuenta** · Ya tengo cuenta: **Iniciar sesión** |
+| Recorte 1 | Martes · Almuerzo: Cazuela de pollo · Cena: Tortilla de acelga |
+| Recorte 2 | Pechuga de pollo · 1 kg, con las etiquetas "Mar almuerzo" y "Jue cena" |
+| Recorte 3 | **15 productos** listos para tu carrito en Jumbo |
+| Texto para lectores de pantalla | Ejemplo: el menú del martes, la pechuga de pollo que se compra para el almuerzo del martes y la cena del jueves, y 15 productos listos para tu carrito en Jumbo. |
+| Pasos | Paso 1 · Cuéntanos quién come en casa — Paso 2 · La IA arma tu menú — Paso 3 · Revisa la lista con destinos — Paso 4 · Abre tu carrito en Jumbo |
+| Título de los pasos (solo lectores de pantalla) | Cómo se usa |
+| Recorte del cierre | Miércoles · Almuerzo — **Comí afuera.** Las lentejas pasan al jueves. |
+| Cierre · Título | Si cambian los planes, nada se pierde |
+| Cierre · Texto | Marca "Comí afuera" y el plato se corre a otro día. Comparte la semana con tu casa con un enlace. |
 | **Crear cuenta** · Título | Crea tu cuenta |
 | Ayuda | Con tu cuenta guardas tu hogar, la rutina y el menú de cada semana. |
 | Campos | Correo · Contraseña (ayuda: Al menos 8 caracteres.) |
