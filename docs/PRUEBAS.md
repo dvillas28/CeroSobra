@@ -364,3 +364,18 @@ Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al le
 | 5 | Ejecutar y leer la base | `npm run dev` → abrir http://localhost:3000 en el navegador de vista previa con la sesión de la cuenta de prueba | La app abre en el puerto 3000 y muestra datos guardados en Neon | ✅ Se abrió `/week/menu` con el menú de Cami y Seba (lun 14 – dom 20 dic, 14 comidas) |
 | 6 | Crear cuenta en local | `POST /api/auth/sign-up/email` con un correo desechable (`readme-app05-…@example.com`) → abrir `/week` con la cookie recibida | Better Auth crea la cuenta y la sesión con `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`; sin hogar, `/week` lleva al primer uso | ✅ Cuenta creada sin verificar el correo; `/week` redirige a `/onboarding/people` ("Personas · CeroSobra"). La cuenta quedó en la rama `dev` de Neon. Se probó con la API porque los dos perfiles del navegador ya tenían una sesión abierta |
 | 7 | Sin Gemini | Revisar `web/lib/ai/menu-generate.ts` y `web/lib/menu-build.ts` | Sin `GEMINI_MODEL` o sin clave la app abre y marca el menú como no disponible, como dice el `README.md` | ✅ `AiUnavailableError` deja las comidas con `buildError = unavailable` y la pantalla lo avisa; no se probó apagando la variable |
+
+## 2026-11-30 · Portada (APP-09)
+
+- **Qué se probó:** la portada nueva de `/` ([diseño](superpowers/specs/2026-11-30-landing-page-design.md), [plan](superpowers/plans/2026-11-30-landing-page.md)) con `npm run dev`, en el navegador de vista previa. Los casos sin sesión se probaron en una pestaña de incógnito.
+- **Lint, typecheck, pruebas y build:** sin errores; 192 pruebas (1 nueva: `web/lib/landing.test.ts`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Computador, tema claro | Abrir `/` sin sesión a 1280 px | Portada en 2 columnas, 3 recortes girados con cinta, 4 pasos en fila y cierre; un solo botón en hierba | ✅ Como se esperaba. Tras la revisión de la rama, las columnas de recortes tienen 24 px de margen desde `md`, para que el recorte horizontal de las secciones no corte la sombra |
+| 2 | Celular | Abrir `/` a 360 × 760 px | 1 columna, recortes bajo los botones, pasos en 2 × 2, sin scroll horizontal | ✅ `scrollWidth` 345 con un viewport de 360 (los 15 px que faltan son la barra de scroll); las etiquetas de destino pasan a otra línea. No se probó a 390 px |
+| 3 | Tema oscuro | Apariencia del sistema en oscuro, a 1280 px | Cinta, bloques de íconos, etiquetas y sombra visibles; texto legible | ✅ Se aplica la clase `dark` y todo se distingue; la cinta toma el mostaza suave oscuro |
+| 4 | Accesibilidad | Leer el árbol de accesibilidad y los encabezados | Un h1 y los h2 "Cómo se usa" y "Si cambian los planes, nada se pierde"; los recortes se anuncian solo con el texto equivalente; solo "Crear cuenta" e "Iniciar sesión" se pueden enfocar, con foco visible | ✅ Los recortes llevan `aria-hidden` y el texto `sr-only` está presente; al enfocar "Crear cuenta" aparece el anillo de 2 px en hierba |
+| 5 | Con sesión | Abrir `/` con la cuenta de prueba (perfil normal) | Redirige a la semana sin mostrar la portada | ✅ Fue a `/week/menu` ("Menú de la semana · CeroSobra") |
+| 6 | Enlaces | Pedir los `href` de "Crear cuenta" e "Iniciar sesión" | `/sign-up` y `/sign-in` responden 200 | ✅ "Crea tu cuenta · CeroSobra" e "Inicia sesión · CeroSobra" |
+| 7 | Cambiar tema (pedido por el autor tras la revisión) | En incógnito a 1280 px, clic en el botón de ícono "Cambiar tema" del encabezado → "Oscuro" | El menú muestra Sistema, Claro y Oscuro; al elegir Oscuro la portada pasa a tema oscuro y la elección se guarda | ✅ Menú con las 3 opciones y "Oscuro" marcado; `<html>` toma la clase `dark` y `localStorage.theme` queda en `dark`. Lint, typecheck y build sin errores |
