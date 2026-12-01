@@ -98,6 +98,7 @@ Agregado en APP-06 (diseño en [`docs/superpowers/specs/2026-11-30-dark-mode-des
 | `--pendiente-foreground`, `--destructive` | Tomate oscuro (texto de error y estado) | `#A8432F` | `#F0A08C` |
 | `--border`, `--sidebar-border` | Borde decorativo | `#DCD5C6` | `#2E3A33` |
 | `--input` | Borde de campo | `#7F8B82` | `#7A887F` |
+| `--overlay` | Fondo detrás de un diálogo | tinta al 20 % | negro al 60 % (la tinta clara aclaraba la pantalla en vez de atenuarla) |
 
 En oscuro, "tomate oscuro" pasa a ser un tomate claro, pero conserva su nombre y su rol.
 
@@ -461,7 +462,7 @@ APP-01 reemplaza las variables de color y radio que genera `shadcn init` por est
 
 ### 8.1 Tema oscuro (APP-06)
 
-`app/globals.css` agrega la variante `dark` de Tailwind y el bloque oscuro con los valores de §2.5, solo en pantalla. La sombra de lo que flota es un token (`--float-shadow`, expuesto como `shadow-float`) con un valor por tema.
+`app/globals.css` agrega la variante `dark` de Tailwind y el bloque oscuro con los valores de §2.5, solo en pantalla. La sombra de lo que flota (`--float-shadow`, expuesta como `shadow-float`) y el fondo detrás de un diálogo (`--overlay`, expuesto como `bg-overlay`) son tokens con un valor por tema.
 
 ```css
 @custom-variant dark (&:is(.dark *));
@@ -470,6 +471,7 @@ APP-01 reemplaza las variables de color y radio que genera `shadcn init` por est
   color-scheme: light;
   /* …tokens del tema claro… */
   --float-shadow: 0 8px 24px rgb(31 42 36 / 0.12);
+  --overlay: rgb(31 42 36 / 0.2);
 }
 
 @media screen {
@@ -481,11 +483,13 @@ APP-01 reemplaza las variables de color y radio que genera `shadcn init` por est
     --primary-foreground: #10241A;
     /* … */
     --float-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+    --overlay: rgb(0 0 0 / 0.6);
   }
 }
 
 @theme inline {
   --shadow-float: var(--float-shadow);
+  --color-overlay: var(--overlay);
 }
 ```
 
