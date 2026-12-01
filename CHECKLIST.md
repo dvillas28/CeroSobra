@@ -72,7 +72,7 @@ Cada fila tiene un issue en el proyecto de Linear [P3 IIC103G](https://linear.ap
 
 | ID | Tarea | Estado | Evidencia | Fecha |
 |---|---|---|---|---|
-| ENT-01 | Documento de diseño PDF (3 páginas exactas) | ✅ | `docs/documento-de-diseno.pdf` (3 páginas A4, verificado con `pdfinfo` y `pdffonts`), con fuente en `docs/design-document/` y [diseño](docs/superpowers/specs/2026-12-01-ent-01-design-document-design.md) y [plan](docs/superpowers/plans/2026-12-01-ent-01-design-document.md). Diagramas v2 posteriores al focus group (`flujo-dueno-v2`, `modelo-datos-v2` y `mapa-datos-v2`) registrados en `docs/evidencia-ia.md`. PDF aprobado por el autor; prueba en `docs/PRUEBAS.md`. Rama `docs/design-document` | 2026-12-01 |
+| ENT-01 | Documento de diseño PDF (3 páginas exactas) | ✅ | `docs/documento-de-diseno.pdf` (3 páginas A4, verificado con `pdfinfo` y `pdffonts`), con fuente en `docs/design-document/` y [diseño](docs/superpowers/specs/2026-12-01-ent-01-design-document-design.md) y [plan](docs/superpowers/plans/2026-12-01-ent-01-design-document.md). Diagramas v2 posteriores al focus group (`flujo-dueno-v2`, `modelo-datos-v2` y `mapa-datos-v2`) registrados en `docs/evidencia-ia.md`. PDF aprobado por el autor; prueba en `docs/PRUEBAS.md`. [PR #48](https://github.com/dvillas28/CeroSobra/pull/48), squash `2ea3bf6` en `dev` | 2026-12-01 |
 | ENT-02 | Video (≤ 7 min, cámara visible) | ⬜ | | |
 | ENT-03 | Revisión final | ⬜ | | |
 | ENT-04 | Entrega en Canvas antes de las 22:00 | ⬜ | | |
