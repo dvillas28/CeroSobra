@@ -2,6 +2,33 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## APP-04 · Responsive y prueba con una persona real
+
+### Sesión con una persona
+
+- **Participante y entorno.** Usa una cuenta nueva y registra la fecha, versión o enlace de la app, dispositivo y navegador. Identifica a la persona con un alias de prueba.
+- **Consigna.** «Imagina que vas a organizar las comidas de tu casa para una semana. Arma un menú y deja lista la compra. Después, imagina que terminaste comiendo afuera en una comida para la que ya tenías los ingredientes».
+- **Observación.** Deja que la persona avance con sus propias palabras. Si se atasca, anota dónde y qué ayuda necesitó. Cronometra desde que el hogar queda configurado hasta que se abre el carrito. Registra aparte el tiempo de configuración. Si comparas con Jumbo a mano, usa la misma compra e indica el tiempo manual por separado.
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Configurar el hogar | Entrar con una cuenta nueva. Definir quiénes comen, su rutina y el inicio de la semana. | La persona llega al armado de la semana con la configuración guardada. | Pendiente |
+| Armar el menú | Generar el menú y revisar qué hay para un día de la semana. | La persona encuentra el día y puede decir qué se cocinará. | Pendiente |
+| Entender la lista | Abrir la lista, elegir un producto y contar para qué comida sirve. Marcar uno que ya está en casa. | La persona identifica el destino y el producto marcado queda fuera de lo que necesita comprar. | Pendiente |
+| Abrir el carrito | Armar el carrito, abrir Jumbo como invitado y regresar a CeroSobra. | Jumbo recibe la selección y CeroSobra conserva el carrito guardado. Registrar el tiempo hasta que abre Jumbo. | Pendiente |
+| Adaptar la semana | Elegir una comida cubierta por el carrito guardado con otro horario apto más adelante. Marcar «Comí afuera», reubicar el plato y revisar el menú. | La persona encuentra dónde dejar el plato, lo mueve y lo ve en el día y comida elegidos. | Pendiente |
+| Instalar en iPhone (opcional) | Si hay un iPhone físico, abrir la versión HTTPS en Safari, agregar CeroSobra a Inicio y abrirla desde el ícono. | La app se abre en su propia ventana desde Inicio. | Pendiente si hay equipo |
+
+Al terminar, pregunta «¿Qué paso te costó más?» y «¿Cómo te acuerdas hoy de planificar las comidas de tu semana?». Registra las respuestas y los puntos donde hizo falta ayuda.
+
+### Revisión responsive
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Recorrido principal | Recorrer primer uso, Mi semana, Menú, Lista, Carrito y el flujo de «Comí afuera» a 375 px y 1280 px. | Contenido y controles legibles dentro del ancho. En celular se ve un día a la vez en Rutina y una tarjeta por día en Menú. | Pendiente |
+| Cabecera estrecha | Abrir Menú a 320 px con la sesión iniciada. | La cabecera y sus controles caben sin desplazamiento horizontal. | Pendiente. PWA-02 registró un desborde de 26 px. |
+| Acción principal de la lista | Abrir Lista en celular y desplazarse hasta el final. | «Armar carrito en Jumbo» queda accesible sobre la barra inferior y el contenido final se puede leer completo. | Pendiente. La prueba anterior registró el botón al final de la página. |
+
 ## 2026-12-01 · Documento de diseño en PDF (ENT-01)
 
 - **Qué se probó:** `docs/documento-de-diseno.pdf`, exportado por el autor desde el navegador (Chrome 158, "Guardar como PDF", A4, sin márgenes) a partir de `docs/design-document/design-document.html`. Brave y Firefox sin interfaz no funcionaron en el entorno del agente, así que el agente revisó las imágenes de cada exportación y el autor aprobó la tercera.
