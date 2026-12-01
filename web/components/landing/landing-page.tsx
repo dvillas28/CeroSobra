@@ -4,6 +4,7 @@ import Link from "next/link"
 import { BrandMark } from "@/components/brand-mark"
 import { DestinationTags } from "@/components/destination-tag"
 import { PaperCutout } from "@/components/landing/paper-cutout"
+import { ThemeSwitcher } from "@/components/theme-switcher"
 import { buttonVariants } from "@/components/ui/button"
 import { SAMPLE_CHICKEN_SLOTS } from "@/lib/landing"
 import { cn } from "@/lib/utils"
@@ -22,9 +23,12 @@ const SECTION = "border-t border-border pt-12"
 export function LandingPage() {
   return (
     <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-12 px-4 py-8 md:px-8 md:py-12">
-      <header className="flex items-center gap-2.5">
-        <BrandMark />
-        <span className="font-display text-xl font-semibold">CeroSobra</span>
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <BrandMark />
+          <span className="font-display text-xl font-semibold">CeroSobra</span>
+        </div>
+        <ThemeSwitcher variant="menu" />
       </header>
 
       <section className="grid items-center gap-12 overflow-x-clip py-2 md:grid-cols-2 md:gap-8">

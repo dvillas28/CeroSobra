@@ -348,7 +348,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 
 Es la página de `/` para quien llega sin sesión; quien tiene sesión va directo a su semana. Diseño en [`docs/superpowers/specs/2026-11-30-landing-page-design.md`](docs/superpowers/specs/2026-11-30-landing-page-design.md). No lleva fotos: lo visual son piezas de la propia app.
 
-- **Estructura:** ancho máximo de 1120 px. Arriba, `BrandMark` y "CeroSobra". Después, tres secciones separadas por 48 px y una línea de 1 px en borde:
+- **Estructura:** ancho máximo de 1120 px. Arriba, `BrandMark` y "CeroSobra", y en el extremo derecho el selector de tema en su forma de menú (§6.9: botón de ícono de 44 px "Cambiar tema"), igual en computador y celular, para que quede discreto. Después, tres secciones separadas por 48 px y una línea de 1 px en borde:
   - **Portada:** 2 columnas desde `md`, con el texto a la izquierda (h1 en `display`, ayuda en `body-lg` gris hoja, **Crear cuenta** y el enlace "Iniciar sesión") y los recortes a la derecha. En celular va en 1 columna, con los recortes bajo los botones.
   - **Pasos:** 4 columnas desde `lg` y 2 × 2 por debajo. El título "Cómo se usa" existe solo para lectores de pantalla.
   - **Cierre:** 2 columnas desde `md`, con el recorte a la izquierda y el título en `title` a la derecha.
