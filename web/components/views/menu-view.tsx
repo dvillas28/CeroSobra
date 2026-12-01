@@ -1,6 +1,7 @@
 import { CircleAlert, Info } from "lucide-react"
 import Link from "next/link"
 
+import { PwaInstallNotice } from "@/components/pwa-install"
 import { RebuildMenuButton } from "@/components/rebuild-menu-button"
 import { BUILD_STEPS, StepsIndicator } from "@/components/steps-indicator"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -75,6 +76,8 @@ export async function MenuView({
           {changedMeal?.dish ? `Cambiaste a ${changedMeal.dish.name}: la lista se recalculó.` : MESSAGES.ready}
         </p>
       )}
+
+      {owner && !problem && meals.some((meal) => meal.dish) && <PwaInstallNotice />}
 
       <WeekGrid
         start={week.start}

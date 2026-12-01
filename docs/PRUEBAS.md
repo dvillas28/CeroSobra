@@ -2,6 +2,22 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## 2026-12-01 · Guía de instalación y reapertura (PWA-02)
+
+- **Entorno.** Chromium de vista previa con un perfil de invitado, Next.js local con Webpack y una cuenta temporal en Neon de desarrollo. Se simularon la identificación de iPhone y Android, el evento de instalación y la propiedad `navigator.standalone`. El menú de prueba tenía un plato con arroz y camote.
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Primer menú | Abrir Menú con un plato por armar. Completar el menú y volver a abrirlo con identificación de iPhone y escritorio. | El aviso aparece en móvil cuando el menú está listo. | ✅ El aviso estuvo ausente con un plato pendiente de generar y en escritorio. Apareció con el menú listo en móvil. |
+| Guía manual | Abrir «Instalar CeroSobra» desde el aviso a 320 px en modo iPhone. Repetir desde Ajustes en modo Android. | La guía muestra los pasos de la plataforma y cabe dentro de su contenedor. | ✅ Se desplegaron los pasos de Safari y Chrome según correspondía. El aviso cabe a 320 px. A ese ancho, la cabecera móvil existente desborda 26 px. |
+| Diálogo del navegador | Simular `beforeinstallprompt`, tocar «Instalar CeroSobra» y repetir la acción. Simular otro evento cuyo diálogo falla. | Se usa el evento una vez y los pasos manuales aparecen cuando no hay diálogo disponible. | ✅ La primera acción llamó al diálogo simulado una vez. La segunda mostró la guía y el evento que falló también abrió los pasos manuales. |
+| Instalación y descarte | Simular modo independiente. Volver al modo navegador, ocultar el aviso, recargar y entrar a Ajustes. | El aviso queda oculto en ambos casos. Ajustes conserva la acción en el navegador. | ✅ La simulación de modo independiente ocultó el aviso. El descarte sobrevivió a la recarga y Ajustes conservó «Instalar CeroSobra». Un `appinstalled` simulado reemplazó la acción de Ajustes por el estado de instalación. |
+| Regreso desde Jumbo | Marcar arroz como «Ya lo tengo», armar el carrito y abrir Jumbo desde CeroSobra como invitado. Volver a la pestaña de CeroSobra. | Se abre Jumbo y el carrito guardado sigue visible en CeroSobra. | ✅ Jumbo abrió en otra pestaña sin iniciar sesión. CeroSobra conservó el carrito con un envase de camote y mostró «Guardamos tu compra». |
+| Reapertura en navegador | Cerrar la pestaña de CeroSobra. Abrir `/` en otra pestaña del mismo perfil y volver a Lista. | La sesión vigente abre «Mi semana» y se conserva el cambio guardado. | ✅ Abrió «Mi semana» sin iniciar sesión de nuevo. El arroz seguía marcado. |
+| Reapertura desde el ícono | Instalar o abrir CeroSobra desde Inicio, guardar un cambio, abrir Jumbo como invitado, volver y relanzar desde el ícono. | La app conserva la sesión vigente y el cambio guardado. | Pendiente. El emulador Android se detuvo durante el arranque. La prueba en iPhone queda sujeta a disponer de un equipo. |
+
+- **Verificaciones.** Lint, typecheck y 192 tests pasaron. Webpack compiló las rutas de PWA-02 en una compilación selectiva. El build completo con Turbopack falló al abrir un puerto interno (`Operation not permitted`). El build completo con Webpack se detuvo en la importación de `node:crypto` de la pantalla de enlaces compartidos, presente en `dev`.
+
 ## 2026-12-01 · Instalación de CeroSobra en el celular (PWA-01)
 
 - **Entorno:** Chromium de vista previa, Next.js local con `npm run dev -- --webpack` y `http://127.0.0.1:3100` como origen seguro de loopback.

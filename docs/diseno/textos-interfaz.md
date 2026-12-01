@@ -149,6 +149,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Mientras se vuelve a armar | Armando las comidas que faltan… |
 | Comida cuyo plato se corrió (APP-07) | El plato se corrió a otra comida |
 | Confirmación al cambiar un plato (APP-07) | Cambiaste a Charquicán: la lista se recalculó. |
+| Aviso de instalación (PWA-02) | Ten tu menú a mano · Abre CeroSobra desde el ícono de tu celular. · **Instalar CeroSobra** · **Ocultar aviso** |
 
 ### 4. Cambiar plato
 
@@ -242,6 +243,18 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Cambios sin guardar (aviso de atención junto al botón) | Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos. (o "Guardar rutina", "Guardar máximo de repeticiones") |
 | Salir con cambios sin guardar (diálogo al tocar un enlace) | ¿Sales sin guardar? · Tienes cambios sin guardar. Si sales ahora, se pierden. Para no perderlos, vuelve y presiona "Guardar personas". · **Seguir editando** · **Salir sin guardar** |
 | Rutina en Ajustes · Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente; si un día cambia el plan, usa "Comí afuera". |
+
+#### Instalación de CeroSobra (PWA-02)
+
+| Elemento | Texto |
+|---|---|
+| Sección en Ajustes | App en el celular |
+| Acción | **Instalar CeroSobra** |
+| App instalada | CeroSobra ya está instalada. |
+| Guía de iPhone | **En iPhone** · Abre CeroSobra en Safari. Toca Compartir (puede estar en el menú de la página). Elige Agregar a Inicio. Si aparece Abrir como app web, actívalo. Toca Agregar. |
+| Guía de Android | **En Android** · Abre CeroSobra en Chrome. Toca los tres puntos y elige Instalar y crear acceso directo o Agregar a la pantalla principal. Toca Instalar. |
+
+Los nombres de las opciones vienen de [Soporte de Apple](https://support.apple.com/es-cl/guide/iphone/iphea86e5236/ios) y [Ayuda de Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=es-419).
 
 ### 8. Enlaces compartidos (Ajustes del hogar)
 
