@@ -14,7 +14,7 @@ export async function ListView({ ctx }: { ctx: ViewContext }) {
   const permissions = { canMarkHave: allows(ctx, "mark_have"), canBuildCart: allows(ctx, "build_cart") }
   const notAllowed =
     viewer.kind === "link" && !permissions.canBuildCart
-      ? notAllowedMessage(["build_cart"], viewer.ownerAlias)
+      ? notAllowedMessage(["build_cart"])
       : undefined
   const empty = list.toBuy.length === 0 && list.staples.length === 0 && list.pending.length === 0
 

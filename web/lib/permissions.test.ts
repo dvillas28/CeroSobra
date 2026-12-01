@@ -17,7 +17,6 @@ const link = (permissions = DEFAULT_PERMISSIONS): Viewer => ({
   linkId: "l1",
   token: "t",
   householdId: "h1",
-  ownerAlias: "Cami",
   permissions,
 })
 const ALL: Action[] = [
@@ -69,20 +68,20 @@ describe("assertCan", () => {
 
 describe("shared texts", () => {
   it("names what is not enabled and who to ask", () => {
-    expect(notAllowedMessage(["change_dish", "build_cart"], "Cami")).toBe(
-      '"Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami.',
+    expect(notAllowedMessage(["change_dish", "build_cart"])).toBe(
+      '"Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace.',
     )
-    expect(notAllowedMessage(["build_cart"], "Cami")).toBe(
-      '"Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami.',
+    expect(notAllowedMessage(["build_cart"])).toBe(
+      '"Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace.',
     )
   })
 
   it("says what the link allows", () => {
-    expect(sharedIntro(DEFAULT_PERMISSIONS, "Cami")).toBe(
-      'Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo".',
+    expect(sharedIntro(DEFAULT_PERMISSIONS)).toBe(
+      'Entraste con un enlace compartido. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo".',
     )
     expect(
-      sharedIntro({ canMarkAteOut: false, canMarkHave: false, canChangeDish: false, canBuildCart: false }, "Cami"),
-    ).toBe("Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista.")
+      sharedIntro({ canMarkAteOut: false, canMarkHave: false, canChangeDish: false, canBuildCart: false }),
+    ).toBe("Entraste con un enlace compartido. Puedes ver el menú y la lista.")
   })
 })

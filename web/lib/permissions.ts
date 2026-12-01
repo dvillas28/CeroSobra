@@ -18,7 +18,6 @@ export type Viewer =
       linkId: string
       token: string
       householdId: string
-      ownerAlias: string
       permissions: LinkPermissions
     }
 
@@ -76,12 +75,12 @@ function joinY(words: string[]): string {
   return words.length <= 1 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} y ${words.at(-1)}`
 }
 
-/** '"Cambiar plato" no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami.' */
-export function notAllowedMessage(actions: Action[], ownerAlias: string): string {
+/** '"Cambiar plato" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace.' */
+export function notAllowedMessage(actions: Action[]): string {
   const names = joinY(actions.map((a) => `"${ACTION_NAMES[a] ?? a}"`))
   return actions.length === 1
-    ? `${names} no está habilitado en este enlace. Si lo necesitas, pídeselo a ${ownerAlias}.`
-    : `${names} no están habilitados en este enlace. Si los necesitas, pídeselo a ${ownerAlias}.`
+    ? `${names} no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace.`
+    : `${names} no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace.`
 }
 
 /** The link's actions that are turned off, in the order they are shown. */
@@ -92,7 +91,7 @@ export function disabledActions(permissions: LinkPermissions): Action[] {
 }
 
 /** The banner of the shared view: what this link lets you do. */
-export function sharedIntro(permissions: LinkPermissions, ownerAlias: string): string {
+export function sharedIntro(permissions: LinkPermissions): string {
   const marks = [
     permissions.canMarkAteOut && '"Comí afuera"',
     permissions.canMarkHave && '"Ya lo tengo"',
@@ -103,7 +102,7 @@ export function sharedIntro(permissions: LinkPermissions, ownerAlias: string): s
     permissions.canBuildCart && "armar el carrito en Jumbo",
   ].filter((x): x is string => Boolean(x))
   const can = parts.length > 0 ? `, y ${joinY(parts)}` : ""
-  return `Entraste con el enlace que te compartió ${ownerAlias}. Puedes ver el menú y la lista${can}.`
+  return `Entraste con un enlace compartido. Puedes ver el menú y la lista${can}.`
 }
 
 /** "Puede: comí afuera, ya lo tengo" in Ajustes › Enlaces compartidos. */

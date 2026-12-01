@@ -283,7 +283,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 
 - **Computador:** barra lateral de 240 px a la izquierda, con el nombre de la app arriba y los enlaces Mi semana, Menú, Lista de compras y Ajustes del hogar. El enlace actual lleva fondo brote y texto hierba oscura en 700.
 - **Celular:** barra superior con el nombre de la app y el acceso a Mi cuenta, y barra inferior de 4 pestañas (Mi semana, Menú, Lista, Ajustes) con ícono y texto. La pestaña actual usa hierba oscura.
-- **Vista por enlace compartido:** sin Ajustes ni "Cerrar sesión". Arriba del contenido, una franja en harina con borde punteado e ícono `Link2` que dice quién compartió el enlace y qué permite (`textos-interfaz.md` §9). Al pie de la barra lateral, "Entraste con un enlace compartido"; en celular, la barra superior lleva "enlace compartido · Salir" y la inferior tiene 3 pestañas (ajustado en APP-08).
+- **Vista por enlace compartido:** sin Ajustes ni "Cerrar sesión". Arriba del contenido, una franja en harina con borde punteado e ícono `Link2` que dice que entraste con un enlace compartido y qué permite (`textos-interfaz.md` §9). Al pie de la barra lateral, "Entraste con un enlace compartido"; en celular, la barra superior lleva "enlace compartido · Salir" y la inferior tiene 3 pestañas (ajustado en APP-08).
 - El primer uso no muestra la navegación de la app, como en los wireframes.
 
 ### 6.10 Estados vacíos y de carga

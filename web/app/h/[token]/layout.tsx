@@ -26,7 +26,7 @@ export default async function SharedLayout(props: LayoutProps<"/h/[token]">) {
       <div className="flex-1 pb-20 md:pb-0">
         <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-4 py-8 md:px-8">
           <div className="print:hidden">
-            <SharedBanner>{sharedIntro(viewer.permissions, viewer.ownerAlias)}</SharedBanner>
+            <SharedBanner>{sharedIntro(viewer.permissions)}</SharedBanner>
           </div>
           {props.children}
         </div>

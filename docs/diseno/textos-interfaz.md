@@ -114,8 +114,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | En casa | Sobra de envases: arroz ~350 g, lentejas ~450 g, huevos ~4. La próxima semana el menú intentará usarlos. |
 | Etiquetas | pendiente · mismo plato |
 | Botones y enlaces | **Comí afuera** · **Cambiar plato** · **Armar semana siguiente** · Ver lista de compras · Ver lo que enviaste a Jumbo · Administrar enlaces |
-| Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
-| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
+| Vista compartida | Entraste con un enlace compartido. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
+| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. |
 | Próxima comida (si hoy ya no queda ninguna, agregado en APP-07) | Próxima comida · jueves 3 · almuerzo |
 | Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente y sus ingredientes ya están en casa. Córrelo a otra comida o pasará primero a la semana siguiente. · **Correr plato** |
 | Quien comió afuera (APP-07) | Comió afuera: Seba |
@@ -175,7 +175,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Botón | **Armar carrito en Jumbo** |
 | Enlace secundario | Imprimir lista |
 | Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
-| Permiso no habilitado | "Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. (APP-08: sigue el patrón general de la sección 9) |
+| Permiso no habilitado | "Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. (APP-08: sigue el patrón general de la sección 9) |
 | Lista vacía | Todavía no hay nada que comprar: ninguna de las comidas que quedan tiene plato. · **Ir al menú** |
 | Vista para imprimir | Lista de compras · semana del lun 30 nov · Básicos que te faltan · **Imprimir lista** · Volver a la lista |
 
@@ -259,9 +259,9 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Al entrar | Estás viendo la semana como el resto de la casa |
 | Enlace vencido · Título | Este enlace ya no está activo |
 | Texto | Venció o lo revocó quien te lo compartió. Pídele un enlace nuevo para ver el menú de la semana. |
-| Aviso de arriba según los permisos (APP-08) | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista[, y marcar "Comí afuera" y "Ya lo tengo"][, cambiar platos][ y armar el carrito en Jumbo]. Las partes entre corchetes aparecen solo con ese permiso. |
-| Permisos no habilitados (APP-08) | Patrón: "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. Con uno solo: "…" no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. Se usa también como respuesta si alguien llama a una acción no habilitada. "Cami" es el alias de la primera persona del hogar. |
-| Hogar sin semana armada (APP-08) | Todavía no hay una semana armada · Cuando Cami la arme, aquí verás el menú y la lista. |
+| Aviso de arriba según los permisos (APP-08) | Entraste con un enlace compartido. Puedes ver el menú y la lista[, y marcar "Comí afuera" y "Ya lo tengo"][, cambiar platos][ y armar el carrito en Jumbo]. Las partes entre corchetes aparecen solo con ese permiso. |
+| Permisos no habilitados (APP-08) | Patrón: "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. Con uno solo: "…" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. Se usa también como respuesta si alguien llama a una acción no habilitada. No nombra a nadie: la app no sabe cuál de las personas del hogar es la dueña de la cuenta. |
+| Hogar sin semana armada (APP-08) | Todavía no hay una semana armada · Cuando quien te compartió el enlace la arme, aquí verás el menú y la lista. |
 
 ### 10. Porción con datos del cuerpo (agregado en APP-08)
 
@@ -338,7 +338,7 @@ Salen del [reporte del focus group](../focus-group/reporte.md). No se aplican al
 Al revisar los wireframes contra estas reglas, se cambió lo siguiente en `wireframes/index.html` y en la versión publicada:
 
 1. **"Quitar" → "Quitar persona"**, para que el botón diga qué quita.
-2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a Cami".
+2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a quien te compartió el enlace".
 3. **La ayuda de la rutina en celular** ahora incluye "sin apuro", igual que en computador.
 4. **El paso 1 del primer uso valida el alias.** Si un alias queda vacío, aparece "Escribe un alias para cada persona para continuar" y no avanza.
 5. **"Copiar enlace" muestra una confirmación** ("Copiaste el enlace del carrito." / "Copiaste el enlace. Compártelo con tu casa.").

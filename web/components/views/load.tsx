@@ -28,8 +28,8 @@ export async function sharedScreen(
 ): Promise<React.ReactNode> {
   const viewer = await getViewer(token)
   if (viewer.kind !== "link") return null
-  if (!can(viewer, action)) return <NotAllowed message={notAllowedMessage([action], viewer.ownerAlias)} />
+  if (!can(viewer, action)) return <NotAllowed message={notAllowedMessage([action])} />
   const weekId = await findActiveWeekId(viewer.householdId)
-  if (!weekId) return <NoSharedWeek ownerAlias={viewer.ownerAlias} />
+  if (!weekId) return <NoSharedWeek />
   return render(viewContext(viewer, weekId))
 }

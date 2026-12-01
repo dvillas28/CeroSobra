@@ -36,12 +36,12 @@ export function NotAllowed({ message }: { message: string }) {
 }
 
 /** The household has no active week yet. */
-export function NoSharedWeek({ ownerAlias }: { ownerAlias: string }) {
+export function NoSharedWeek() {
   return (
     <main className="flex max-w-[720px] flex-col gap-2">
       <h1 className="text-display">Todavía no hay una semana armada</h1>
       <p className="text-body-lg text-muted-foreground">
-        Cuando {ownerAlias} la arme, aquí verás el menú y la lista.
+        Cuando quien te compartió el enlace la arme, aquí verás el menú y la lista.
       </p>
     </main>
   )

@@ -26,7 +26,6 @@ export const getViewer = cache(async (token?: string): Promise<Viewer | Inactive
     linkId: link.id,
     token: link.token,
     householdId: link.householdId,
-    ownerAlias: link.ownerAlias,
     permissions: {
       canMarkAteOut: link.canMarkAteOut,
       canMarkHave: link.canMarkHave,
@@ -48,7 +47,7 @@ export async function authorize(token: string | undefined, action: Action): Prom
     assertCan(viewer, action)
   } catch (error) {
     if (error instanceof ForbiddenError && viewer.kind === "link") {
-      return { error: notAllowedMessage([action], viewer.ownerAlias) }
+      return { error: notAllowedMessage([action]) }
     }
     throw error
   }

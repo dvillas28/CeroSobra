@@ -1,7 +1,7 @@
-import { and, asc, desc, eq, isNull } from "drizzle-orm"
+import { and, desc, eq, isNull } from "drizzle-orm"
 
 import { db } from "@/lib/db"
-import { person, shareLink } from "@/lib/db/schema"
+import { shareLink } from "@/lib/db/schema"
 import type { LinkPermissions } from "@/lib/permissions"
 
 export type ShareLinkRow = typeof shareLink.$inferSelect
@@ -44,19 +44,8 @@ export async function revokeLink(householdId: string, linkId: string, now: Date)
   return rows.length > 0
 }
 
-/**
- * The link with this token and the alias of the household's first person (who
- * shares it). Reads only share_link and person.alias: never body data or the
- * account (rule 8).
- */
-export async function findLinkByToken(token: string): Promise<(ShareLinkRow & { ownerAlias: string }) | null> {
+/** The link with this token. Reads only share_link: never people, body data or the account (rule 8). */
+export async function findLinkByToken(token: string): Promise<ShareLinkRow | null> {
   const [link] = await db.select().from(shareLink).where(eq(shareLink.token, token))
-  if (!link) return null
-  const [first] = await db
-    .select({ alias: person.alias })
-    .from(person)
-    .where(eq(person.householdId, link.householdId))
-    .orderBy(asc(person.position))
-    .limit(1)
-  return { ...link, ownerAlias: first?.alias ?? "quien te lo compartió" }
+  return link ?? null
 }
