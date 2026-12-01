@@ -4,6 +4,7 @@ import { CookingPot, House, ListChecks, LogOut, SlidersHorizontal } from "lucide
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
+import { ThemeSwitcher } from "@/components/theme-switcher"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
@@ -79,11 +80,14 @@ export function AppNav({ base = "/week", shared = false }: { base?: string; shar
             </ul>
           </nav>
         </div>
-        {shared ? (
-          <p className="px-3 text-sm text-muted-foreground">Entraste con un enlace compartido</p>
-        ) : (
-          <SignOutButton className="justify-start" />
-        )}
+        <div className="flex flex-col gap-2">
+          <ThemeSwitcher variant="group" />
+          {shared ? (
+            <p className="px-3 text-sm text-muted-foreground">Entraste con un enlace compartido</p>
+          ) : (
+            <SignOutButton className="justify-start" />
+          )}
+        </div>
       </aside>
 
       {/* Phone: top bar and bottom tabs */}
@@ -91,16 +95,19 @@ export function AppNav({ base = "/week", shared = false }: { base?: string; shar
         <Link href={base} className="font-display text-title">
           CeroSobra
         </Link>
-        {shared ? (
-          <p className="text-sm text-muted-foreground">
-            enlace compartido ·{" "}
-            <Link href="/" className="font-bold text-secondary-foreground underline underline-offset-4">
-              Salir
-            </Link>
-          </p>
-        ) : (
-          <SignOutButton />
-        )}
+        <div className="flex items-center gap-1">
+          <ThemeSwitcher variant="menu" />
+          {shared ? (
+            <p className="text-sm text-muted-foreground">
+              enlace compartido ·{" "}
+              <Link href="/" className="font-bold text-secondary-foreground underline underline-offset-4">
+                Salir
+              </Link>
+            </p>
+          ) : (
+            <SignOutButton />
+          )}
+        </div>
       </header>
       <nav
         aria-label="Principal"
