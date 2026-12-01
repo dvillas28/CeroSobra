@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useState, useTransition } from "react"
 
 import { saveRoutineAction } from "@/app/onboarding/routine/actions"
+import { UnsavedChanges } from "@/components/unsaved-changes"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -23,9 +24,12 @@ export function RoutineGrid({
   people,
   initial,
   dayLabels,
+  place = "onboarding",
 }: {
   people: Person[]
   initial: RoutineSlot[]
+  /** "settings" is Ajustes del hogar: it saves and goes back there. */
+  place?: "onboarding" | "settings"
   /** 7 labels, Monday first: "lun 30 nov". */
   dayLabels: string[]
 }) {
@@ -33,6 +37,7 @@ export function RoutineGrid({
   const [day, setDay] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const dirty = place === "settings" && JSON.stringify(routine) !== JSON.stringify(initial)
 
   const slot = (weekday: number, meal: Meal) =>
     routine.find((s) => s.weekday === weekday && s.meal === meal) as RoutineSlot
@@ -51,7 +56,7 @@ export function RoutineGrid({
   function save() {
     startTransition(async () => {
       try {
-        const result = await saveRoutineAction(routine)
+        const result = await saveRoutineAction(routine, place)
         if (result?.error) setError(result.error)
       } catch (e) {
         if (e && typeof e === "object" && "digest" in e) throw e
@@ -202,12 +207,17 @@ export function RoutineGrid({
         </Alert>
       )}
 
+      <UnsavedChanges dirty={dirty && !pending} saveLabel="Guardar rutina" />
+
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
-        <Link href="/onboarding/people" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-fit")}>
-          Volver a personas
+        <Link
+          href={place === "settings" ? "/settings" : "/onboarding/people"}
+          className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-fit")}
+        >
+          {place === "settings" ? "Volver a Ajustes del hogar" : "Volver a personas"}
         </Link>
         <Button onClick={save} disabled={pending} className="w-full sm:w-fit">
-          Continuar al inicio de la semana
+          {place === "settings" ? "Guardar rutina" : "Continuar al inicio de la semana"}
         </Button>
       </div>
     </div>

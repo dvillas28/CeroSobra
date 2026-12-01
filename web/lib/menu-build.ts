@@ -3,11 +3,14 @@ import { and, eq, inArray, sql } from "drizzle-orm"
 import { AiUnavailableError, generateMenu } from "@/lib/ai/menu-generate"
 import { db } from "@/lib/db"
 import { loadMaxRepeats } from "@/lib/db/queries/household"
+import { loadPantry } from "@/lib/db/queries/purchases"
 import { saveRecipes } from "@/lib/db/queries/recipes"
 import { loadWeekState } from "@/lib/db/queries/week"
 import { week, weekMeal } from "@/lib/db/schema"
 import { type MealRequest, mealKey, normalizeDishName } from "@/lib/menu-validate"
+import { pantryLeftovers } from "@/lib/pantry"
 import type { Dish } from "@/lib/types"
+import { eatsSomeone } from "@/lib/week-builder"
 
 export type BuildResult = { built: number; failed: number; unavailable: boolean }
 
@@ -18,7 +21,8 @@ export type BuildResult = { built: number; failed: number; unavailable: boolean 
  */
 export async function runMenuBuild(householdId: string, weekId: string): Promise<BuildResult> {
   const state = await loadWeekState(weekId)
-  const pending = state.meals.filter((m) => m.state === "planned" && m.dish === null)
+  // A meal where everybody ate out before buying keeps no dish on purpose.
+  const pending = state.meals.filter((m) => m.state === "planned" && m.dish === null && eatsSomeone(m))
   if (pending.length === 0) return { built: 0, failed: 0, unavailable: false }
 
   const requests: MealRequest[] = pending.map((m) => ({
@@ -29,13 +33,13 @@ export async function runMenuBuild(householdId: string, weekId: string): Promise
     attendees: m.attendees,
   }))
   const fixed: Dish[] = state.meals.flatMap((m) => (m.dish ? [m.dish] : []))
-  const maxRepeats = await loadMaxRepeats(householdId)
+  const [maxRepeats, pantry] = await Promise.all([loadMaxRepeats(householdId), loadPantry(householdId)])
   const idByKey = new Map(pending.map((m) => [mealKey(m), m.id]))
   const pendingIds = pending.map((m) => m.id)
 
   let accepted: Map<string, Dish>
   try {
-    const result = await generateMenu({ requests, maxRepeats, fixed, pantry: [] })
+    const result = await generateMenu({ requests, maxRepeats, fixed, pantry: pantryLeftovers(pantry) })
     accepted = result.accepted
     if (result.failed.size > 0) console.warn("Menu build: meals still invalid", Object.fromEntries(result.failed))
   } catch (error) {

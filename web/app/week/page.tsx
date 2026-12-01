@@ -1,6 +1,10 @@
-import { redirect } from "next/navigation"
+import type { Metadata } from "next"
 
-// Mi semana arrives with the week tracking phase; until then the menu is the week's home.
-export default function Page() {
-  redirect("/week/menu")
+import { ownerContext } from "@/components/views/load"
+import { WeekView } from "@/components/views/week-view"
+
+export const metadata: Metadata = { title: "Mi semana · CeroSobra" }
+
+export default async function Page(props: PageProps<"/week">) {
+  return <WeekView ctx={await ownerContext()} search={await props.searchParams} />
 }

@@ -1,23 +1,29 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { buildCartUrl, CART_MESSAGES } from "@/lib/cart-link"
 import { isMealPast } from "@/lib/dates"
 import { loadShoppingList, recordPurchase } from "@/lib/db/queries/purchases"
 import { PEOPLE_MESSAGES } from "@/lib/people"
-import { ownedActiveWeek } from "@/lib/session"
+import { emptyCartReason } from "@/lib/shopping-list"
+import { isActiveWeekOf } from "@/lib/db/queries/week"
+import { revalidateWeek } from "@/lib/revalidate"
+import { authorize, weekBase } from "@/lib/viewer"
 
 /**
  * "Armar carrito en Jumbo": builds the link from the current list, saves the purchase
  * (once, even after a double click) and opens the cart page.
  */
-export async function buildCart(weekId: string): Promise<{ error: string } | void> {
-  if (!(await ownedActiveWeek(weekId))) return { error: PEOPLE_MESSAGES.unexpected }
+export async function buildCart(weekId: string, token?: string): Promise<{ error: string } | void> {
+  const viewer = await authorize(token, "build_cart")
+  if ("error" in viewer) return viewer
+  if (!(await isActiveWeekOf(viewer.householdId, weekId))) return { error: PEOPLE_MESSAGES.unexpected }
   const now = new Date()
   const { state, list } = await loadShoppingList(weekId, now)
-  if (list.cart.length === 0) return { error: CART_MESSAGES.nothing }
+  if (list.cart.length === 0) {
+    return { error: emptyCartReason(list) === "in-home" ? CART_MESSAGES.inHome : CART_MESSAGES.nothing }
+  }
 
   try {
     const items = list.cart.map(({ code, sku, qty }) => ({ code, sku, qty }))
@@ -31,6 +37,6 @@ export async function buildCart(weekId: string): Promise<{ error: string } | voi
     console.error("Cart build failed", error)
     return { error: PEOPLE_MESSAGES.unexpected }
   }
-  revalidatePath("/week/list")
-  redirect("/week/cart")
+  revalidateWeek()
+  redirect(`${weekBase(viewer)}/cart`)
 }

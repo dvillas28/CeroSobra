@@ -66,6 +66,11 @@ export function buildWeekMeals(input: {
   return { meals, summary: { inHome: meals.length, empty } }
 }
 
+/** Somebody eats the meal at home: a person who did not eat out, or a guest. */
+export function eatsSomeone(meal: Pick<PlannedMeal, "attendees" | "guests">): boolean {
+  return meal.guests > 0 || meal.attendees.some((a) => !a.ateOut)
+}
+
 /** Staples (salt, oil, spices) start the week marked "ya lo tengo". */
 export function staplesToMark(): string[] {
   return catalog.filter((e) => e.staple).map((e) => e.code)
@@ -81,16 +86,26 @@ export const WEEK_START_MESSAGES = {
 
 export const MAX_GUESTS = 20
 
-/** Checks step 3 (first day, repeat limit, guests). Returns interface copy or null. */
+/** "Armar semana siguiente": the new week cannot start before the current one ends. */
+export function nextWeekStartMessage(earliest: string): string {
+  return `La semana siguiente empieza cuando termina la actual. Elige el ${formatDay(earliest)} o un día posterior para continuar.`
+}
+
+/**
+ * Checks step 3 (first day, repeat limit, guests). Returns interface copy or null.
+ * `earliest` is the day after the current week ends, when building the next one.
+ */
 export function validateWeekStart(input: {
   start: string
   today: string
   maxRepeats: number
   guests: Record<string, number>
+  earliest?: string
 }): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.start) || Number.isNaN(Date.parse(input.start)) || input.start < input.today) {
     return WEEK_START_MESSAGES.start
   }
+  if (input.earliest && input.start < input.earliest) return nextWeekStartMessage(input.earliest)
   if (!Number.isInteger(input.maxRepeats) || input.maxRepeats < 1 || input.maxRepeats > 7) {
     return WEEK_START_MESSAGES.maxRepeats
   }

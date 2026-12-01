@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { addDays, formatDay, isMealPast, todayInChile, weekDates, weekdayOf } from "@/lib/dates"
+import { addDays, formatDay, formatDayLong, isMealPast, todayInChile, weekDates, weekdayOf } from "@/lib/dates"
 
 describe("calendar days", () => {
   it("numbers weekdays from Monday", () => {
@@ -57,5 +57,11 @@ describe("Chile time", () => {
     const lunch = { date: "2026-06-15", meal: "lunch" } as const
     expect(isMealPast(lunch, new Date("2026-06-15T19:30:00Z"))).toBe(false) // 15:30 local
     expect(isMealPast(lunch, new Date("2026-06-15T20:00:00Z"))).toBe(true)
+  })
+})
+
+describe("formatDayLong", () => {
+  it("writes the weekday in full and the day of the month", () => {
+    expect(formatDayLong("2026-12-02")).toBe("miércoles 2")
   })
 })

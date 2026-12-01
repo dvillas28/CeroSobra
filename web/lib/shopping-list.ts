@@ -29,11 +29,15 @@ export type ShoppingList = {
 
 type Need = { needed: number; destinations: Slot[] }
 
-/** Adds each meal's needs per product code, keeping the meals in the given order. */
-function collectNeeds(meals: PlannedMeal[], covered: (mealId: string) => boolean): Map<string, Need> {
+/**
+ * Adds each meal's needs per product code, keeping the meals in the given order. Only
+ * who eats at home counts: the list says what to buy, and what was already bought is
+ * in the pantry, so whoever ate out needs nothing (even if a purchase covers the meal).
+ */
+function collectNeeds(meals: PlannedMeal[]): Map<string, Need> {
   const needs = new Map<string, Need>()
   for (const meal of meals) {
-    for (const [code, qty] of mealNeeds(meal, covered(meal.id))) {
+    for (const [code, qty] of mealNeeds(meal, false)) {
       const need = needs.get(code) ?? { needed: 0, destinations: [] }
       need.needed += qty
       need.destinations.push({ date: meal.date, meal: meal.meal })
@@ -53,7 +57,6 @@ export function buildShoppingList(input: {
   now: Date
   alreadyHave: Set<string>
   pantry: Map<string, number>
-  covered: (mealId: string) => boolean
 }): ShoppingList {
   const ahead = input.meals.filter((m) => m.dish && m.state === "planned" && !isMealPast(m, input.now))
   const carried = ahead.filter((m) => m.carriedFromMealId)
@@ -61,7 +64,7 @@ export function buildShoppingList(input: {
 
   const pantry = new Map(input.pantry)
   const pending: ListItem[] = []
-  for (const [code, need] of collectNeeds(carried, input.covered)) {
+  for (const [code, need] of collectNeeds(carried)) {
     const entry = getEntry(code)
     if (!entry) continue
     const available = pantry.get(code) ?? 0
@@ -79,7 +82,7 @@ export function buildShoppingList(input: {
   }
 
   const items: ListItem[] = []
-  for (const [code, need] of collectNeeds(regular, input.covered)) {
+  for (const [code, need] of collectNeeds(regular)) {
     const entry = getEntry(code)
     if (!entry) continue
     const needed = roundQty(need.needed)
@@ -110,4 +113,13 @@ export function buildShoppingList(input: {
     .map((i) => ({ sku: i.entry.sku, qty: i.packages, code: i.code }))
 
   return { toBuy, staples, pending: pending.sort(byName), cart }
+}
+
+/**
+ * Why the cart is empty: "in-home" when what is not marked is already covered by
+ * what is at home (usually after buying), "marked" when the person marked it all.
+ */
+export function emptyCartReason(list: ShoppingList): "in-home" | "marked" {
+  const items = [...list.toBuy.flatMap((g) => g.items), ...list.staples]
+  return items.some((i) => !i.alreadyHave) ? "in-home" : "marked"
 }

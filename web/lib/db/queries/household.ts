@@ -1,7 +1,7 @@
-import { asc, eq, inArray } from "drizzle-orm"
+import { and, asc, eq, inArray } from "drizzle-orm"
 
 import { db } from "@/lib/db"
-import { household, person, routineAttendance, routineSlot } from "@/lib/db/schema"
+import { household, person, personBodyData, routineAttendance, routineSlot } from "@/lib/db/schema"
 import type { Restriction } from "@/lib/types"
 import { type PersonSnapshot, type RoutineSlot, fullRoutine } from "@/lib/week-builder"
 
@@ -68,4 +68,26 @@ export async function loadMaxRepeats(householdId: string): Promise<number> {
     .from(household)
     .where(eq(household.id, householdId))
   return row?.maxRepeats ?? 2
+}
+
+/**
+ * One person of the household with their stored body data, if any. Only for the
+ * owner (assertCan "view_body_data"): no shared-link screen calls this (rule 8).
+ */
+export async function loadPersonWithBodyData(householdId: string, personId: string) {
+  const [row] = await db
+    .select({ person, body: personBodyData, consentAt: household.bodyDataConsentAt })
+    .from(person)
+    .innerJoin(household, eq(person.householdId, household.id))
+    .leftJoin(personBodyData, eq(personBodyData.personId, person.id))
+    .where(and(eq(person.id, personId), eq(person.householdId, householdId)))
+  return row ?? null
+}
+
+export async function loadBodyDataConsent(householdId: string): Promise<Date | null> {
+  const [row] = await db
+    .select({ at: household.bodyDataConsentAt })
+    .from(household)
+    .where(eq(household.id, householdId))
+  return row?.at ?? null
 }

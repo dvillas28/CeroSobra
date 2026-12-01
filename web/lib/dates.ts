@@ -9,6 +9,7 @@ const TIME_ZONE = "America/Santiago"
 const MEAL_ENDS_AT_HOUR: Record<Meal, number> = { lunch: 16, dinner: 23 }
 
 const WEEKDAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+const LONG_WEEKDAYS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 function toUtc(date: string): Date {
@@ -38,6 +39,11 @@ export function weekDates(start: string): string[] {
 export function formatDay(date: string): string {
   const d = toUtc(date)
   return `${WEEKDAYS[weekdayOf(date)]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
+}
+
+/** "miércoles 2". */
+export function formatDayLong(date: string): string {
+  return `${LONG_WEEKDAYS[weekdayOf(date)]} ${toUtc(date).getUTCDate()}`
 }
 
 const chileParts = new Intl.DateTimeFormat("en-CA", {

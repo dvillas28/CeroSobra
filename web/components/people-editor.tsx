@@ -1,15 +1,18 @@
 "use client"
 
 import { CircleAlert, Pencil, User, UserPlus } from "lucide-react"
+import Link from "next/link"
 import { useState, useTransition } from "react"
 
 import { savePeople } from "@/app/onboarding/people/actions"
 import { type PersonDraft, PersonForm } from "@/components/person-form"
+import { UnsavedChanges } from "@/components/unsaved-changes"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { AGE_BAND_LABELS } from "@/lib/labels"
 import { type PeopleError, type PersonInput, PEOPLE_MESSAGES, describePerson, findPeopleError } from "@/lib/people"
 import { parseDecimal } from "@/lib/portion"
+import { cn } from "@/lib/utils"
 
 function newDraft(): PersonDraft {
   return {
@@ -34,15 +37,25 @@ function toInput(draft: PersonDraft): PersonInput {
     restrictions: draft.restrictions,
     excludedCodes: draft.excludedCodes,
     manualFactor: text ? (parseDecimal(text) ?? Number.NaN) : undefined,
+    bodyFactor: draft.bodyFactor,
   }
 }
 
-export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
+/** `place` "settings" is Ajustes del hogar: it saves and goes back there. */
+export function PeopleEditor({
+  initial,
+  place = "onboarding",
+}: {
+  initial: PersonDraft[]
+  place?: "onboarding" | "settings"
+}) {
   const [drafts, setDrafts] = useState<PersonDraft[]>(initial.length > 0 ? initial : [newDraft()])
   const [openKey, setOpenKey] = useState<string | null>(initial.length > 0 ? null : drafts[0]?.key)
   const [error, setError] = useState<PeopleError | null>(null)
   const [status, setStatus] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const [saved] = useState(() => JSON.stringify(initial.map(toInput)))
+  const dirty = place === "settings" && JSON.stringify(drafts.map(toInput)) !== saved
 
   /** Validates everyone; a problem opens the person it belongs to. */
   function check(): boolean {
@@ -84,7 +97,7 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
     const people = drafts.map(toInput)
     startTransition(async () => {
       try {
-        const result = await savePeople(people)
+        const result = await savePeople(people, place)
         if (result?.error) setError({ message: result.error, index: null, field: null })
       } catch (e) {
         // redirect() is thrown on purpose; anything else is unexpected.
@@ -109,6 +122,7 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
                 errors={errorInCard && error.field ? { [error.field]: error.message } : {}}
                 onChange={(next) => setDrafts(drafts.map((d) => (d.key === next.key ? next : d)))}
                 onRemove={() => removePerson(draft.key)}
+                bodyDataHref={place === "settings" && draft.id ? `/settings/people/${draft.id}` : undefined}
               />
             </li>
           ) : (
@@ -153,9 +167,16 @@ export function PeopleEditor({ initial }: { initial: PersonDraft[] }) {
         </Alert>
       )}
 
-      <div className="flex justify-end border-t border-border pt-6">
+      <UnsavedChanges dirty={dirty && !pending} saveLabel="Guardar personas" />
+
+      <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
+        {place === "settings" && (
+          <Link href="/settings" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:mr-auto sm:w-fit")}>
+            Volver a Ajustes del hogar
+          </Link>
+        )}
         <Button onClick={saveAndContinue} disabled={pending} className="w-full sm:w-fit">
-          Continuar a la rutina
+          {place === "settings" ? "Guardar personas" : "Continuar a la rutina"}
         </Button>
       </div>
     </div>

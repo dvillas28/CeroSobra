@@ -1,13 +1,16 @@
-import { Archive, Flag, Info, Printer, ShoppingBasket } from "lucide-react"
+import { Archive, Flag, Info, Lock, Printer, ShoppingBasket } from "lucide-react"
 import Link from "next/link"
 
 import { BuildCartButton } from "@/components/build-cart-button"
 import { ListItem } from "@/components/list-item"
 import { buttonVariants } from "@/components/ui/button"
 import { CART_MESSAGES } from "@/lib/cart-link"
-import type { ShoppingList as List } from "@/lib/shopping-list"
+import { emptyCartReason, type ShoppingList as List } from "@/lib/shopping-list"
 
 export type ListPermissions = { canMarkHave: boolean; canBuildCart: boolean }
+
+/** How the list is seen: by the owner (/week) or through a shared link (/h/{token}). */
+export type ListAccess = { base: string; token?: string; notAllowed?: string }
 
 function Section({
   icon: Icon,
@@ -43,10 +46,12 @@ export function ShoppingList({
   list,
   weekId,
   permissions,
+  access = { base: "/week" },
 }: {
   list: List
   weekId: string
   permissions: ListPermissions
+  access?: ListAccess
 }) {
   const marked = [...list.toBuy.flatMap((g) => g.items), ...list.staples].filter((i) => i.alreadyHave).length
   const cartEmpty = list.cart.length === 0
@@ -63,7 +68,13 @@ export function ShoppingList({
                 </h3>
                 <ul className="flex flex-col">
                   {group.items.map((item) => (
-                    <ListItem key={item.code} item={item} weekId={weekId} canMarkHave={permissions.canMarkHave} />
+                    <ListItem
+                      key={item.code}
+                      item={item}
+                      weekId={weekId}
+                      canMarkHave={permissions.canMarkHave}
+                      token={access.token}
+                    />
                   ))}
                 </ul>
               </div>
@@ -79,7 +90,13 @@ export function ShoppingList({
           >
             <ul className="flex flex-col">
               {list.staples.map((item) => (
-                <ListItem key={item.code} item={item} weekId={weekId} canMarkHave={permissions.canMarkHave} />
+                <ListItem
+                  key={item.code}
+                  item={item}
+                  weekId={weekId}
+                  canMarkHave={permissions.canMarkHave}
+                  token={access.token}
+                />
               ))}
             </ul>
           </Section>
@@ -108,15 +125,28 @@ export function ShoppingList({
           {permissions.canBuildCart && (
             <BuildCartButton
               weekId={weekId}
+              token={access.token}
               disabled={cartEmpty}
-              disabledReason={cartEmpty ? CART_MESSAGES.nothing : undefined}
+              disabledReason={
+                cartEmpty
+                  ? emptyCartReason(list) === "in-home"
+                    ? CART_MESSAGES.inHome
+                    : CART_MESSAGES.nothing
+                  : undefined
+              }
             />
+          )}
+          {access.notAllowed && (
+            <p className="flex items-start gap-2 text-sm text-muted-foreground">
+              <Lock className="mt-0.5 size-4 shrink-0 stroke-[1.75]" aria-hidden />
+              {access.notAllowed}
+            </p>
           )}
           <p className="text-sm text-muted-foreground">Abre tu carrito en jumbo.cl. Precio y stock los ves allá.</p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <Link href="/week/list/print" className={buttonVariants({ variant: "link", className: "w-fit px-0" })}>
+          <Link href={`${access.base}/list/print`} className={buttonVariants({ variant: "link", className: "w-fit px-0" })}>
             <Printer aria-hidden />
             Imprimir lista
           </Link>

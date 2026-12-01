@@ -1,13 +1,13 @@
 import { MealCard, type SlotView } from "@/components/meal-card"
+import type { MealView } from "@/components/week-meal-row"
 import { formatDay, isMealPast, todayInChile, weekDates } from "@/lib/dates"
-import type { WeekMealView } from "@/lib/db/queries/week"
 import { mealKey, normalizeDishName } from "@/lib/menu-validate"
 import { MEALS } from "@/lib/week-builder"
 
 const MEAL_TITLES = { lunch: "Almuerzo", dinner: "Cena" } as const
 
 /** Every slot of the week: a meal, nobody at home, or already past when the week was built. */
-export function weekSlots(start: string, meals: WeekMealView[], createdAt: Date, now: Date) {
+export function weekSlots(start: string, meals: MealView[], createdAt: Date, now: Date) {
   const byKey = new Map(meals.map((m) => [mealKey(m), m]))
   const counts = new Map<string, number>()
   for (const m of meals) {
@@ -38,11 +38,13 @@ export function WeekGrid({
   meals,
   createdAt,
   canChangeDish,
+  base = "/week",
 }: {
   start: string
-  meals: WeekMealView[]
+  meals: MealView[]
   createdAt: Date
   canChangeDish: boolean
+  base?: string
 }) {
   const now = new Date()
   const today = todayInChile(now)
@@ -67,6 +69,7 @@ export function WeekGrid({
                 slot={d.slots[i]}
                 today={d.date === today}
                 canChangeDish={canChangeDish}
+                base={base}
               />
             ))}
           </div>
@@ -84,6 +87,7 @@ export function WeekGrid({
                 today={d.date === today}
                 heading={MEAL_TITLES[MEALS[i]]}
                 canChangeDish={canChangeDish}
+                base={base}
               />
             ))}
           </section>

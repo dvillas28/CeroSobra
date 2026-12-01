@@ -6,6 +6,7 @@ import {
   WEEK_START_MESSAGES,
   buildWeekMeals,
   fullRoutine,
+  nextWeekStartMessage,
   staplesToMark,
   validateWeekStart,
   weekSummaryParts,
@@ -147,5 +148,20 @@ describe("weekSummaryParts", () => {
       "lun 30 nov – dom 6 dic",
       "1 comida en casa",
     ])
+  })
+})
+
+describe("validateWeekStart with the current week", () => {
+  const base = { today: "2026-12-02", maxRepeats: 2, guests: {} }
+
+  it("does not let the next week start before the current one ends", () => {
+    expect(validateWeekStart({ ...base, start: "2026-12-03", earliest: "2026-12-07" })).toBe(
+      nextWeekStartMessage("2026-12-07"),
+    )
+    expect(nextWeekStartMessage("2026-12-07")).toContain("lun 7 dic")
+  })
+
+  it("accepts the day after the current week ends", () => {
+    expect(validateWeekStart({ ...base, start: "2026-12-07", earliest: "2026-12-07" })).toBeNull()
   })
 })

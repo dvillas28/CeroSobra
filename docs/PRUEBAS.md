@@ -173,3 +173,194 @@ La versión publicada del prototipo (https://claude.ai/artifact/EUgkGccgu8Vu2Svw
 | 2 | Pantalla del carrito | Ver `/week/cart` | Indicador en el paso 3; "Abrir carrito en Jumbo" (único botón principal), "Copiar enlace", el enlace visible, el aviso "Revisa tu carrito: Jumbo puede omitir productos no disponibles." antes de la lista, "Lista enviada (15 productos)" con "para lun cena, …" y "Ver ficha"; "Guardamos tu compra…" con "Ir a Mi semana" y "Volver a la lista" | ✅ La lista enviada salía en el orden de los SKU; se ordenó por categoría, como la lista |
 | 3 | Copiar enlace | "Copiar enlace" | "Copiaste el enlace del carrito." en su propia línea, bajo el enlace, sin mover los botones ni cambiar el tamaño de la tarjeta | ✅ Tras la revisión del autor: antes el mensaje aparecía bajo el botón, ensanchaba su columna y agrandaba la tarjeta; ahora la línea queda reservada (tarjeta de 178 px y botón de 164 px, antes y después de copiar) |
 | 4 | Carrito de invitado | Abrir el enlace en el perfil incógnito | Jumbo carga los 15 productos con sus cantidades (suma de `qty` = 23) | ✅ "15 productos (23 unidades)" |
+
+## 2026-11-30 · Primer despliegue en producción (DB-01 y VC-01)
+
+- **Qué se probó:** el flujo del nivel 1 en https://p3-iic-103-g.vercel.app, desplegado desde `main` (PR #27), con la rama `production` de Neon conectada por la integración Neon ↔ Vercel. Se usó una cuenta de prueba nueva (`prueba-produccion-20261130@example.com`) en el perfil incógnito del navegador, en computador (1280 × 800).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Portada | Abrir la URL de producción | Portada de CeroSobra con "Crear cuenta" e "Iniciar sesión" | ✅ |
+| 2 | Crear cuenta | "Crear cuenta" con correo y contraseña | `POST /api/auth/sign-up/email` responde 200 y se abre `/onboarding/people`, así que Better Auth y la base de producción funcionan | ✅ |
+| 3 | Primer uso | Una persona ("Prueba", adulto, normal) → rutina por defecto → inicio lun 30 nov | Cada paso guarda y avanza; el resumen dice "lun 30 nov – dom 6 dic · 14 comidas en casa" | ✅ |
+| 4 | Menú con Gemini | "Armar menú de la semana" | "Tu menú está listo. Revísalo y cambia lo que no te guste." y ninguna comida "Sin plato todavía" | ✅ |
+| 5 | Lista | "Ver lista de compras" | Secciones por categoría y básicos; "22 productos van al carrito · 3 marcados" | ✅ |
+| 6 | "Ya lo tengo" | Marcar y desmarcar Brócoli | El resumen pasa a 21 / 4 y vuelve a 22 / 3 | ✅ |
+| 7 | Carrito | "Armar carrito en Jumbo" | `/week/cart` con "Lista enviada (22 productos)", el aviso fijo y un enlace con 22 SKU y 23 unidades | ✅ |
+| 8 | Carrito de invitado | Borrar cookies y almacenamiento de jumbo.cl → abrir el enlace | Jumbo carga "22 productos (23 unidades)" | ✅ El primer intento mostró 27 productos (31 unidades), porque el perfil incógnito conservaba el carrito de invitado de la prueba local; después de borrar cookies y almacenamiento, el carrito coincidió con el enlace |
+
+## 2026-11-30 · Favicon de CeroSobra
+
+- **Qué se probó:** el favicon servido por el build local, con una visita a la portada en Firefox y una página de prueba que renderiza el ícono a 16 y 32 px.
+- **Lint y build:** `npm run lint` y `npm run build` terminaron sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Favicon de la app | Abrir la portada y revisar el HTML de `/` y `/sign-in`. Solicitar la URL del ícono declarada por cada página. | Ambas páginas declaran un solo favicon y apuntan al mismo SVG. | ✅ Ambas apuntan a `/icon.svg` con el mismo identificador de versión. El recurso responde 200 como `image/svg+xml`. |
+| 2 | Lectura a tamaño de pestaña | Cargar el SVG servido en Firefox a 16 × 16 y 32 × 32 px. | Se distinguen los cubiertos cruzados en hierba oscura sobre el fondo brote. | ✅ Se renderizaron ambos tamaños y se distinguieron el símbolo y el fondo. |
+
+## 2026-11-30 · Mi semana, comí afuera, correr plato y lo que hay en casa (APP-07, Tasks 17 a 20)
+
+- **Qué se probó:** `/week`, `/week/meals/[mealId]/ate-out`, `/week/meals/[mealId]/move` y `/week/list` en local, con la rama `dev` de Neon y una cuenta de prueba nueva (`prueba-app07-20261130@example.com`, en el perfil incógnito para no tocar la semana del autor): Cami y Seba, adultos, rutina por defecto, semana lun 30 nov – dom 6 dic armada con Gemini. La prueba se hizo el lun 30 nov entre las 18:20 y las 18:35 (hora de Chile), con la ventana a 647 × 952.
+- **Lint, typecheck y pruebas:** `npm run lint`, `npm run typecheck` y `npm run test` (152 pruebas) terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Mi semana antes de comprar | Abrir "Mi semana" | "lun 30 nov – dom 6 dic · quedan 13 comidas", "Armar semana siguiente", "qué hacer hoy", la comida de hoy con "Usa: …", "Comí afuera" (único botón principal) y "Cambiar plato"; las comidas que quedan con quiénes comen, tiempo y minutos; "Todavía no armas el carrito de esta semana." y "Todavía no sobra nada de los envases…" | ✅ |
+| 2 | Comí afuera sin marcar a nadie | "Comí afuera" en mar 1 almuerzo → "Marcar comí afuera" sin casillas | "Marca al menos a una persona para continuar." y no se guarda | ✅ |
+| 3 | Comí afuera de uno antes de comprar | Marcar a Seba → "Marcar comí afuera" | Vuelve a Mi semana con "Listo. Seba comió afuera: el plato se cocina igual para el resto."; la fila dice "Cami · …" y "Comió afuera: Seba"; en la lista, el spaghetti pasa de "Te sobrarán ~220 g" a "~310 g" (una porción de 90 g menos) | ✅ |
+| 4 | Invitados durante la semana | Tres clics rápidos en "+" de dom 6 cena → recargar; luego tres en "−" | Cada clic cuenta y, al recargar, queda el número que se veía | ✅ Antes, dos clics rápidos guardaban 1 en vez de 2; ahora el número cambia al instante y los guardados van en orden |
+| 5 | Lista después de comprar | "Armar carrito en Jumbo" → volver a la lista | Todo dice "Ya está en casa", "0 productos van al carrito" y el botón desactivado con "Lo que necesitan las comidas que quedan ya está en casa…" | ✅ La primera vez quedó la carne molida ×1, porque la lista contaba la porción de Seba (que comió afuera antes de comprar); ahora la lista cuenta solo a quienes comen en casa |
+| 6 | Mi semana después de comprar | Abrir "Mi semana" | "Carrito armado el lun 30 nov · 33 productos." con "Ver lo que enviaste a Jumbo"; la comida de hoy agrega "Todo ya está en casa."; "En casa" lista los sobrantes de los envases (arroz ~320 g, …) | ✅ |
+| 7 | Comí afuera de todos después de comprar | Marcar a Cami y Seba en mar 1 cena (Tortilla de zapallo italiano) | Se abre "El plato quedó pendiente", con el aviso de perecibles (zapallo italiano y cebolla), las comidas posteriores donde cabe y "A la semana siguiente" | ✅ Como la semana está llena, cada opción avisa qué plato pasa a la semana siguiente |
+| 8 | Correr con cascada | Elegir "Jueves 3, almuerzo" → "Correr plato" | "Tortilla de zapallo italiano quedó para el jueves 3, almuerzo."; cada plato siguiente se corre una comida y el último (Chuleta de cerdo con puré) queda pendiente para la semana siguiente, con "Correr plato" | ✅ |
+| 9 | Dos pestañas a la vez | Abrir "Correr plato" del mismo pendiente en dos pestañas → correr en la primera → correr en la segunda | La segunda no cambia nada, muestra "Alguien cambió la semana mientras la editabas. Revisa cómo quedó y vuelve a intentarlo." y se actualiza con el nuevo pendiente | ✅ |
+
+## 2026-11-30 · Cambiar plato (APP-07, Task 21)
+
+- **Qué se probó:** `/week/meals/[mealId]/change` desde el menú y desde Mi semana, con la misma cuenta de prueba y la compra ya hecha, en computador (1280 × 900).
+- **Lint, typecheck y pruebas:** `npm run lint`, `npm run typecheck` y `npm run test` (157 pruebas) terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Pantalla | "Cambiar plato" en el jue 3 almuerzo desde el menú | "Jueves 3, almuerzo · hoy está: Merluza apanada con puré", las reglas ("normal · hasta 45 min", "comen Cami, Seba"), "Del recetario de tu hogar · 13 platos" con las recetas que cumplen, cada una con minutos, veces en el menú (máx. 2), "Aprovecha: …" y "Hay que comprar: …", primero las que usan más de lo que hay en casa; "Generar plato nuevo con IA" como único botón principal y el aviso "Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta." | ✅ La receta actual no aparece |
+| 2 | Usar un plato del recetario | "Usar este plato" en Tacos de porotos negros | Vuelve al menú con "Cambiaste a Tacos de porotos negros: la lista se recalculó."; la lista se recalcula y el carrito trae solo lo que falta | ✅ "1 producto va al carrito" (carne molida, porque el Pastel de choclo quedó en la cena del dom 6, que tiene 2 invitados) |
+| 3 | Generar con IA | "Generar plato nuevo con IA" en el sáb 5 almuerzo desde Mi semana | Mientras corre: "Buscando un plato que cumpla las reglas de esta comida…"; luego Mi semana con "Cambiaste a Merluza con puré: la lista se recalculó." | ✅ Unos 6 s |
+| 4 | Menú con los estados nuevos | Ver el menú | La comida pendiente lleva el borde de tomate y la etiqueta "Pendiente"; ninguna comida sin nadie que coma muestra "No pudimos armar un menú…" | ✅ |
+
+## 2026-11-30 · Semana siguiente, repetir el menú y Ajustes del hogar (APP-07, Task 22)
+
+- **Qué se probó:** `/settings`, `/settings/people`, `/settings/routine` y `/week/new` con la misma cuenta de prueba, que tenía un plato pendiente (Garbanzos con arroz) en la semana lun 30 nov – dom 6 dic, en computador (1280 × 900).
+- **Lint, typecheck, pruebas y build:** `npm run lint`, `npm run typecheck`, `npm run test` (164 pruebas) y `npm run build`, ejecutados desde `web/` con el servidor de desarrollo detenido, terminan sin errores.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Ajustes del hogar | Abrir "Ajustes del hogar" en la barra lateral | Personas (Cami y Seba con su porción, "Editar personas"), Rutina ("Editar rutina") y Mismo plato con "Guardar máximo de repeticiones" como único botón principal | ✅ La primera carga mostró un aviso de hidratación de Next porque la barra lateral se editó con el servidor corriendo; después de reiniciar el servidor no volvió a aparecer |
+| 2 | Máximo de repeticiones | Escribir 9 → guardar; luego 3 → guardar | Con 9: "Elige cuántas veces se puede repetir un plato, entre 1 y 7."; con 3: "Guardaste el máximo de repeticiones." | ✅ |
+| 3 | Editar la rutina | "Editar rutina" → martes almuerzo a "rápido" → "Guardar rutina" | Vuelve a Ajustes con "Guardaste la rutina. Se usa al armar la semana siguiente." | ✅ |
+| 4 | Editar personas | "Editar personas" → "Guardar personas" | Vuelve a Ajustes con "Guardaste las personas de tu casa."; hay "Volver a Ajustes del hogar" | ✅ |
+| 5 | Semana siguiente | "Armar semana siguiente" en Mi semana | Primer día lun 7 dic (el día después de la semana actual) y el resumen "lun 7 dic – dom 13 dic · 14 comidas en casa · 1 plato pendiente de la semana pasada" | ✅ |
+| 6 | Repetir el menú | "Repetir el menú de la semana pasada" | Mientras corre: "Copiando el menú de la semana pasada…"; luego el menú nuevo con el pendiente en la primera comida (lun 7 almuerzo), cada plato en el mismo día y comida, y el martes almuerzo sin plato (Tallarines dura 30 min y ahora es rápido), con "Repetimos el menú de la semana pasada…" y "Volver a armar el menú" | ✅ El pendiente también se copiaba como plato normal de su comida original (mar cena); ahora solo se copian platos que se cocinaron en su comida |
+| 7 | Lista con el pendiente | Abrir la lista de la semana nueva | "Ya en casa por un plato pendiente" con los ingredientes de Garbanzos con arroz para "Lun almuerzo"; el resto se compra descontando lo que sobra en casa | ✅ La primera vez salió "0 productos van al carrito", porque las comidas que quedaban de la semana anterior (la prueba fue el lunes) no se descontaban de lo que hay en casa; ahora sí y salen 11 productos |
+| 8 | Mi semana con el pendiente | Abrir Mi semana | "Próxima comida · lunes 7 · almuerzo" y "Garbanzos con arroz quedó pendiente la semana pasada. Sus ingredientes ya están en casa y lo tienes el lunes 7 en el almuerzo." | ✅ Decía "en la almuerzo"; corregido |
+| 9 | Armar con IA | "Armar semana siguiente" → "Armar menú de la semana" | Se cierra la semana anterior y el menú del lun 14 – dom 20 dic queda con 14 platos y "Tu menú está listo…" | ✅ Unos 15 s |
+
+## 2026-11-30 · Revisión del autor: días agrupados en Mi semana (APP-07)
+
+- **Qué se probó:** "Lo que queda de la semana" en `/week`, en computador (1536 × 960) y celular (iPhone 12 Pro), con la cuenta de prueba.
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Días agrupados | Ver "Lo que queda de la semana" | Cada día aparece una vez a la izquierda ("lun 14 dic"), con su almuerzo y su cena juntos a la derecha, cada uno encabezado por "Almuerzo" o "Cena"; la línea separa días, no comidas | ✅ Antes el día se repetía en cada comida y la línea separaba también el almuerzo de la cena |
+| 2 | Celular | Ver la misma sección en iPhone 12 Pro | El día queda arriba de sus dos comidas, sin scroll horizontal | ✅ |
+
+## 2026-11-30 · Revisión del autor: cambios sin guardar en Ajustes del hogar (APP-07)
+
+- **Qué se probó:** `/settings/people` y `/settings/routine` con la cuenta de prueba, en celular (647 × 952).
+- **Lint, typecheck, pruebas y build:** sin errores (164 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Aviso | "Agregar persona" en Personas | Antes del botón: "Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos." | ✅ Antes no había ningún aviso y el cambio se perdía al volver |
+| 2 | Volver y seguir editando | "Volver a Ajustes del hogar" → "Seguir editando" | Abre el diálogo "¿Sales sin guardar?" con el foco en "Seguir editando"; al tocarlo se cierra y se queda el borrador | ✅ Tras la revisión del autor, el diálogo del navegador se reemplazó por uno con el diseño de la app (`AlertDialog`) |
+| 3 | Salir por la navegación | "Menú" en la barra lateral → "Salir sin guardar"; en celular, la pestaña "Lista" con el máximo de repeticiones cambiado | Abre el mismo diálogo y, al salir, va al menú sin guardar; en celular el diálogo ocupa el ancho con los botones uno sobre otro | ✅ |
+| 4 | Guardar | Cambiar un tiempo en Rutina → "Guardar rutina" | Aparece el aviso; al guardar vuelve a Ajustes con "Guardaste la rutina…" sin preguntar | ✅ |
+| 5 | Sin cambios | Abrir Personas → "Volver a Ajustes del hogar" | Vuelve sin preguntar | ✅ |
+
+## 2026-11-30 · Revisión del autor: la semana siguiente empieza cuando termina la actual (APP-07)
+
+- **Qué se probó:** `/week/new` con la cuenta de prueba, cuya semana activa va del lun 14 al dom 20 dic, en computador (1536 × 960).
+- **Lint, typecheck, pruebas y build:** sin errores (166 pruebas, con dos nuevas de `validateWeekStart`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Fecha por defecto | Abrir "Armar semana siguiente" | Primer día lun 21 dic, que también es el mínimo del calendario | ✅ |
+| 2 | Día antes de que termine la semana | Escribir 16 dic → "Armar menú de la semana" | Bajo "Primer día": "La semana siguiente empieza cuando termina la actual. Elige el lun 21 dic o un día posterior para continuar."; no se crea ninguna semana | ✅ Antes se podía elegir y los días que quedaban de la semana actual dejaban de verse en Mi semana |
+
+## 2026-11-30 · Enlaces compartidos y porción con datos del cuerpo (APP-08, Tasks 23 a 25)
+
+- **Qué se probó:** `/settings/links`, `/h/[token]` (Mi semana, menú, lista, comí afuera y cambiar plato), `/settings/people/[personId]` y la sección "Datos del cuerpo" de `/settings`, en local con la rama `dev` de Neon y la cuenta de prueba de APP-07 (`prueba-app07-20261130@example.com`, perfil incógnito), semana lun 14 – dom 20 dic. Computador (1280 × 800) y celular (iPhone 12 Pro). Las páginas por enlace se pidieron también con `curl`, sin cookies, para comprobar que no hace falta sesión y que la respuesta no trae datos de más; las Server Actions se llamaron directamente con su identificador y el token. Lo guardado se revisó con consultas a Neon.
+- **Lint, typecheck, pruebas y build:** sin errores (182 pruebas, con las nuevas de `permissions`, `share-token`, `shared-view` y `resolveFactor`).
+- **Observación:** durante la prueba, la conexión a Neon falló de forma intermitente (`NeonDbError: fetch failed`, también en consultas sueltas fuera de la app); al recargar, las páginas cargaron. No es un error de esta rama.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Crear enlace sin decir para quién | Ajustes › Administrar enlaces → "Crear enlace" con el campo vacío | "Escribe para quién es el enlace, así lo reconoces después." bajo el campo | ✅ |
+| 2 | Crear enlace con permisos por defecto | Escribir "Seba y Flo" (aparece el aviso de cambios sin guardar) → "Crear enlace" | "Creaste el enlace. Cópialo y compártelo con tu casa." y la tarjeta "Seba y Flo · activo · …/h/OJmR3eAv · vence el lun 7 dic · Puede: comí afuera, ya lo tengo"; token de 22 caracteres | ✅ |
+| 3 | Vista por enlace | "Ver como lo ve la casa" | Sin Ajustes ni "Armar semana siguiente" ni invitados; aviso "Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo"."; "Estás viendo la semana como el resto de la casa"; solo "Comí afuera" en cada comida; al pie: ""Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami." | ✅ |
+| 4 | Sin sesión y sin datos de más (regla 8) | `curl` sin cookies a `/h/{token}`, `/list`, `/menu`, `/meals/…/ate-out` y `/meals/…/change`, buscando `factor`, `portionFactor`, `restrictions`, `excludedCodes`, `weightKg`, `heightCm`, `email` | Las 5 páginas responden con el aviso del enlace y sin ninguna de esas claves; `/change` muestra el aviso de permiso no habilitado | ✅ |
+| 5 | "Ya lo tengo" por enlace | Lista por enlace → marcar Cebolla → recargar sin cookies | Queda "Ya lo tienes · no va al carrito"; sin "Armar carrito en Jumbo" y con su aviso de permiso | ✅ |
+| 6 | "Comí afuera" por enlace | Lun 14 almuerzo → marcar a Seba → "Marcar comí afuera" | Vuelve a `/h/{token}` con "Listo. Seba comió afuera: el plato se cocina igual para el resto." | ✅ |
+| 7 | Acción no habilitada llamada directamente | Llamar a `changeDish` y `buildCart` con el identificador de la Server Action y el token del enlace | Ambas devuelven el aviso de permiso no habilitado y no cambian nada | ✅ ""Cambiar plato" no está habilitado en este enlace…" y ""Armar carrito en Jumbo" no está habilitado…" |
+| 8 | Revocar | "Revocar enlace" → diálogo "¿Revocas el enlace de Seba y Flo?" → "Revocar enlace" | "Revocaste el enlace: quien lo abra verá que ya no está activo"; la tarjeta pasa a "revocado · revocado el lun 30 nov"; `/h/{token}` y un token inventado muestran solo "Este enlace ya no está activo"; `toggleAlreadyHave` con ese token devuelve el mismo aviso | ✅ |
+| 9 | Enlace con todos los permisos, en celular | Crear "Abuela" con "Cambiar un plato", "Armar el carrito en Jumbo" y 1 día → abrir en iPhone 12 Pro → Mar 15 almuerzo › Cambiar plato › "Usar este plato" | Barra superior "enlace compartido · Salir" y 3 pestañas; el aviso nombra los 4 permisos; el cambio vuelve a `/h/{token}` con "Cambiaste a Tacos de porotos negros: la lista se recalculó." | ✅ |
+| 10 | Datos del cuerpo incompletos | Ajustes › Editar personas › Seba › "Calcular la porción con sus datos (opcional)" → "Guardar porción" vacío | "Completa peso, altura, edad, sexo y actividad para calcular la porción, o elige cuánto come." | ✅ |
+| 11 | Sin consentimiento | 82 kg, 180 cm, 28 años, Hombre, Moderada → "Calcular porción" → "Guardar porción" | Calcular no hace peticiones ("Según sus datos, su porción es grande (1,4×)"); la petición al guardar lleva solo `{factor: 1.4, adjusted: false, consent: false}`; en Neon, Seba queda con 1,40 y `factor_source = body`, y `person_body_data` no tiene fila | ✅ |
+| 12 | Con consentimiento | Mismos datos con actividad Ligera → marcar "Acepto guardar estos datos…" → "Guardar porción" | La petición lleva el cuerpo; hay fila en `person_body_data`, el hogar queda con consentimiento y el factor lo recalcula el servidor (1,25×); aparece "Datos guardados" | ✅ |
+| 13 | Borrar datos | "Borrar sus datos del cuerpo" → confirmar | "Borramos los datos del cuerpo de Seba. Su porción queda en 1,25×."; sin fila y el factor queda | ✅ Primero el formulario conservaba lo escrito y quedaba como "cambios sin guardar" (la página no se reiniciaba); corregido |
+| 14 | Guardar personas no pisa la porción | Editar personas → "Guardar personas" | Seba sigue con porción 1,25× | ✅ |
+| 15 | Retirar consentimiento | Guardar datos con consentimiento → Ajustes del hogar › "Retirar consentimiento" → confirmar | "Retiraste el consentimiento: borramos los datos del cuerpo de tu hogar. Las porciones quedan como estaban."; sin filas, sin consentimiento y la sección desaparece | ✅ |
+| 16 | El enlace no nombra a nadie | Cuenta de prueba: crear "Prueba sin nombre" con los permisos por defecto → abrir `/h/{token}` en un perfil sin sesión → Mi semana y Lista | Aviso "Entraste con un enlace compartido. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo"."; al pie de Mi semana: "… Si los necesitas, pídeselo a quien te compartió el enlace."; en la Lista: ""Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace."; ningún alias del hogar en esos avisos | ✅ Ajustado tras la revisión del autor: antes se mostraba el alias de la primera persona del hogar, que no siempre es quien comparte |
+| 17 | Pantallas de APP-08 en tema oscuro (tras traer APP-06 de `dev`) | Cuenta de prueba, "Oscuro" en el selector de tema → `/settings/links`, `/h/{token}` en computador (1280 px) y celular (iPhone SE), `/settings/people/[personId]` guardando datos con consentimiento y la sección "Datos del cuerpo" de `/settings` | Fondos, bordes y textos con los tokens oscuros; etiquetas "activo"/"revocado", franja punteada del enlace, avisos con candado y "Revocar enlace"/"Retirar consentimiento" legibles; el selector de tema aparece también en la vista por enlace (barra lateral y menú del celular, junto a "enlace compartido · Salir") | ✅ Todo con contraste legible; sin colores fijos fuera de los tokens |
+| 18 | Selector de tema sin la etiqueta "Tema" (pedido del autor) | Abrir `/week` y `/h/{token}` en computador (1280 px), tema oscuro | Al pie de la barra lateral solo los tres íconos (Sistema, Claro, Oscuro), con el primero alineado con los íconos de la navegación; el grupo sigue llamándose "Tema" para lectores de pantalla | ✅ Sin texto "Tema" visible; íconos alineados a 28 px, como los de la navegación; el grupo se anuncia como "Tema" |
+| 19 | Ícono junto a "CeroSobra" (pedido del autor) | `/week` en computador (1280 px) en claro y oscuro, y en celular (375 px); `/h/{token}` en celular a 375 y 360 px; `/h/{token}` con un token inexistente; `/sign-in` sin sesión | El ícono de la pestaña a la izquierda del nombre, centrado con los íconos de la navegación, con los colores del tema; la barra superior de la vista por enlace en una sola línea | ✅ Centro del ícono a 38 px, igual que los íconos del menú; en oscuro, fondo verde profundo y cubiertos verde claro; a 360 px la barra de la vista por enlace se partía en dos líneas, así que ahí el ícono se oculta bajo 400 px y queda en una; aparece en "Este enlace ya no está activo" y en `/sign-in` (revisado en el HTML, porque el navegador tenía sesión). El onboarding usa el mismo componente y no se abrió, porque necesita una cuenta sin hogar |
+
+## 2026-11-30 · Modo oscuro: selector de tema (APP-06, Task 2)
+
+- **Qué se probó:** el selector de tema y el tema oscuro "Tinta de noche" en `/week/menu`, con `npm run dev` en el puerto 3100 y la rama `dev` de Neon. Se usó la cuenta de prueba de APP-07 (Cami y Seba) en el perfil incógnito del navegador de vista previa, en computador (1536 × 960) y en celular (360 × 740).
+- **Lint, typecheck, pruebas y build:** sin errores (174 pruebas, con las 8 nuevas de `theme-tokens.test.ts`).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Elegir tema en computador | Barra lateral → "Oscuro" | El tema cambia al instante (fondo `#141B17`), la opción queda marcada (`aria-pressed`) y se guarda en el navegador | ✅ Al cargar por primera vez estaba marcado "Sistema" |
+| 2 | Sin destello al recargar | Con "Oscuro" elegido, recargar `/week/menu` | La página nunca se ve en claro: el script de `next-themes` va en el HTML antes de `<main>` y pone la clase `dark` antes de pintar | ✅ El script está antes de `<main>` y la clase `dark` está puesta al cargar el documento. La máquina estaba muy cargada, así que no se pudo limitar la red para verlo con calma |
+| 3 | "Sistema" en vivo | Elegir "Sistema" con el sistema emulado en claro → cambiar la emulación a oscuro | La app pasa de claro a oscuro sin recargar y "Sistema" sigue marcado | ✅ |
+| 4 | Teclado | Foco en "Sistema" → flecha derecha → Enter | El foco pasa a "Claro" con anillo hierba de 2 px visible y Enter lo elige | ✅ |
+| 5 | Celular | Ventana de 360 px → "Cambiar tema" → "Oscuro" | La barra superior no se desborda; el menú muestra Sistema, Claro y Oscuro (44 px cada una), con la elegida marcada; el ícono pasa a la luna | ✅ El menú usa la sombra `rgb(0 0 0 / 0.4)` en oscuro y la tinta en claro |
+| 6 | Pantallas sin navegación | Pedir `/`, `/sign-in` y `/sign-up` sin sesión | Cada una trae el script de tema, así que respeta el tema elegido | ✅ Comprobado en el HTML. No se vieron en el navegador para no cerrar la sesión de prueba |
+| 7 | Avisos de hidratación | Revisar la consola después de cargar y de cambiar el tema | Sin "Hydration failed" ni avisos de React | ✅ Solo hay avisos de precarga de CSS del servidor de desarrollo, que ya existían |
+| 8 | Impresión | En oscuro, abrir `/week/list/print` y revisar las hojas de estilo cargadas | La única regla `.dark` está dentro de `@media screen`, así que al imprimir se usan los tokens claros | ✅ En pantalla se ve oscura; al imprimir usa papel y tinta |
+
+## 2026-11-30 · Modo oscuro: pantallas e impresión (APP-06, Task 3)
+
+- **Qué se probó:** cada página de la app en tema oscuro, con la misma cuenta de prueba y servidor que en la Task 2. En cada página se corrió en el navegador una auditoría que calcula, para cada texto visible, su contraste contra el fondo real (mezclando las transparencias) y busca superficies claras que no respondan al tema. Antes se buscaron en el código colores escritos a mano (`#hex`, `bg-white`, `text-black`, sombras de Tailwind y colores de su paleta): no hay ninguno.
+- **Lint, typecheck, pruebas y build:** sin errores (174 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Semana y menú | Auditar `/week` y `/week/menu` en computador | Todo texto ≥ 4,5:1 (≥ 3:1 si es grande) y ninguna superficie clara | ✅ 129 textos en `/week`, sin fallas. `/week/menu` revisado también a ojo en la Task 2 |
+| 2 | Lista e impresión | Auditar `/week/list` y `/week/list/print`, en computador y en iPhone 12 Pro | Igual que el caso 1; etiquetas de destino, "Ya lo tienes" y casillas marcadas legibles | ✅ 142 y 54 textos sin fallas; la única superficie clara es el botón principal hierba, como corresponde |
+| 3 | Semana siguiente y Ajustes del hogar | Auditar `/week/new`, `/settings`, `/settings/people` y `/settings/routine` | Igual que el caso 1; campos y casillas con borde visible | ✅ Sin fallas. Bordes de campos en `#7A887F` (4,72:1 sobre el fondo) |
+| 4 | Comida | Auditar `/week/meals/[mealId]/change` y `/ate-out` | Igual que el caso 1 | ✅ Sin fallas. `/move` responde 404 con esa comida porque no está pendiente, y el 404 de Next también sale en oscuro |
+| 5 | Diálogo "¿Sales sin guardar?" | `/settings/people` → "Agregar persona" → "Menú" en la barra lateral | El diálogo se ve sobre la pantalla atenuada y lleva la sombra de `DESIGN.md` §4 | ❌ → ✅ El fondo del diálogo usaba `foreground/20`, que en oscuro es tinta clara y **aclaraba** la pantalla. Se agregó el token `--overlay` (tinta al 20 % en claro, negro al 60 % en oscuro) y el diálogo ahora usa `shadow-float`, que antes no tenía. En claro el fondo sigue igual que antes |
+| 6 | Impresión | Revisar las hojas de estilo cargadas en `/week/list/print` | El bloque `.dark` solo se aplica en pantalla | ✅ La única regla `.dark` está dentro de `@media screen` |
+| 7 | Carrito | Abrir `/week/cart` | — | ⚠️ No se revisó: la cuenta de prueba no ha armado el carrito y la página redirige a la lista. Usa los mismos componentes y tokens que la lista |
+
+Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al leer la sesión) y una vez el servidor de desarrollo no tomó un cambio de archivo, por la carga de la máquina. Se reintentó y se reinició el servidor; no son problemas del tema oscuro.
+
+## 2026-11-30 · Modo oscuro: correcciones de la revisión de la rama (APP-06)
+
+- **Qué se probó:** las correcciones que pidió la revisión final de la rama (un subagente revisor), en `/week` con la misma cuenta de prueba y en el CSS del build de producción.
+- **Lint, typecheck, pruebas y build:** sin errores (175 pruebas).
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | `color-scheme` al imprimir | Con "Oscuro" elegido, revisar el estilo de `<html>` | `next-themes` ya no escribe `color-scheme` en línea (`enableColorScheme={false}`); lo define `globals.css`, que vuelve a `light` fuera de pantalla | ✅ Sin estilo en línea; `color-scheme: dark` sale del CSS en pantalla. Antes el estilo en línea dejaba el esquema oscuro también al imprimir |
+| 2 | Variante `dark:` al imprimir | Buscar en el CSS del build las utilidades `dark:` | Quedan dentro de `@media screen`, como el bloque `.dark` | ✅ Por ejemplo `dark:has-data-checked:border-primary/20` está dentro de `@media screen` |
+| 3 | Opción elegida visible | Ver la opción marcada en el grupo "Tema" de la barra lateral | Además del fondo brote, un borde interior de 1 px en hierba (8,52:1 sobre la barra en oscuro; la prueba de tokens lo cubre en los dos temas) | ✅ |
+
+## 2026-11-30 · Instrucciones de instalación y ejecución local (APP-05)
+
+- **Qué se probó:** las instrucciones de la sección "Instalación y ejecución local" del `README.md` de la raíz, siguiéndolas en orden sobre un clon nuevo del repositorio (rama `docs/local-setup-instructions`) en una carpeta temporal, con Node 22.19. Se usaron los valores de `web/.env.local` del autor (rama `dev` de Neon), copiados sin mostrarlos.
+- **Lint, typecheck y build:** sin errores en el repositorio. En el clon, `npm run test` pasó las 191 pruebas.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Instalar desde cero | `git clone` → `cd web` → `npm install` | Se instalan las dependencias sin errores; el clon trae `.env.example` y no trae `.env.local` | ✅ 614 paquetes en 13 s; solo `.env.example` |
+| 2 | Variables de entorno | `cp .env.example .env.local` y completar los valores | Las 5 variables del `README.md` coinciden con las de `.env.example` y con las que lee el código (`DATABASE_URL`, `GEMINI_MODEL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`) | ✅ Coinciden. El `.env.local` del autor trae además `DATABASE_URL_UNPOOLED`, que agrega la integración de Neon y la app no usa |
+| 3 | Crear las tablas | `npm run db:migrate` | Drizzle lee `.env.local` y aplica las migraciones de `web/drizzle/` | ✅ "migrations applied successfully" (ya estaban aplicadas en esa rama, así que no hubo cambios) |
+| 4 | Pruebas sin servicios externos | `npm run test` | Pasan sin conectarse a la base ni a Gemini | ✅ 24 archivos y 191 pruebas |
+| 5 | Ejecutar y leer la base | `npm run dev` → abrir http://localhost:3000 en el navegador de vista previa con la sesión de la cuenta de prueba | La app abre en el puerto 3000 y muestra datos guardados en Neon | ✅ Se abrió `/week/menu` con el menú de Cami y Seba (lun 14 – dom 20 dic, 14 comidas) |
+| 6 | Crear cuenta en local | `POST /api/auth/sign-up/email` con un correo desechable (`readme-app05-…@example.com`) → abrir `/week` con la cookie recibida | Better Auth crea la cuenta y la sesión con `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`; sin hogar, `/week` lleva al primer uso | ✅ Cuenta creada sin verificar el correo; `/week` redirige a `/onboarding/people` ("Personas · CeroSobra"). La cuenta quedó en la rama `dev` de Neon. Se probó con la API porque los dos perfiles del navegador ya tenían una sesión abierta |
+| 7 | Sin Gemini | Revisar `web/lib/ai/menu-generate.ts` y `web/lib/menu-build.ts` | Sin `GEMINI_MODEL` o sin clave la app abre y marca el menú como no disponible, como dice el `README.md` | ✅ `AiUnavailableError` deja las comidas con `buildError = unavailable` y la pantalla lo avisa; no se probó apagando la variable |

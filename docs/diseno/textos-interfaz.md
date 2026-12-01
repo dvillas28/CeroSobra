@@ -34,6 +34,7 @@
 | Lista | Lista de compras | Lista |
 | Ajustes | Ajustes del hogar | Ajustes |
 | Cuenta | Mi cuenta | (ícono de persona) |
+| Tema (agregado en APP-06) | Sistema · Claro · Oscuro (íconos con su nombre; el grupo se llama "Tema" solo para lectores de pantalla) | Cambiar tema (menú con Sistema, Claro y Oscuro) |
 | Vista compartida | Entraste con un enlace compartido | enlace compartido · Salir |
 | Pasos del armado | 1 Menú —— 2 Lista de compras —— 3 Carrito en Jumbo | igual |
 
@@ -114,8 +115,15 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | En casa | Sobra de envases: arroz ~350 g, lentejas ~450 g, huevos ~4. La próxima semana el menú intentará usarlos. |
 | Etiquetas | pendiente · mismo plato |
 | Botones y enlaces | **Comí afuera** · **Cambiar plato** · **Armar semana siguiente** · Ver lista de compras · Ver lo que enviaste a Jumbo · Administrar enlaces |
-| Vista compartida | Entraste con el enlace que te compartió Cami. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
-| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a Cami. |
+| Vista compartida | Entraste con un enlace compartido. Puedes ver el menú y la lista, y marcar "Comí afuera" y "Ya lo tengo". |
+| Permiso no habilitado | "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. |
+| Próxima comida (si hoy ya no queda ninguna, agregado en APP-07) | Próxima comida · jueves 3 · almuerzo |
+| Plato pendiente de esta semana (APP-07) | **Tallarines con salsa boloñesa** quedó pendiente y sus ingredientes ya están en casa. Córrelo a otra comida o pasará primero a la semana siguiente. · **Correr plato** |
+| Quien comió afuera (APP-07) | Comió afuera: Seba |
+| Invitados de cada comida (APP-07) | 2 invitados · lector de pantalla: Sumar un invitado al jue 3 dic, cena · Quitar un invitado del jue 3 dic, cena |
+| Compra sin carrito todavía (APP-07) | Todavía no armas el carrito de esta semana. |
+| En casa sin sobras (APP-07) | Todavía no sobra nada de los envases. Cuando compres, aquí verás lo que queda para la próxima semana. |
+| Semana terminada (APP-07) | Ya pasaron todas las comidas de esta semana. Arma la semana siguiente para seguir. |
 
 ### 3. Menú semanal
 
@@ -130,6 +138,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Comida que ya pasó | Ya pasó |
 | Comida sin plato | Sin plato todavía. |
 | Mientras se vuelve a armar | Armando las comidas que faltan… |
+| Comida cuyo plato se corrió (APP-07) | El plato se corrió a otra comida |
+| Confirmación al cambiar un plato (APP-07) | Cambiaste a Charquicán: la lista se recalculó. |
 
 ### 4. Cambiar plato
 
@@ -145,6 +155,8 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Aviso | Al cambiar el plato se recalcula la lista. Como ya compraste esta semana, el carrito nuevo traerá solo lo que falta. |
 | Botones | **Volver** · **Usar este plato** · **Generar plato nuevo con IA** |
 | Confirmación | Cambiaste a Charquicán: la lista se recalculó |
+| Recetario sin opciones (APP-07) | Ningún plato del recetario cumple las reglas de esta comida. Genera uno nuevo con IA. |
+| Sin compra todavía (APP-07) | Al cambiar el plato se recalcula la lista. |
 
 ### 5. Lista de compras
 
@@ -164,7 +176,7 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Botón | **Armar carrito en Jumbo** |
 | Enlace secundario | Imprimir lista |
 | Ayuda de imprimir | Imprime la lista o guárdala como PDF para comprar en cualquier tienda. |
-| Permiso no habilitado | Armar el carrito no está habilitado en este enlace. Si lo necesitas, pídeselo a Cami. |
+| Permiso no habilitado | "Armar carrito en Jumbo" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. (APP-08: sigue el patrón general de la sección 9) |
 | Lista vacía | Todavía no hay nada que comprar: ninguna de las comidas que quedan tiene plato. · **Ir al menú** |
 | Vista para imprimir | Lista de compras · semana del lun 30 nov · Básicos que te faltan · **Imprimir lista** · Volver a la lista |
 
@@ -189,14 +201,38 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Ayuda | Si marcas a todos, el plato queda pendiente y sus ingredientes se guardan para otra comida. Si marcas solo a algunos, el plato se cocina igual. |
 | Botón | **Marcar comí afuera** |
 | Confirmación (algunos) | Listo. Seba comió afuera: el plato se cocina igual para el resto. |
+| Confirmación (todos, antes de comprar; APP-07) | Listo. Nadie come en casa el miércoles 2, cena: su plato salió de la lista. |
 | **Plato pendiente** · Título | El plato quedó pendiente |
-| Texto | Nadie comió **Tallarines con salsa boloñesa** en casa. Sus ingredientes ya están en casa, así que no se vuelven a comprar. |
+| Texto | **Tallarines con salsa boloñesa** no se cocinó en su comida. Sus ingredientes ya están en casa, así que no se vuelven a comprar. (APP-07: antes decía "Nadie comió… en casa", pero un plato que queda fuera por correr otro tampoco se comió y nadie comió afuera) |
 | Perecible | Lleva carne molida, que es perecible. Te conviene correrlo a una comida cercana. |
 | Pregunta | ¿A qué comida lo corres? |
 | Opciones | Jueves 3, cena (los platos que siguen se corren una comida) · Sábado 5, cena (Tortilla de papas pasa a la semana siguiente) · A la semana siguiente |
 | Ayuda | Solo aparecen las comidas donde cabe por tiempo para cocinar. |
 | Botones | **Correr plato** · **Decidir después** |
-| Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena |
+| Confirmación | Tallarines con salsa boloñesa quedó para el jueves 3, cena. |
+
+### 7 bis. Semana siguiente y Ajustes del hogar (agregado en APP-07)
+
+| Elemento | Texto |
+|---|---|
+| **Semana siguiente** · Título | ¿Desde qué día armamos la semana siguiente? |
+| Ayuda | El menú cubre 7 días desde la fecha que elijas. Los platos pendientes entran primero y lo que sobró en casa se usa antes de comprar. |
+| Resumen | (los del paso 3) · 1 plato pendiente de la semana pasada |
+| Repetir semana | Usa el menú de la semana pasada para no armarlo de nuevo. Los platos que no calcen con la rutina de esta semana quedan para cambiar. |
+| Cargando al repetir | Copiando el menú de la semana pasada… |
+| Menú repetido con comidas sin plato | Repetimos el menú de la semana pasada. Los platos que no calzan con la rutina de esta semana quedaron sin plato: cámbialos o vuelve a armar esas comidas. |
+| Botones | **Volver a Mi semana** · **Repetir el menú de la semana pasada** · **Armar menú de la semana** |
+| Primer día antes de que termine la semana actual | La semana siguiente empieza cuando termina la actual. Elige el lun 7 dic o un día posterior para continuar. |
+| **Ajustes del hogar** · Título | Ajustes del hogar |
+| Secciones | Personas · Rutina · Mismo plato |
+| Personas | Cami · porción 1,0× |
+| Rutina | Quién come en casa cada día y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente. |
+| Mismo plato | Máximo de veces que se repite un plato en la semana · ayuda: Se usa al armar el menú y al cambiar un plato. |
+| Botones | **Editar personas** · **Editar rutina** · **Guardar máximo de repeticiones** · **Guardar personas** · **Guardar rutina** · **Volver a Ajustes del hogar** |
+| Confirmaciones | Guardaste las personas de tu casa. · Guardaste la rutina. Se usa al armar la semana siguiente. · Guardaste el máximo de repeticiones. |
+| Cambios sin guardar (aviso de atención junto al botón) | Tienes cambios sin guardar. Presiona "Guardar personas" para no perderlos. (o "Guardar rutina", "Guardar máximo de repeticiones") |
+| Salir con cambios sin guardar (diálogo al tocar un enlace) | ¿Sales sin guardar? · Tienes cambios sin guardar. Si sales ahora, se pierden. Para no perderlos, vuelve y presiona "Guardar personas". · **Seguir editando** · **Salir sin guardar** |
+| Rutina en Ajustes · Ayuda | Marca las comidas que cada persona hace en casa y cuánto tiempo tienen para cocinar. Los cambios se usan al armar la semana siguiente; si un día cambia el plan, usa "Comí afuera". |
 
 ### 8. Enlaces compartidos (Ajustes del hogar)
 
@@ -210,6 +246,12 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Lista de enlaces | Tus enlaces · activo · vencido · revocado · vence el mar 1 dic · Puede: comí afuera, ya lo tengo |
 | Botones | **Crear enlace** · **Copiar enlace** · **Revocar enlace** · Ver como lo ve la casa |
 | Confirmaciones | Creaste el enlace. Cópialo y compártelo con tu casa. · Revocaste el enlace: quien lo abra verá que ya no está activo |
+| Pantalla (APP-08) | Título: Enlaces compartidos · **Volver a Ajustes del hogar** · En Ajustes del hogar, sección "Enlaces compartidos" con la misma ayuda y **Administrar enlaces** |
+| Estados de un enlace (APP-08) | activo: …/h/k7f2x9qa · vence el mar 1 dic · vencido: venció el dom 22 nov · revocado: revocado el lun 30 nov |
+| Sin permisos marcados (APP-08) | Puede: solo ver el menú y la lista |
+| Sin enlaces (APP-08) | Todavía no creas enlaces. Crea uno para que el resto de la casa vea la semana. |
+| Confirmación al copiar | Copiaste el enlace. Compártelo con tu casa. |
+| Confirmar revocar (APP-08) | ¿Revocas el enlace de Seba y Flo? · Quien lo abra verá que ya no está activo. No se puede deshacer: si lo necesitas de nuevo, crea otro enlace. · **Mantener enlace** · **Revocar enlace** |
 
 ### 9. Vista por enlace compartido y enlace vencido
 
@@ -218,6 +260,28 @@ Se agregaron al construir APP-02 (2026-11-29), porque los wireframes no tenían 
 | Al entrar | Estás viendo la semana como el resto de la casa |
 | Enlace vencido · Título | Este enlace ya no está activo |
 | Texto | Venció o lo revocó quien te lo compartió. Pídele un enlace nuevo para ver el menú de la semana. |
+| Aviso de arriba según los permisos (APP-08) | Entraste con un enlace compartido. Puedes ver el menú y la lista[, y marcar "Comí afuera" y "Ya lo tengo"][, cambiar platos][ y armar el carrito en Jumbo]. Las partes entre corchetes aparecen solo con ese permiso. |
+| Permisos no habilitados (APP-08) | Patrón: "Cambiar plato" y "Armar carrito en Jumbo" no están habilitados en este enlace. Si los necesitas, pídeselo a quien te compartió el enlace. Con uno solo: "…" no está habilitado en este enlace. Si lo necesitas, pídeselo a quien te compartió el enlace. Se usa también como respuesta si alguien llama a una acción no habilitada. No nombra a nadie: la app no sabe cuál de las personas del hogar es la dueña de la cuenta. |
+| Hogar sin semana armada (APP-08) | Todavía no hay una semana armada · Cuando quien te compartió el enlace la arme, aquí verás el menú y la lista. |
+
+### 10. Porción con datos del cuerpo (agregado en APP-08)
+
+Se abre desde "Calcular la porción con sus datos (opcional)" en la ficha de una persona guardada, en Ajustes del hogar › Personas.
+
+| Elemento | Texto |
+|---|---|
+| Título | Porción de Flo con sus datos |
+| Ayuda | Hoy su porción es pequeña (0,6×). Con peso, altura, edad, sexo y actividad física la calculamos más ajustada. |
+| Campos | Peso (kg) · Altura (cm) · Edad · Sexo: Mujer, Hombre · Actividad física: Sedentaria, Ligera, Moderada, Alta |
+| Resultado | Según sus datos, su porción es grande (1,3×). Puedes ajustarla a mano. · ayuda del ajuste: Déjalo vacío para usar la porción según sus datos. |
+| Ficha de la persona | Su porción es grande (1,3×) según sus datos. Puedes ajustarla a mano. |
+| Botones | **Calcular porción** · **Guardar porción** · **Borrar sus datos del cuerpo** · Volver a las personas |
+| Confirmación al guardar | Guardaste la porción de Flo: grande (1,3×). |
+| Datos guardados | Guardaste los datos del cuerpo de Flo con tu consentimiento. Si los borras, su porción se mantiene. |
+| Confirmar borrar | ¿Borras los datos del cuerpo de Flo? · Su porción queda en 0,6×. No se puede deshacer. · **Mantener datos** · **Borrar sus datos del cuerpo** |
+| Ajustes del hogar · Datos del cuerpo (solo con consentimiento) | Diste tu consentimiento para guardar los datos del cuerpo de tu hogar. Si lo retiras, los borramos todos y las porciones quedan como estaban. · **Retirar consentimiento** |
+| Confirmar retirar | ¿Retiras el consentimiento? · Borramos los datos del cuerpo de todas las personas de tu hogar. Las porciones quedan como estaban. No se puede deshacer. · **Mantener consentimiento** · **Retirar consentimiento** |
+| Confirmación al retirar | Retiraste el consentimiento: borramos los datos del cuerpo de tu hogar. Las porciones quedan como estaban. |
 
 ## Mensajes de error y estados sin pantalla
 
@@ -240,8 +304,13 @@ Estos textos no tienen pantalla propia en el prototipo, pero la app los necesita
 | Nadie come en casa en toda la semana | Nadie come en casa esta semana, así que no hay menú que armar. Marca al menos una comida en la rutina para continuar. | **Ir a la rutina** |
 | El catálogo no cubre las restricciones de una comida | No pudimos armar la cena del jueves 3: el catálogo no tiene platos sin gluten y sin huevo que alcancen en 20 min. Cambia el tiempo para cocinar de esa comida o elige un plato del recetario. | **Cambiar plato** |
 | La IA no pasa la validación tras los reintentos | No pudimos armar un menú que cumpla todas tus reglas. Vuelve a intentarlo; si sigue fallando, revisa las restricciones o el tiempo para cocinar. | **Volver a armar el menú** |
+| La IA no arma un plato para Cambiar plato (APP-07) | No pudimos armar un plato que cumpla las reglas de esta comida. Vuelve a intentarlo o elige uno del recetario. | **Generar plato nuevo con IA** |
+| Sin conexión con la IA en Cambiar plato (APP-07) | No pudimos conectarnos para armar el plato. Revisa tu conexión y vuelve a intentarlo. | **Generar plato nuevo con IA** |
 | Sin conexión con la IA | No pudimos conectarnos para armar el menú. Revisa tu conexión y vuelve a intentarlo. | **Volver a armar el menú** |
 | Todo marcado como "ya lo tengo" | Marcaste todo como "ya lo tengo", así que no hay nada para el carrito. Desmarca lo que te falte para armarlo. | (botón del carrito desactivado) |
+| Todo lo que queda ya está en casa (después de comprar) | Lo que necesitan las comidas que quedan ya está en casa, así que no hay nada para el carrito. Si cambias un plato, aquí aparece lo que falte. | (botón del carrito desactivado) |
+| Alguien cambió la semana al mismo tiempo (APP-07) | Alguien cambió la semana mientras la editabas. Revisa cómo quedó y vuelve a intentarlo. | (la pantalla se actualiza) |
+| Correr plato sin elegir comida (APP-07) | Elige a qué comida corres el plato para continuar. | — |
 | Plato pendiente que no cabe en la semana | Tallarines con salsa boloñesa no cabe en ninguna comida que queda. Pasará a la semana siguiente y entrará primero. | **Ir a Mi semana** |
 | Crear enlace sin decir para quién | Escribe para quién es el enlace, así lo reconoces después. | — |
 | Duración del enlace no válida | Elige cuántos días dura el enlace, entre 1 y 30. | — |
@@ -270,7 +339,7 @@ Salen del [reporte del focus group](../focus-group/reporte.md). No se aplican al
 Al revisar los wireframes contra estas reglas, se cambió lo siguiente en `wireframes/index.html` y en la versión publicada:
 
 1. **"Quitar" → "Quitar persona"**, para que el botón diga qué quita.
-2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a Cami".
+2. **Los avisos de permiso no habilitado** en la vista compartida ahora dicen cómo seguir: "Si lo necesitas, pídeselo a quien te compartió el enlace".
 3. **La ayuda de la rutina en celular** ahora incluye "sin apuro", igual que en computador.
 4. **El paso 1 del primer uso valida el alias.** Si un alias queda vacío, aparece "Escribe un alias para cada persona para continuar" y no avanza.
 5. **"Copiar enlace" muestra una confirmación** ("Copiaste el enlace del carrito." / "Copiaste el enlace. Compártelo con tu casa.").

@@ -1,9 +1,10 @@
 "use client"
 
-import { Search, User, X } from "lucide-react"
+import { Calculator, Search, User, X } from "lucide-react"
+import Link from "next/link"
 import { useId, useState } from "react"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -25,11 +26,13 @@ type Props = {
   errors: { alias?: string; manual?: string }
   onChange: (draft: PersonDraft) => void
   onRemove: () => void
+  /** "Calcular la porción con sus datos (opcional)", for a saved person in Ajustes del hogar. */
+  bodyDataHref?: string
 }
 
 const MAX_RESULTS = 6
 
-export function PersonForm({ draft, errors, onChange, onRemove }: Props) {
+export function PersonForm({ draft, errors, onChange, onRemove, bodyDataHref }: Props) {
   const id = useId()
   const [query, setQuery] = useState("")
   const [confirmRemove, setConfirmRemove] = useState(false)
@@ -99,7 +102,8 @@ export function PersonForm({ draft, errors, onChange, onRemove }: Props) {
         <FieldLegend>Tramo de edad</FieldLegend>
         <RadioGroup
           value={draft.ageBand}
-          onValueChange={(v) => set({ ageBand: v as AgeBand })}
+          // A body-data portion no longer applies once the band or appetite changes.
+          onValueChange={(v) => set({ ageBand: v as AgeBand, bodyFactor: undefined })}
           className="grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {(Object.keys(AGE_BAND_LABELS) as AgeBand[]).map((band) => (
@@ -115,7 +119,7 @@ export function PersonForm({ draft, errors, onChange, onRemove }: Props) {
         <FieldLegend>¿Cuánto come?</FieldLegend>
         <RadioGroup
           value={draft.appetite}
-          onValueChange={(v) => set({ appetite: v as Appetite })}
+          onValueChange={(v) => set({ appetite: v as Appetite, bodyFactor: undefined })}
           className="grid-cols-1 gap-3 sm:grid-cols-3"
         >
           {(Object.keys(APPETITE_LABELS) as Appetite[]).map((a) => (
@@ -126,8 +130,15 @@ export function PersonForm({ draft, errors, onChange, onRemove }: Props) {
           ))}
         </RadioGroup>
         <p className="rounded-lg bg-muted px-4 py-3 text-base" aria-live="polite">
-          Su porción es <strong>{portionWords(shownFactor)}</strong>. Puedes ajustarla a mano.
+          Su porción es <strong>{portionWords(shownFactor)}</strong>
+          {draft.bodyFactor !== undefined && manual === null && " según sus datos"}. Puedes ajustarla a mano.
         </p>
+        {bodyDataHref && (
+          <Link href={bodyDataHref} className={buttonVariants({ variant: "link", className: "w-fit px-0" })}>
+            <Calculator aria-hidden />
+            Calcular la porción con sus datos (opcional)
+          </Link>
+        )}
         <Field data-invalid={errors.manual ? true : undefined}>
           <FieldLabel htmlFor={`${id}-manual`}>Porción a mano (ej.: 1,3)</FieldLabel>
           <Input
