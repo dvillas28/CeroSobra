@@ -2,6 +2,21 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## 2026-12-01 · Documento de diseño en PDF (ENT-01)
+
+- **Qué se probó:** `docs/documento-de-diseno.pdf`, exportado por el autor desde el navegador (Chrome 158, "Guardar como PDF", A4, sin márgenes) a partir de `docs/design-document/design-document.html`. Brave y Firefox sin interfaz no funcionaron en el entorno del agente, así que el agente revisó las imágenes de cada exportación y el autor aprobó la tercera.
+- **Iteraciones:** en la primera exportación se cortaban el mapa de datos (página 1) y la tabla de diferencias (página 3). En la segunda se cortaba el pie de la página 1. La tercera quedó completa.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Extensión exacta | `pdfinfo docs/documento-de-diseno.pdf` | `Pages: 3` y tamaño A4 | ✅ `Pages: 3`, 594.96 × 841.92 pts (A4) |
+| 2 | Tipografías | `pdffonts docs/documento-de-diseno.pdf` | Fraunces y Atkinson Hyperlegible Next incrustadas | ✅ Ambas con `emb yes`. Arimo aparece incrustada solo en el texto de los diagramas SVG (fuente de Mermaid) |
+| 3 | Nada cortado | Revisar las 3 páginas como imagen | Cada página termina con su pie ("1 de 3", "2 de 3", "3 de 3") y no se corta ninguna figura ni tabla | ✅ Los tres pies se ven completos |
+| 4 | Las 6 partes del enunciado §2.1 | Buscar cada parte en el PDF | Flujo, otro diagrama, moodboard con lo que se tomó, wireframes, focus group con aprendizaje y cambios, y diferencias con clases | ✅ Secciones 1 a 6, en ese orden |
+| 5 | Rúbrica del entregable 1 | Cotejar cada subcriterio con el PDF | Flujo con IA, mapa de datos con IA, 8 referencias con lo que se tomó, 4 wireframes (computador y celular), quiénes participaron, qué se aprendió y cambió, diferencias justificadas y remisión al anexo de IA | ✅ Cada subcriterio tiene su lugar. El anexo (`docs/evidencia-ia.md`) se cita en el pie de la página 3 |
+| 6 | Afirmaciones verificables | Cotejar números y PR con el repositorio | 3 personas y 28:51 (`docs/focus-group/reporte.md`), 81 productos (`web/data/catalog.json`), PR #17, #23, #25 y #29 con sus cambios | ✅ Coinciden. El PR #17 trae `SPEC.md` v2 y `textos-interfaz.md`, el #23 los invitados, el #25 la categoría e "Imprimir lista" y el #29 "Repetir el menú de la semana pasada" |
+| 7 | Reglas de `AGENTS.md` | Leer el PDF completo | Español de Chile, sin precios ni calorías como función, sin nombres de participantes y colores de `DESIGN.md` | ✅ Precios y calorías solo aparecen como lo que la app no hace; los participantes son P1 a P3 |
+
 ## 2026-12-01 · Guía de instalación y reapertura (PWA-02)
 
 - **Entorno.** Chromium de vista previa con un perfil de invitado, Next.js local con Webpack y una cuenta temporal en Neon de desarrollo. Se simularon la identificación de iPhone y Android, el evento de instalación y la propiedad `navigator.standalone`. El menú de prueba tenía un plato con arroz y camote.
