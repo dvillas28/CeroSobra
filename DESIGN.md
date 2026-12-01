@@ -1,6 +1,6 @@
 # DESIGN.md — Sistema de diseño
 
-- **Versión:** v1, 2026-11-27 (DIS-05). Se revisa después del focus group, en FG-04.
+- **Versión:** v1, 2026-11-27 (DIS-05). Se revisa después del focus group, en FG-04. 2026-11-30 (APP-06): se agrega el tema oscuro (§2.5).
 - **Fuentes:** [moodboard](docs/MOODBOARD.md) (DIS-04), [wireframes](docs/diseno/wireframes/README.md) (DIS-06), [textos de interfaz](docs/diseno/textos-interfaz.md) (DIS-07) y [`SPEC.md`](SPEC.md).
 - **Cómo se usa:** cada componente o pantalla nueva se construye con `shadcn` y `frontend-design` siguiendo este archivo, como pide [`AGENTS.md`](AGENTS.md). Si hace falta algo que no está aquí, se agrega a este archivo antes de usarlo en el código.
 - **Cómo se hizo:** escrito con IA (Claude Code, skill `frontend-design`) a partir del moodboard y aprobado por el autor. El diseño corto está en [`docs/superpowers/specs/2026-11-27-design-system-design.md`](docs/superpowers/specs/2026-11-27-design-system-design.md).
@@ -17,7 +17,7 @@ La app sigue la promesa del moodboard: *saber que lo que compraste lo vas a usar
 
 ## 2. Color
 
-Solo tema claro en la v1. El modo oscuro queda fuera de alcance.
+Hay tema claro y oscuro. El oscuro (Tinta de noche, APP-06) usa los mismos tokens con otros valores (§2.5). Las tablas de §2.1 a §2.4 describen el tema claro.
 
 ### 2.1 Paleta base (del moodboard)
 
@@ -75,6 +75,54 @@ AA pide 4,5:1 para texto normal y 3:1 para texto grande y bordes de controles.
 - Tomate (`#C8553D`) solo para bordes y marcas de estado. Para texto de error o de estado se usa tomate oscuro.
 - El estado nunca depende solo del color: cada estado lleva también un ícono y una palabra ("Pendiente", "Por vencer", "Ya lo tienes").
 
+### 2.5 Tema oscuro (Tinta de noche)
+
+Agregado en APP-06 (diseño en [`docs/superpowers/specs/2026-11-30-dark-mode-design.md`](docs/superpowers/specs/2026-11-30-dark-mode-design.md)). El fondo sale de la tinta y el hierba se aclara para que el botón principal lleve texto oscuro. Mantiene los nombres de los tokens: solo cambia su valor dentro de `.dark`.
+
+| Token CSS | Rol | Claro | Oscuro |
+|---|---|---|---|
+| `--background`, `--sidebar` | Fondo (papel) | `#FAF7F0` | `#141B17` |
+| `--card`, `--popover` | Superficie (hoja) | `#FFFDF8` | `#1B241F` |
+| `--muted` | Fondo atenuado (harina) | `#F0EBE0` | `#222C26` |
+| `--foreground` y sus `*-foreground` de tinta | Texto principal (tinta) | `#1F2A24` | `#EEE9DE` |
+| `--muted-foreground` | Texto secundario (gris hoja) | `#5C6B62` | `#A3B0A7` |
+| `--primary`, `--ring`, `--sidebar-primary`, `--sidebar-ring` | Hierba | `#3E7C59` | `#7CC49A` |
+| `--primary-foreground`, `--sidebar-primary-foreground` | Texto sobre hierba | `#FAF7F0` | `#10241A` |
+| `--primary-hover` | Hierba hover | `#33694B` | `#94D2AE` (se aclara en vez de oscurecerse) |
+| `--secondary`, `--accent`, `--destino-soft`, `--sidebar-accent` | Brote | `#E4EFE7` | `#1F3A2B` |
+| `--secondary-foreground`, `--accent-foreground`, `--destino`, `--sidebar-accent-foreground` | Hierba oscura (texto de destino y enlaces) | `#2F6347` | `#9FD8B5` |
+| `--ingrediente` | Mostaza (solo bordes y marcas) | `#D9A62E` | `#D9A62E` |
+| `--ingrediente-soft` | Mostaza suave | `#F4E2B0` | `#4A3D17` |
+| `--pendiente` | Tomate (solo bordes y marcas) | `#C8553D` | `#D86A52` |
+| `--pendiente-soft` | Tomate suave | `#F6DDD5` | `#43221B` |
+| `--pendiente-foreground`, `--destructive` | Tomate oscuro (texto de error y estado) | `#A8432F` | `#F0A08C` |
+| `--border`, `--sidebar-border` | Borde decorativo | `#DCD5C6` | `#2E3A33` |
+| `--input` | Borde de campo | `#7F8B82` | `#7A887F` |
+| `--overlay` | Fondo detrás de un diálogo | tinta al 20 % | negro al 60 % (la tinta clara aclaraba la pantalla en vez de atenuarla) |
+
+En oscuro, "tomate oscuro" pasa a ser un tomate claro, pero conserva su nombre y su rol.
+
+**Contraste medido (WCAG 2.1):**
+
+| Par | Contraste | Resultado |
+|---|---|---|
+| Texto sobre fondo / superficie / atenuado | 14,47 / 13,15 / 11,91 | Texto: AA |
+| Texto sobre hierba (botón principal) / hover | 7,93 / 9,38 | Texto: AA |
+| Destino sobre brote / fondo / superficie | 7,63 / 10,81 / 9,83 | Texto: AA |
+| Texto secundario sobre fondo / atenuado / superficie | 7,78 / 6,40 / 7,07 | Texto: AA |
+| Texto sobre mostaza suave | 8,80 | Texto: AA |
+| Tomate de texto sobre fondo / superficie / tomate suave | 8,43 / 7,67 / 6,82 | Texto: AA |
+| Borde de campo sobre fondo / superficie | 4,72 / 4,29 | Borde de control: AA |
+| Hierba sobre fondo (anillo de foco) / superficie | 8,52 / 7,75 | Borde de control: AA |
+| Tomate sobre fondo / superficie | 5,09 / 4,63 | Bordes y marcas: AA |
+
+**Reglas del tema oscuro:**
+
+- Mostaza y tomate siguen sin usarse como texto, aunque en oscuro superen 4,5:1, para que la regla sea la misma en los dos temas.
+- El tema se elige con el selector de la navegación (§6.9): Sistema, Claro u Oscuro. Por defecto sigue al sistema.
+- La impresión sale siempre en claro: el bloque `.dark` y la variante `dark:` de Tailwind se aplican solo en pantalla (`@media screen`), y `color-scheme` lo define `globals.css`, no `next-themes` (`enableColorScheme={false}`).
+- La prueba `web/lib/theme-tokens.test.ts` comprueba que cada token claro tenga su valor oscuro y que los pares de texto y de bordes cumplan AA en los dos temas.
+
 ## 3. Tipografía
 
 | Familia | Rol | Carga |
@@ -130,7 +178,7 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 ### Sombras y bordes
 
 - Las tarjetas no llevan sombra: se separan con borde de 1 px y la superficie hoja.
-- Solo los elementos que flotan llevan sombra (diálogo, menú desplegable, aviso emergente): `0 8px 24px rgb(31 42 36 / 0.12)`.
+- Solo los elementos que flotan llevan sombra (diálogo, menú desplegable, aviso emergente), con la utilidad `shadow-float`: `0 8px 24px rgb(31 42 36 / 0.12)` en claro y `0 8px 24px rgb(0 0 0 / 0.4)` en oscuro, porque la sombra tinta no se ve sobre fondo oscuro.
 - Sin degradados.
 
 ### Íconos
@@ -284,6 +332,7 @@ Se usa en el armado (1 Menú, 2 Lista de compras, 3 Carrito en Jumbo) y en el pr
 - **Celular:** barra superior con el nombre de la app y el acceso a Mi cuenta, y barra inferior de 4 pestañas (Mi semana, Menú, Lista, Ajustes) con ícono y texto. La pestaña actual usa hierba oscura.
 - **Vista por enlace compartido:** sin Ajustes. Arriba, una franja en harina con "Entraste con un enlace compartido".
 - El primer uso no muestra la navegación de la app, como en los wireframes.
+- **Selector de tema (APP-06):** en computador, la etiqueta "Tema" y un grupo de tres botones de ícono (`Monitor`, `Sun` y `Moon`; "Sistema", "Claro" y "Oscuro") de 44 px, sobre "Cerrar sesión". La opción elegida lleva fondo brote, texto hierba oscura y un borde interior de 1 px en hierba, para que se distinga sin depender solo del fondo (WCAG 1.4.11). En celular, un botón de ícono de 44 px ("Cambiar tema") a la izquierda de "Cerrar sesión" abre un menú con las tres opciones. El selector nunca usa el estilo del botón principal. Las pantallas sin navegación siguen el tema elegido.
 
 ### 6.10 Estados vacíos y de carga
 
@@ -408,6 +457,45 @@ APP-01 reemplaza las variables de color y radio que genera `shadcn init` por est
       animation-duration: 0.01ms !important;
     }
   }
+}
+```
+
+### 8.1 Tema oscuro (APP-06)
+
+`app/globals.css` agrega la variante `dark` de Tailwind y el bloque oscuro con los valores de §2.5, solo en pantalla. La sombra de lo que flota (`--float-shadow`, expuesta como `shadow-float`) y el fondo detrás de un diálogo (`--overlay`, expuesto como `bg-overlay`) son tokens con un valor por tema.
+
+```css
+@custom-variant dark {
+  @media screen {
+    &:is(.dark *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  /* …tokens del tema claro… */
+  --float-shadow: 0 8px 24px rgb(31 42 36 / 0.12);
+  --overlay: rgb(31 42 36 / 0.2);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    /* Mismos nombres que :root, con los valores oscuros de §2.5 */
+    --background: #141B17;
+    --primary: #7CC49A;
+    --primary-foreground: #10241A;
+    /* … */
+    --float-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+    --overlay: rgb(0 0 0 / 0.6);
+  }
+}
+
+@theme inline {
+  --shadow-float: var(--float-shadow);
+  --color-overlay: var(--overlay);
 }
 ```
 
