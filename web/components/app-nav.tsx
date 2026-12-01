@@ -4,6 +4,7 @@ import { CookingPot, House, ListChecks, LogOut, SlidersHorizontal } from "lucide
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
+import { BrandMark } from "@/components/brand-mark"
 import { ThemeSwitcher } from "@/components/theme-switcher"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
@@ -55,7 +56,11 @@ export function AppNav({ base = "/week", shared = false }: { base?: string; shar
       {/* Computer: sidebar */}
       <aside className="sticky top-0 hidden h-svh print:hidden w-60 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex">
         <div className="flex flex-col gap-8">
-          <Link href={base} className="px-3 pt-2 font-display text-title text-sidebar-foreground">
+          <Link
+            href={base}
+            className="flex items-center gap-2.5 px-2 pt-2 font-display text-title text-sidebar-foreground"
+          >
+            <BrandMark />
             CeroSobra
           </Link>
           <nav aria-label="Principal">
@@ -92,7 +97,9 @@ export function AppNav({ base = "/week", shared = false }: { base?: string; shar
 
       {/* Phone: top bar and bottom tabs */}
       <header className="sticky top-0 z-10 flex h-14 print:hidden items-center justify-between border-b border-border bg-background px-4 md:hidden">
-        <Link href={base} className="font-display text-title">
+        <Link href={base} className="flex items-center gap-2 font-display text-title">
+          {/* The shared top bar carries more text: below 400 px the icon would break it in two lines. */}
+          <BrandMark className={shared ? "hidden min-[400px]:flex" : undefined} />
           CeroSobra
         </Link>
         <div className="flex items-center gap-1">

@@ -1,12 +1,16 @@
 import { Link2, Lock } from "lucide-react"
 
+import { BrandMark } from "@/components/brand-mark"
 import { LINK_MESSAGES } from "@/lib/share-token"
 
 /** Wireframe 9, enlace vencido: no data from the household, only how to continue. */
 export function InactiveLink() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-[720px] flex-col justify-center gap-4 px-4 py-12">
-      <p className="font-display text-title">CeroSobra</p>
+      <p className="flex items-center gap-2.5 font-display text-title">
+        <BrandMark />
+        CeroSobra
+      </p>
       <h1 className="text-display">{LINK_MESSAGES.inactiveTitle}</h1>
       <p className="text-body-lg text-muted-foreground">{LINK_MESSAGES.inactive}</p>
     </main>

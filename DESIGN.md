@@ -207,6 +207,8 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 
 El ícono de la pestaña adapta la etiqueta de destino (6.4). Usa `UtensilsCrossed` en hierba oscura (`--destino`) sobre un cuadrado de esquinas redondeadas en brote (`--destino-soft`). El trazo se ajusta para que se lea a 16 px. El SVG independiente incorpora los valores de esos tokens porque el navegador lo carga fuera de la página.
 
+El mismo ícono acompaña al nombre "CeroSobra" (componente `BrandMark`, agregado en APP-08): un cuadrado de 28 px con `--radius-md` en `destino-soft` y `UtensilsCrossed` de 18 px en `destino`, a 10 px del nombre. Como usa los tokens, en tema oscuro cambia solo. Va en la barra lateral (centrado con los íconos de la navegación), en la barra superior del celular, en inicio de sesión y registro, en el onboarding y en "Este enlace ya no está activo". En la barra superior de la vista por enlace se oculta bajo 400 px, para que "enlace compartido · Salir" y el selector de tema quepan en una línea.
+
 ## 5. Movimiento
 
 - Solo hay movimiento como respuesta a una acción: abrir un diálogo, marcar "Ya lo tengo" o correr un plato. Dura entre 150 y 200 ms, con `ease-out`.
