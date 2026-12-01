@@ -13,4 +13,5 @@
 - [x] Record installed icon rules in `DESIGN.md`, then rasterize `web/app/icon.svg` into regular 192 px and 512 px PNGs, a maskable 512 px PNG in `web/public/icons/`, and a 180 px `web/app/apple-icon.png`.
 - [x] Add `web/app/manifest.webmanifest` with the CeroSobra name, `/` as app ID, launch URL and scope, standalone display, the light brand colors and the three manifest PNGs. Keep the root route and favicon behavior.
 - [x] Run lint and typecheck. In Chromium, verify that Next.js declares the manifest and Apple touch icon and that the PNGs match the declared sizes. Record the results in `docs/PRUEBAS.md`.
-- [ ] Run the production build in an environment where Turbopack can bind its internal port. Verify installation and standalone launch from a deployed HTTPS URL on a physical iPhone and Android phone.
+- [x] Verify the production build in the Vercel preview and confirm installation and standalone launch from its HTTPS URL on a physical Android phone.
+- [ ] Verify installation and standalone launch on a physical iPhone when one is available. Daniel deferred this check for PWA-01. Track it in PWA-03.

@@ -80,6 +80,12 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | ENT-02 | Grabar el video (≤ 7 min, cámara siempre visible) | P1 | ENT-01, VC-01 | J12 |
 | ENT-03 | Revisión final: sin secretos en el historial, PDF en `docs/`, accesos al repo, código igual a Vercel | P1 | ENT-01, ENT-02 | J13 |
 | ENT-04 | Entregar en Canvas antes de las 22:00 (PDF, enlace al repo, focus group, video, URL de Vercel) | P1 | ENT-03 | J13 |
+| PWA-01 | Habilitar la instalación de CeroSobra | P3 | — | Sin jornada asignada |
+| PWA-02 | Guiar la instalación y revisar el uso desde el ícono | P3 | — | Sin jornada asignada |
+| PWA-03 | Validar el recorrido completo en iPhone y Android | P3 | — | Sin jornada asignada |
+| PWA-04 | Recordatorios de CeroSobra (mejora posterior al hito de PWA) | P3 | — | Sin jornada asignada |
+
+El hito opcional PWA móvil agrupa PWA-01 a PWA-03. PWA-04 queda en el backlog como mejora posterior. El hito se aborda cuando haya capacidad y no condiciona la entrega del ramo.
 
 ## Plan por jornada
 
@@ -119,6 +125,7 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Revisión J7, APP-05 (2026-11-30):** APP-05 se adelanta de J11 a J7, porque su única dependencia (APP-03) ya estaba cerrada, y se cierra (PR #36, squash `3f1780d` en `dev`) con las instrucciones de instalación y ejecución local en el `README.md` de la raíz, probadas sobre un clon nuevo. Ninguna otra jornada se mueve; J11 queda con VC-01 como principal y APP-04 como paralela. **Dato del autor:** la URL de producción pasó a https://cerosobra.vercel.app; el `README.md` ya la usa y VC-01 la toma al cerrarse.
 - **Revisión J7, APP-09 (2026-11-30):** **Decisión del autor:** se agrega APP-09 (P3), una portada para quien llega sin sesión, porque la actual se ve aburrida. Se hace en J7 con el tiempo de holgura, con [diseño corto](docs/superpowers/specs/2026-11-30-landing-page-design.md) aprobado. Depende solo de APP-01, que está cerrada. Ninguna otra jornada se mueve: APP-04 sigue como paralela de J11, y el autor la empieza el mar 1 dic.
 - **Revisión J7, cierre de APP-09 (2026-11-30):** APP-09 se cierra en J7 (PR #39, squash `7f47952` en `dev`). Tras la revisión del autor, la portada no lleva fotos de stock y suma un selector de tema en el encabezado. **Decisión del autor:** se abre el PR de `dev` a `main` para desplegar APP-09 en producción. APP-07, APP-08, APP-06 y APP-05 ya estaban desplegadas con el PR #38 (merge commit `5172280`), que no se había registrado. VC-01 sigue iniciada hasta la prueba de APP-04 en J11. Ninguna jornada se mueve.
+- **Cierre de PWA-01 (2026-12-01):** el [PR #43](https://github.com/dvillas28/CeroSobra/pull/43) se integra en `dev` con el squash `ee53bdf`. El build de Vercel pasó y Daniel confirmó la instalación en Android. El autor difirió la prueba física en iPhone por falta de equipo. Se conserva ese caso para la validación de PWA-03 cuando haya un iPhone disponible.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
