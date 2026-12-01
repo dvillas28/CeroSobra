@@ -201,6 +201,7 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 | Ya lo tengo | `Check` |
 | Te sobrará | `PackageOpen` |
 | Aviso del carrito | `TriangleAlert` |
+| Instalación de CeroSobra | `Smartphone` |
 | Enlace compartido | `Link` |
 | Abrir en Jumbo / ver ficha | `ExternalLink` |
 
@@ -306,6 +307,7 @@ Es el elemento propio de la app (principio 1). Parte de `Badge`.
 
 - El aviso del carrito va siempre junto al botón "Abrir carrito en Jumbo", antes de la lista enviada, y no se puede cerrar.
 - Los avisos no se apilan: si hay dos, el de error va primero.
+- **Instalación de CeroSobra** (PWA-02). Aviso informativo bajo el encabezado del menú del dueño, visible en el navegador móvil cuando el menú está listo. Usa una acción secundaria para instalar y una acción de enlace para ocultar el aviso. Los pasos manuales se despliegan en el aviso o en la tarjeta «App en el celular» de Ajustes del hogar.
 - **Cambios sin guardar** (agregado en APP-07, tras la revisión del autor): en Ajustes del hogar, mientras un formulario tiene cambios sin guardar, va un aviso de atención justo antes de su botón de guardar. Salir por un enlace abre un diálogo (`AlertDialog`, radio lg, título en `title`, fondo `foreground` al 20 %) con "Seguir editando" (secundario, con el foco al abrir) y "Salir sin guardar" (destructivo). Recargar o cerrar la pestaña muestra el aviso propio del navegador, que no se puede cambiar.
 
 ### 6.7 Indicador de pasos

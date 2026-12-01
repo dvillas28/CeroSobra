@@ -1,10 +1,11 @@
-import { CalendarDays, Link2, Lock, Repeat, Users } from "lucide-react"
+import { CalendarDays, Link2, Lock, Repeat, Smartphone, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
 import { withdrawConsent } from "@/app/settings/people/[personId]/actions"
 import { ConfirmButton } from "@/components/confirm-button"
 import { MaxRepeatsForm } from "@/components/max-repeats-form"
+import { PwaInstallSettings } from "@/components/pwa-install"
 import { buttonVariants } from "@/components/ui/button"
 import { loadBodyDataConsent, loadMaxRepeats, loadPeople } from "@/lib/db/queries/household"
 import { formatFactor } from "@/lib/portion"
@@ -102,6 +103,10 @@ export default async function Page(props: PageProps<"/settings">) {
           />
         </Section>
       )}
+
+      <Section icon={Smartphone} title="App en el celular">
+        <PwaInstallSettings />
+      </Section>
     </main>
   )
 }
