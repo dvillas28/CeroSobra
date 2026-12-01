@@ -372,7 +372,7 @@ Durante la prueba, Neon falló dos veces de forma pasajera (`fetch failed` al le
 
 | # | Caso | Pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|
-| 1 | Computador, tema claro | Abrir `/` sin sesión a 1280 px | Portada en 2 columnas, 3 recortes girados con cinta, 4 pasos en fila y cierre; un solo botón en hierba | ✅ Como se esperaba. Al cierre se le quitó el recorte horizontal, que cortaba la sombra del recorte por la izquierda |
+| 1 | Computador, tema claro | Abrir `/` sin sesión a 1280 px | Portada en 2 columnas, 3 recortes girados con cinta, 4 pasos en fila y cierre; un solo botón en hierba | ✅ Como se esperaba. Tras la revisión de la rama, las columnas de recortes tienen 24 px de margen desde `md`, para que el recorte horizontal de las secciones no corte la sombra |
 | 2 | Celular | Abrir `/` a 360 × 760 px | 1 columna, recortes bajo los botones, pasos en 2 × 2, sin scroll horizontal | ✅ `scrollWidth` 345 con un viewport de 360 (los 15 px que faltan son la barra de scroll); las etiquetas de destino pasan a otra línea. No se probó a 390 px |
 | 3 | Tema oscuro | Apariencia del sistema en oscuro, a 1280 px | Cinta, bloques de íconos, etiquetas y sombra visibles; texto legible | ✅ Se aplica la clase `dark` y todo se distingue; la cinta toma el mostaza suave oscuro |
 | 4 | Accesibilidad | Leer el árbol de accesibilidad y los encabezados | Un h1 y los h2 "Cómo se usa" y "Si cambian los planes, nada se pierde"; los recortes se anuncian solo con el texto equivalente; solo "Crear cuenta" e "Iniciar sesión" se pueden enfocar, con foco visible | ✅ Los recortes llevan `aria-hidden` y el texto `sr-only` está presente; al enfocar "Crear cuenta" aparece el anillo de 2 px en hierba |
