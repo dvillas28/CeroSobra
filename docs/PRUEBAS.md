@@ -2,6 +2,17 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## 2026-12-01 · Instalación de CeroSobra en el celular (PWA-01)
+
+- **Entorno:** Chromium de vista previa, Next.js local con `npm run dev -- --webpack` y `http://127.0.0.1:3100` como origen seguro de loopback.
+- **Verificaciones:** `npm run lint` y `npm run typecheck` pasaron. `npm run build` quedó bloqueado al abrir un puerto interno de Turbopack en este entorno. El intento con `--webpack` falló en la importación de `node:crypto` desde el formulario de enlaces compartidos, presente en la base de la rama.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Manifiesto detectable | Abrir `/sign-in`, buscar el enlace `rel="manifest"` y cargarlo | HTTP 200, `application/manifest+json`, nombre CeroSobra, inicio `/` y `display: standalone` | ✅ Coincide y el navegador informa que el contexto es seguro |
+| 2 | Íconos de instalación | Cargar los tres PNG del manifiesto y el enlace `apple-touch-icon`. Decodificar las imágenes en el navegador | HTTP 200 y dimensiones declaradas de 192 × 192, 512 × 512, 512 × 512 recortable y 180 × 180 para iPhone | ✅ Los cuatro PNG se cargan y coinciden sus dimensiones |
+| 3 | Instalación desde HTTPS | En Safari de iPhone y Chrome de Android, abrir un despliegue HTTPS con el cambio, instalar y abrir CeroSobra desde Inicio | Se ve el ícono de CeroSobra y la app abre en su propia ventana | Pendiente en ambos teléfonos |
+
 ## 2026-11-26 · Textos de interfaz en el prototipo (DIS-07)
 
 - **Qué se probó:** `docs/diseno/wireframes/index.html` servido en local y abierto en el navegador de vista previa (Chromium, 1280 × 800), en computador y celular.
