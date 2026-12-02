@@ -44,6 +44,17 @@ Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en e
 
 - **Verificaciones.** Pasaron `npm run lint`, `npm run typecheck` y las 192 pruebas de `npm run test`. El [build de Vercel del PR #50](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) pasó en `1f9df1b`, con el mismo código de `web/` que esta rama. El build local quedó bloqueado primero al solicitar Google Fonts y, al repetir con red, por la restricción de Turbopack al abrir un puerto interno.
 
+## 2026-12-02 · Validación de producción (VC-01)
+
+- **Entorno.** [CeroSobra en producción](https://cerosobra.vercel.app), merge `a2292a5` de [PR #50](https://github.com/dvillas28/CeroSobra/pull/50) en `main`. Es la versión validada en la sesión de APP-04 y la que se usará para grabar ENT-02.
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Build de Preview | Revisar el estado del PR #50 en GitHub. | Vercel completa el build del PR. | ✅ [Preview exitoso](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) en `1f9df1b`. |
+| Despliegue de producción | Revisar el estado de Vercel para el merge en `main` y solicitar la portada y `/manifest.webmanifest` en producción. | Despliegue exitoso y ambos recursos disponibles. | ✅ [Vercel completó el despliegue](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/6yk4ZNTcR26HskjtQyXuBiTZLY8r) en `a2292a5`. La portada y el manifiesto respondieron HTTP 200. |
+| Recorrido en el navegador | Revisar la sesión de Pao en producción y las comprobaciones responsive de APP-04. | La persona arma el menú, llega a Jumbo como invitada y adapta su semana. | ✅ Pao configuró el hogar, llegó a Jumbo y reubicó un plato con «Comí afuera». [Sesión de APP-04](#app-04--responsive-y-prueba-con-una-persona-real) |
+| Coincidencia con el repo | Ejecutar `git diff --exit-code origin/main origin/dev -- web` con las referencias remotas actualizadas. | El código de la app coincide con el de producción. | ✅ Salida vacía y código 0 al comparar `main` (`a2292a5`) con `dev` (`43bfea5`). |
+
 ## 2026-12-01 · Documento de diseño en PDF (ENT-01)
 
 - **Qué se probó:** `docs/documento-de-diseno.pdf`, exportado por el autor desde el navegador (Chrome 158, "Guardar como PDF", A4, sin márgenes) a partir de `docs/design-document/design-document.html`. Brave y Firefox sin interfaz no funcionaron en el entorno del agente, así que el agente revisó las imágenes de cada exportación y el autor aprobó la tercera.
