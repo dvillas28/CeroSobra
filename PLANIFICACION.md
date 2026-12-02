@@ -99,7 +99,7 @@ El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02).
 | J8 · mar 1 dic | APP-01 ✅ (cerrada en J5); ENT-01 (adelantada) ✅ — documento de diseño, PR #48 | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
 | J9 · mié 2 dic | — (holgura; APP-02 adelantada a J7) | — |
 | J10 · jue 3 dic | — (holgura; APP-03 y DB-01 adelantadas a J7) | — |
-| J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 | APP-04 ✅ (cerrada en J9), APP-05 ✅ (cerrada en J7) |
+| J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 ✅ (cerrada en J9) | APP-04 ✅ (cerrada en J9), APP-05 ✅ (cerrada en J7) |
 | J12 · sáb 5 dic | ENT-02; ENT-01 ✅ (adelantada a J8 y cerrada ahí) | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
 | J13 · dom 6 dic | ENT-03, ENT-04 | — |
 
@@ -130,6 +130,7 @@ El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02).
 - **Inicio de APP-04 (2026-12-01).** El autor prioriza la revisión responsive y la prueba con una persona real. APP-04 se inicia con la [pauta de prueba](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real) y conserva J11 como fecha de cierre prevista. PWA-04 vuelve al backlog dentro del hito opcional de PWA móvil para dar prioridad a la validación y al cierre del proyecto.
 - **Cierre de APP-04 (2026-12-02).** Se cierra en J9 con la sesión de Pao en producción, la revisión en Android y las comprobaciones responsive del autor. La evidencia se registra en [PRUEBAS.md](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real). VC-01 ya cuenta con esta validación.
 - **Cancelación de PWA-04 (2026-12-02).** El autor retira los recordatorios del plan por el tiempo disponible y el alcance del proyecto. La decisión queda registrada en [DAN-49](https://linear.app/daniel-villasenor/issue/DAN-49/pwa-04-recordatorios-de-cerosobra).
+- **Cierre de VC-01 (2026-12-02).** Se cierra en J9 con la versión del [PR #50](https://github.com/dvillas28/CeroSobra/pull/50), validada en APP-04 y desplegada en producción desde `main` (`a2292a5`). El código de `web/` coincide con `dev`. ENT-02 queda desbloqueada y usará esa versión para grabar. Los registros de entrega se incorporarán en `dev`. [Comprobaciones](docs/PRUEBAS.md#2026-12-02--validación-de-producción-vc-01)
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
