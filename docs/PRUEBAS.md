@@ -2,6 +2,48 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## APP-04 · Responsive y prueba con una persona real
+
+### Sesión con Pao · 2026-12-02
+
+- **Entorno.** CeroSobra en producción después del [PR #50](https://github.com/dvillas28/CeroSobra/pull/50). Pao hizo el recorrido en un PC HP y exploró la PWA en un Samsung Galaxy A57. Navegador de escritorio sin dato en el apunte.
+- **Tiempos.** Configuró un hogar de dos personas en **2 min 38 s**. Tardó **1 min 30 s** desde el hogar configurado hasta abrir Jumbo. Ese tramo incluyó revisar la impresión de la lista.
+- **Consigna.** «Imagina que vas a organizar las comidas de tu casa para una semana. Arma un menú y deja lista la compra. Después, imagina que terminaste comiendo afuera en una comida para la que ya tenías los ingredientes».
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Configurar el hogar | Entrar con una cuenta nueva. Definir quiénes comen, su rutina y el inicio de la semana. | La persona llega al armado de la semana con la configuración guardada. | Configuró el hogar de dos personas en 2 min 38 s. Encontró limitadas las opciones de «No come». |
+| Armar el menú | Generar el menú y revisar qué hay para un día de la semana. | La persona encuentra el día y puede decir qué se cocinará. | Pao llegó al menú semanal y sugirió poder abrir cada plato para leer su receta e imprimir el menú para el hogar. |
+| Entender la lista | Abrir la lista, elegir un producto y contar para qué comida sirve. Marcar uno que ya está en casa. | La persona identifica el destino y el producto marcado queda fuera de lo que necesita comprar. | Filtró lo que ya tenía en casa y revisó la vista de impresión de la lista. Identificación de destinos por confirmar. |
+| Abrir el carrito | Armar el carrito, abrir Jumbo como invitado y regresar a CeroSobra. | Jumbo recibe la selección y CeroSobra conserva el carrito guardado. Registrar el tiempo hasta que abre Jumbo. | Llegó a Jumbo en 1 min 30 s, incluida la revisión de la impresión. El total que vio en Jumbo le pareció razonable para lo que faltaba comprar. |
+| Adaptar la semana | Elegir una comida cubierta por el carrito guardado con otro horario apto más adelante. Marcar «Comí afuera», reubicar el plato y revisar el menú. | La persona encuentra dónde dejar el plato, lo mueve y lo ve en el día y comida elegidos. | Pao marcó «Comí afuera», reubicó el plato y valoró la funcionalidad. |
+| Explorar la PWA en Android | Abrir la PWA en el Samsung Galaxy A57, recorrer las secciones y comparar los datos con la versión en navegador. | El contenido se lee bien y los datos coinciden con los del navegador. | Pao exploró varias secciones, dijo que se leía todo bien y confirmó que los datos coincidían con los del navegador. |
+| Instalar en iPhone (opcional) | Si hay un iPhone físico, abrir la versión HTTPS en Safari, agregar CeroSobra a Inicio y abrirla desde el ícono. | La app se abre en su propia ventana desde Inicio. | Pendiente si hay equipo |
+
+**Comentarios de Pao**
+
+- Encontró muy restringidas las opciones de «No come». Buscó interiores de animales y guatitas.
+- Esperaba poder tocar un plato y ver su receta. Mencionó «Cookido» y Cookpad como referencias.
+- Sugirió poder imprimir el menú semanal para que todos en la casa sepan qué hay para comer.
+- Encontró pequeño el texto del aviso sobre el recálculo de la lista al cambiar un plato.
+- A «¿Qué paso te costó más?», respondió que ninguno en particular.
+
+**Otras observaciones de la sesión**
+
+- Considerar los implementos y herramientas disponibles en la cocina al armar el menú con IA.
+- «Más variación de tiempo al final».
+- Explorar una conexión con «Cookido», por ejemplo mediante una API.
+
+### Revisión responsive
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Recorrido principal | Recorrer primer uso, Mi semana, Menú, Lista, Carrito y el flujo de «Comí afuera» a 375 px y 1280 px. | Contenido y controles legibles dentro del ancho. En celular se ve un día a la vez en Rutina y una tarjeta por día en Menú. | ✅ Daniel confirmó que el recorrido se ajustó al resultado esperado a 375 y 1280 px. En la sesión, el contenido también se vio claro en el PC HP y en la PWA del Galaxy A57. |
+| Cabecera estrecha | Abrir Menú a 320 px con la sesión iniciada. | La cabecera y sus controles caben sin desplazamiento horizontal. | ✅ Daniel confirmó que a 320 px la cabecera se veía como se esperaba. |
+| Acción principal de la lista | Abrir Lista en celular y desplazarse hasta el final. | «Armar carrito en Jumbo» queda accesible sobre la barra inferior y el contenido final se puede leer completo. | ✅ Daniel confirmó que la posición del botón y la visibilidad del contenido quedaron conforme a lo esperado. |
+
+- **Verificaciones.** Pasaron `npm run lint`, `npm run typecheck` y las 192 pruebas de `npm run test`. El [build de Vercel del PR #50](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) pasó en `1f9df1b`, con el mismo código de `web/` que esta rama. El build local quedó bloqueado primero al solicitar Google Fonts y, al repetir con red, por la restricción de Turbopack al abrir un puerto interno.
+
 ## 2026-12-01 · Documento de diseño en PDF (ENT-01)
 
 - **Qué se probó:** `docs/documento-de-diseno.pdf`, exportado por el autor desde el navegador (Chrome 158, "Guardar como PDF", A4, sin márgenes) a partir de `docs/design-document/design-document.html`. Brave y Firefox sin interfaz no funcionaron en el entorno del agente, así que el agente revisó las imágenes de cada exportación y el autor aprobó la tercera.
