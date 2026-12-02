@@ -69,17 +69,22 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | AGT-06 | Skill adicional `enlace-carrito-jumbo` | P2 | CAT-01 | J3 (adelantada de J9) |
 | APP-03 | Lista de compras, enlace al carrito de Jumbo y plan B por producto | P2 | APP-02, CAT-01 | J7 (adelantada de J10) |
 | DB-01 | Base de datos conectada al flujo principal (credenciales solo en variables de entorno) | P2 | APP-02 | J7 (adelantada de J10; iniciada en J6) |
-| APP-04 | Responsive y prueba con al menos 1 persona real, con registro en `docs/PRUEBAS.md` | P2 | APP-03 | J11 |
+| APP-04 | Responsive y prueba con al menos 1 persona real, con registro en `docs/PRUEBAS.md`. Si hay un iPhone físico disponible, probar también la instalación y apertura de la PWA desde Inicio como caso opcional | P2 | APP-03 | J11 |
 | APP-05 | Instrucciones de instalación y ejecución local | P2 | APP-03 | J7 (adelantada de J11) |
 | VC-01 | Despliegue en Vercel (Preview y luego producción) | P2 | APP-04, DB-01 | J11 |
 | APP-07 | Nivel 2 de `SPEC.md` §5.9: Mi semana, comí afuera, platos pendientes y corridos, lo que hay en casa entre semanas, cambiar plato, repetir la semana y ajustes del hogar (plan, fase 3) | P2 | APP-03 | J7 (adelantada de J11) |
 | APP-08 | Nivel 3 de `SPEC.md` §5.9: enlaces compartidos con permisos, vista por enlace y porción con datos del cuerpo y consentimiento (plan, fase 4) | P2 | APP-07 | J7 (adelantada de J12) |
 | APP-06 | Modo oscuro: tokens oscuros en `DESIGN.md` con contraste AA medido y selector de tema | P3 | APP-01 | J7 (sin jornada prevista; hecha con tiempo de holgura) |
 | APP-09 | Portada (landing page) para quien llega sin sesión: qué hace la app, instrucciones mínimas en 4 pasos y "Crear cuenta" | P3 | APP-01 | J7 (no prevista; pedida por el autor antes de APP-04) |
-| ENT-01 | Documento de diseño PDF de exactamente 3 páginas | P1 | DIS-03, DIS-06, FG-04 | J12 |
+| ENT-01 | Documento de diseño PDF de exactamente 3 páginas | P1 | DIS-03, DIS-06, FG-04 | J8 (adelantada de J12) |
 | ENT-02 | Grabar el video (≤ 7 min, cámara siempre visible) | P1 | ENT-01, VC-01 | J12 |
 | ENT-03 | Revisión final: sin secretos en el historial, PDF en `docs/`, accesos al repo, código igual a Vercel | P1 | ENT-01, ENT-02 | J13 |
 | ENT-04 | Entregar en Canvas antes de las 22:00 (PDF, enlace al repo, focus group, video, URL de Vercel) | P1 | ENT-03 | J13 |
+| PWA-01 | Habilitar la instalación de CeroSobra | P3 | — | Sin jornada asignada |
+| PWA-02 | Guiar la instalación y revisar el uso desde el ícono | P3 | — | Sin jornada asignada |
+| PWA-04 | Recordatorios de CeroSobra (mejora posterior al hito de PWA) | P3 | — | Sin jornada asignada |
+
+El hito opcional PWA móvil queda cubierto por PWA-01 y PWA-02. La revisión general del recorrido se hará en APP-04, que incluye un caso opcional de instalación y apertura en iPhone. PWA-04 queda en el backlog como mejora posterior.
 
 ## Plan por jornada
 
@@ -92,11 +97,11 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | J5 · sáb 28 nov | FG-04 (adelantada) ✅ — reporte y `SPEC.md` v2 | APP-01 (base adelantada) — Next.js + shadcn con lint y build, sin `DESIGN.md`; resolver los TODO de AGT-03 que dependen del proyecto |
 | J6 · dom 29 nov | APP-02 (adelantada) ✅ — fase 1 del plan, PR #23 | AGT-03 (adelantada) ✅ — nombre de la app: CeroSobra; DIS-08 (adelantada) ✅ — diseño y plan de construcción; DB-01 (iniciada) — Neon conectado en local |
 | J7 · lun 30 nov | APP-03 (adelantada) ✅ — plan, fase 2, PR #25; DB-01 (adelantada) ✅ — rama principal de Neon con las migraciones; APP-07 (adelantada) ✅ — plan, fase 3, PR #29; APP-08 (adelantada) ✅ — plan, fase 4, PR #32 | APP-02 ✅ (cerrada en J6); primer despliegue en Vercel ✅ al cerrar APP-03 (parte de VC-01, cuando el autor lo pida); APP-06 (no prevista) ✅ — modo oscuro, PR #33; APP-05 (adelantada) ✅ — instrucciones en el `README.md`, PR #36; APP-09 (no prevista) ✅ — portada, PR #39 |
-| J8 · mar 1 dic | APP-01 ✅ (cerrada en J5) | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
+| J8 · mar 1 dic | APP-01 ✅ (cerrada en J5); ENT-01 (adelantada) ✅ — documento de diseño, PR #48 | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
 | J9 · mié 2 dic | — (holgura; APP-02 adelantada a J7) | — |
 | J10 · jue 3 dic | — (holgura; APP-03 y DB-01 adelantadas a J7) | — |
 | J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 | APP-04 (prueba con persona real sobre los niveles 1 y 2), APP-05 ✅ (cerrada en J7) |
-| J12 · sáb 5 dic | ENT-01, ENT-02 | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
+| J12 · sáb 5 dic | ENT-02; ENT-01 ✅ (adelantada a J8 y cerrada ahí) | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
 | J13 · dom 6 dic | ENT-03, ENT-04 | — |
 
 ## Riesgos
@@ -119,6 +124,10 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 - **Revisión J7, APP-05 (2026-11-30):** APP-05 se adelanta de J11 a J7, porque su única dependencia (APP-03) ya estaba cerrada, y se cierra (PR #36, squash `3f1780d` en `dev`) con las instrucciones de instalación y ejecución local en el `README.md` de la raíz, probadas sobre un clon nuevo. Ninguna otra jornada se mueve; J11 queda con VC-01 como principal y APP-04 como paralela. **Dato del autor:** la URL de producción pasó a https://cerosobra.vercel.app; el `README.md` ya la usa y VC-01 la toma al cerrarse.
 - **Revisión J7, APP-09 (2026-11-30):** **Decisión del autor:** se agrega APP-09 (P3), una portada para quien llega sin sesión, porque la actual se ve aburrida. Se hace en J7 con el tiempo de holgura, con [diseño corto](docs/superpowers/specs/2026-11-30-landing-page-design.md) aprobado. Depende solo de APP-01, que está cerrada. Ninguna otra jornada se mueve: APP-04 sigue como paralela de J11, y el autor la empieza el mar 1 dic.
 - **Revisión J7, cierre de APP-09 (2026-11-30):** APP-09 se cierra en J7 (PR #39, squash `7f47952` en `dev`). Tras la revisión del autor, la portada no lleva fotos de stock y suma un selector de tema en el encabezado. **Decisión del autor:** se abre el PR de `dev` a `main` para desplegar APP-09 en producción. APP-07, APP-08, APP-06 y APP-05 ya estaban desplegadas con el PR #38 (merge commit `5172280`), que no se había registrado. VC-01 sigue iniciada hasta la prueba de APP-04 en J11. Ninguna jornada se mueve.
+- **Cierre de PWA-01 (2026-12-01):** el [PR #43](https://github.com/dvillas28/CeroSobra/pull/43) se integra en `dev` con el squash `ee53bdf`. El build de Vercel pasó y Daniel confirmó la instalación en Android. El autor difirió la prueba física en iPhone por falta de equipo.
+- **Cierre de PWA-02 (2026-12-01).** El [PR #45](https://github.com/dvillas28/CeroSobra/pull/45) se integró en `dev` con el squash `2785a37`. Vercel completó el build y Daniel confirmó que la sesión y el progreso se conservan al volver de Jumbo y reabrir desde el ícono.
+- **Consolidación de PWA-03 en APP-04 (2026-12-01).** Daniel confirmó que los cambios guardados en la PWA desde su teléfono se reflejan en la web. Se cancela PWA-03 como tarea independiente con la evidencia del [PR #45](https://github.com/dvillas28/CeroSobra/pull/45) y el [registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02). APP-04 sigue en J11 y concentra la prueba con una persona real. Si hay un iPhone disponible, se verifica su instalación y apertura desde Inicio como caso opcional.
+- **Cierre de ENT-01 (2026-12-01).** ENT-01 se adelanta de J12 a J8, porque sus dependencias estaban cerradas, y se cierra con el [PR #48](https://github.com/dvillas28/CeroSobra/pull/48) (squash `2ea3bf6` en `dev`): `docs/documento-de-diseno.pdf` de 3 páginas, con los diagramas v2 posteriores al focus group. **Decisión del autor:** los diagramas v2 van en archivos nuevos y la tabla de cambios cita los PR donde quedó cada cambio. El PDF lo exporta el autor desde el navegador, porque la exportación sin interfaz no funciona en el entorno del agente. ENT-02 sigue en J12 y ya no espera a ENT-01; depende solo de VC-01. ENT-03 debe confirmar que el PDF de `docs/` es el mismo que se sube a Canvas.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).

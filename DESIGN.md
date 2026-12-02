@@ -201,12 +201,15 @@ Base de 4 px. Se usan solo los pasos de Tailwind 1, 2, 3, 4, 6, 8 y 12 (4, 8, 12
 | Ya lo tengo | `Check` |
 | Te sobrará | `PackageOpen` |
 | Aviso del carrito | `TriangleAlert` |
+| Instalación de CeroSobra | `Smartphone` |
 | Enlace compartido | `Link` |
 | Abrir en Jumbo / ver ficha | `ExternalLink` |
 
 ### Favicon
 
 El ícono de la pestaña adapta la etiqueta de destino (6.4). Usa `UtensilsCrossed` en hierba oscura (`--destino`) sobre un cuadrado de esquinas redondeadas en brote (`--destino-soft`). El trazo se ajusta para que se lea a 16 px. El SVG independiente incorpora los valores de esos tokens porque el navegador lo carga fuera de la página.
+
+La app instalada usa el mismo símbolo sobre un fondo cuadrado y opaco en brote. En iPhone y en el ícono recortable de Android, el símbolo queda centrado dentro de un círculo de radio igual al 40 % del ancho para que el sistema pueda recortar el fondo. El manifiesto usa hierba como color de tema y papel como fondo de apertura.
 
 El mismo ícono acompaña al nombre "CeroSobra" (componente `BrandMark`, agregado en APP-08): un cuadrado de 28 px con `--radius-md` en `destino-soft` y `UtensilsCrossed` de 18 px en `destino`, a 10 px del nombre. Como usa los tokens, en tema oscuro cambia solo. Va en la barra lateral (centrado con los íconos de la navegación), en la barra superior del celular, en inicio de sesión y registro, en el onboarding y en "Este enlace ya no está activo". En la barra superior de la vista por enlace se oculta bajo 400 px, para que "enlace compartido · Salir" y el selector de tema quepan en una línea.
 
@@ -304,6 +307,7 @@ Es el elemento propio de la app (principio 1). Parte de `Badge`.
 
 - El aviso del carrito va siempre junto al botón "Abrir carrito en Jumbo", antes de la lista enviada, y no se puede cerrar.
 - Los avisos no se apilan: si hay dos, el de error va primero.
+- **Instalación de CeroSobra** (PWA-02). Aviso informativo bajo el encabezado del menú del dueño, visible en el navegador móvil cuando el menú está listo. Usa una acción secundaria para instalar y una acción de enlace para ocultar el aviso. Los pasos manuales se despliegan en el aviso o en la tarjeta «App en el celular» de Ajustes del hogar.
 - **Cambios sin guardar** (agregado en APP-07, tras la revisión del autor): en Ajustes del hogar, mientras un formulario tiene cambios sin guardar, va un aviso de atención justo antes de su botón de guardar. Salir por un enlace abre un diálogo (`AlertDialog`, radio lg, título en `title`, fondo `foreground` al 20 %) con "Seguir editando" (secundario, con el foco al abrir) y "Salir sin guardar" (destructivo). Recargar o cerrar la pestaña muestra el aviso propio del navegador, que no se puede cambiar.
 
 ### 6.7 Indicador de pasos

@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "CeroSobra",
+  "short_name": "CeroSobra",
+  "description": "Arma el menú de tu semana y compra solo lo que necesita.",
+  "lang": "es-CL",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#3E7C59",
+  "background_color": "#FAF7F0",
+  "icons": [
+    {
+      "src": "/icons/cerosobra-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cerosobra-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cerosobra-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

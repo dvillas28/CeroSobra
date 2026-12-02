@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>CeroSobra · Documento de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=block" rel="stylesheet">
+<style>
+  /* Tokens de DESIGN.md §2.1 y §2.2 (tema claro). */
+  :root {
+    --papel: #FAF7F0;
+    --hoja: #FFFDF8;
+    --harina: #F0EBE0;
+    --tinta: #1F2A24;
+    --hierba: #3E7C59;
+    --hierba-oscura: #2F6347;
+    --brote: #E4EFE7;
+    --mostaza-suave: #F4E2B0;
+    --tomate: #C8553D;
+    --tomate-oscuro: #A8432F;
+    --tomate-suave: #F6DDD5;
+    --gris-hoja: #5C6B62;
+    --borde: #DCD5C6;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--papel); }
+  body {
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.33;
+    color: var(--tinta);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 14mm 10mm;
+    overflow: hidden;
+    position: relative;
+    break-after: page;
+    background: var(--papel);
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet:last-child { break-after: auto; }
+  h1, h2, h3 { font-family: "Fraunces", serif; font-weight: 600; margin: 0; line-height: 1.15; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 13pt; margin: 3mm 0 1.2mm; color: var(--tinta); }
+  h2 .n { color: var(--hierba-oscura); }
+  h3 { font-size: 10.5pt; font-weight: 500; margin: 2mm 0 0.8mm; }
+  p { margin: 0 0 1.4mm; }
+  strong { font-weight: 700; }
+  a { color: var(--hierba-oscura); text-decoration: none; }
+  code { font-family: inherit; font-weight: 700; color: var(--hierba-oscura); }
+  .muted { color: var(--gris-hoja); }
+
+  header.doc {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 6mm;
+    border-bottom: 1.2pt solid var(--hierba);
+    padding-bottom: 2.5mm;
+    margin-bottom: 1mm;
+  }
+  header.doc .meta { text-align: right; font-size: 9pt; color: var(--gris-hoja); line-height: 1.4; }
+  .lead { font-size: 10pt; margin-top: 2mm; }
+
+  figure { margin: 1mm 0 0; }
+  figure img { display: block; width: 100%; }
+  figcaption { font-size: 9pt; color: var(--gris-hoja); margin-top: 1mm; }
+  .card {
+    background: var(--hoja);
+    border: 0.6pt solid var(--borde);
+    border-radius: 2.5mm;
+    padding: 2.5mm;
+  }
+  .legend {
+    display: inline-block;
+    background: var(--brote);
+    border: 1pt solid var(--hierba);
+    border-radius: 1mm;
+    padding: 0 1.5mm;
+    font-weight: 700;
+    color: var(--hierba-oscura);
+  }
+
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.3; }
+  th, td { text-align: left; vertical-align: top; padding: 0.9mm 1.6mm; border-bottom: 0.5pt solid var(--borde); }
+  th { font-weight: 700; background: var(--harina); }
+  td.where { white-space: nowrap; color: var(--hierba-oscura); font-weight: 700; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  ul { margin: 0 0 1.4mm; padding-left: 4mm; }
+  li { margin-bottom: 0.6mm; }
+
+  /* Página 2 */
+  .mood { display: grid; grid-template-columns: 112mm 1fr; gap: 4mm; align-items: start; }
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; font-size: 9pt; line-height: 1.3; }
+  .refs div { padding: 0.8mm 0; border-bottom: 0.5pt solid var(--borde); }
+  .refs b { font-family: "Fraunces", serif; font-weight: 600; }
+  .wires { display: grid; grid-template-columns: 58fr 27fr 58fr 27fr; gap: 3mm; align-items: start; }
+  .wires .shot {
+    height: 74mm;
+    overflow: hidden;
+    border: 0.6pt solid var(--borde);
+    border-radius: 2mm;
+    background: #fff;
+  }
+  .wires .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .wires figcaption { font-size: 9pt; }
+
+  footer.page {
+    margin-top: auto;
+    padding-top: 1.5mm;
+    border-top: 0.5pt solid var(--borde);
+    font-size: 9pt;
+    color: var(--gris-hoja);
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<section class="sheet">
+  <header class="doc">
+    <div>
+      <h1>CeroSobra</h1>
+      <div class="muted">Documento de diseño · Proyecto 3 IIC103G</div>
+    </div>
+    <div class="meta">
+      App: <a href="https://cerosobra.vercel.app">cerosobra.vercel.app</a><br>
+      Repositorio: <a href="https://github.com/dvillas28/CeroSobra">github.com/dvillas28/CeroSobra</a><br>
+      Diciembre de 2026
+    </div>
+  </header>
+
+  <p class="lead">Quien planifica las compras de su casa suele comprar "por tincada", y parte de lo que compra termina sin usarse. <strong>CeroSobra</strong> arma el menú semanal según quién come en casa, compra solo lo que ese menú necesita, dice para qué comida es cada producto y arma el carrito de Jumbo con un enlace. Durante la semana reasigna lo comprado cuando alguien come afuera. El resto de la casa participa con un enlace compartido.</p>
+
+  <h2><span class="n">1.</span> Flujo de la app</h2>
+  <p>El recorrido tiene tres etapas. La casa se configura <strong>una sola vez</strong>. <strong>Cada semana</strong> va del menú al carrito: la IA propone los platos y el código los valida contra las restricciones y el catálogo. <strong>Durante la semana</strong>, "Comí afuera" deja el plato pendiente para correrlo a otra comida. Los pasos en <span class="legend">verde</span> cambiaron con el focus group (sección 5). Lo generó la IA con <code>show-me</code>; la versión anterior y el flujo del enlace compartido están en el repositorio.</p>
+  <figure>
+    <img src="../diseno/flujo-pantallas/flujo-dueno-v2.svg" alt="Flujo de pantallas en tres etapas: primera vez, cada semana y durante la semana" style="width: 150mm; margin: 0 auto;">
+    <figcaption>Figura 1. Flujo de quien tiene la cuenta, v2 (<code>docs/diseno/flujo-pantallas/flujo-dueno-v2</code>).</figcaption>
+  </figure>
+
+  <h2><span class="n">2.</span> Cómo están organizados los datos</h2>
+  <p>El mapa muestra tres decisiones. <strong>Cada producto de la lista es destino de una o más comidas</strong>, así que no hay productos "por si acaso". <strong>Todo producto sale del catálogo curado</strong> (81 productos con SKU verificado), porque un SKU inexistente vacía el carrito completo. <strong>Los datos del cuerpo van aparte</strong> y solo existen con consentimiento; el menú solo conoce el factor de porción. En verde, lo que agregó el focus group.</p>
+  <figure>
+    <img src="../diseno/organizacion/mapa-datos-v2.svg" alt="Mapa de datos: hogar, personas, semana, comidas, platos, lista y catálogo" style="width: 162mm; margin: 0 auto;">
+    <figcaption>Figura 2. Mapa de datos v2. Modelo completo, con cardinalidades: <code>docs/diseno/organizacion/modelo-datos-v2</code>.</figcaption>
+  </figure>
+
+  <footer class="page"><span>CeroSobra · Documento de diseño</span><span>1 de 3</span></footer>
+</section>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<section class="sheet">
+  <h2 style="margin-top:0"><span class="n">3.</span> Inspiración y moodboard</h2>
+  <div class="mood">
+    <figure style="margin:0">
+      <img src="../diseno/moodboard/moodboard.png" alt="Moodboard con esquemas de 8 planificadores de comida y la paleta de colores">
+      <figcaption>Figura 3. Moodboard (<code>docs/diseno/moodboard/</code>).</figcaption>
+    </figure>
+    <div>
+      <p>Elegí como dirección las <strong>apps de planificación de comidas</strong>, porque resuelven la mitad del problema: saber qué cocinar. Ninguna dice para qué comida es cada producto, que es lo que agrega CeroSobra. La IA buscó y verificó en la web 8 apps reales y generó un esquema de cada una con datos de esta app, sin sus logos ni colores.</p>
+      <p>Del tablero salió la paleta de <code>DESIGN.md</code>: papel de fondo, tinta para el texto, hierba para el destino y la acción principal, mostaza para los ingredientes y tomate para lo pendiente. En el focus group dijeron que esos colores no se confunden con los de Jumbo ni con los de otro supermercado.</p>
+    </div>
+  </div>
+  <div class="refs" style="margin-top:2mm">
+    <div><b>Cookidoo</b>: el nombre "Mi semana" y la lista por receta, que es ver el destino de cada producto.</div>
+    <div><b>Paprika</b>: la despensa que desmarca lo que ya hay. De ahí salen "Ya lo tengo" y la prioridad de los perecibles.</div>
+    <div><b>Samsung Food</b>: la grilla de la semana y una sola acción para pasar el menú a la lista.</div>
+    <div><b>Mealime</b>: fichas por persona con restricciones y porción, y recetas acotadas en tiempo.</div>
+    <div><b>Jow</b>: el recorrido de las recetas al carrito del supermercado. Dejé fuera sus ofertas y precios.</div>
+    <div><b>Ollie</b>: la IA que respeta las alergias de cada uno. De ahí "Cambiar plato" con el recetario primero.</div>
+    <div><b>Plan to Eat</b>: mover un plato de día, que inspira "correr" el plato cuando alguien come afuera.</div>
+    <div><b>Eat This Much</b> (contraejemplo): calorías y macros al centro, justo lo que la app no muestra.</div>
+  </div>
+
+  <h2><span class="n">4.</span> Wireframes</h2>
+  <p>Los wireframes los generó la IA con la skill <code>wireframer</code>, en blanco y negro y con trazo a mano, como un prototipo navegable de 9 pantallas en computador y celular. Ese prototipo fue lo que vio el focus group. A una persona le gustó justamente que se viera simple y "medio a mano". Aquí van las pantallas más relevantes. Las 9 pantallas en ambos tamaños y el prototipo están en <code>docs/diseno/wireframes/</code>.</p>
+  <div class="wires">
+    <figure>
+      <div class="shot"><img src="../diseno/wireframes/capturas/02-mi-semana-computador.png" alt="Mi semana en computador"></div>
+      <figcaption><strong>Mi semana</strong>, computador: la comida de hoy, lo que queda de la semana y "Comí afuera".</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="../diseno/wireframes/capturas/02-mi-semana-celular.png" alt="Mi semana en celular"></div>
+      <figcaption><strong>Mi semana</strong>, celular: una columna con barra inferior.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="../diseno/wireframes/capturas/05-lista-computador.png" alt="Lista de compras en computador"></div>
+      <figcaption><strong>Lista de compras</strong>: destino de cada producto, "Ya lo tengo" y lo que sobrará del envase.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="../diseno/wireframes/capturas/06-carrito-celular.png" alt="Carrito listo en celular"></div>
+      <figcaption><strong>Carrito listo</strong>: aviso y fichas como plan B.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="page"><span>CeroSobra · Documento de diseño</span><span>2 de 3</span></footer>
+</section>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<section class="sheet">
+  <h2 style="margin-top:0"><span class="n">5.</span> Focus group: qué observé, qué aprendí y qué cambié</h2>
+  <p>La sesión fue el viernes 27 de noviembre, presencial, y duró 28:51. <strong>Participaron 3 personas, no las 5 que pide el enunciado</strong>: conseguí 3 y decidí hacer la sesión igual. Las tres planifican o hacen las compras de su casa: <strong>P1</strong>, mujer de 51 años que vive con su esposo y compra ella; <strong>P2</strong>, hombre de 19 que vive con su hermano y se turnan; y <strong>P3</strong>, hombre de 49 que vive con su esposa y compra los fines de semana. Recorrieron el prototipo, no la app, y aceptaron en voz alta ser grabadas.</p>
+
+  <div class="two">
+    <div>
+      <h3>Qué observé</h3>
+      <ul>
+        <li>Pidieron la <strong>fecha de cada día</strong>, porque los feriados cambian el plan.</li>
+        <li>Desde el celular, P1 notó que no había cómo sumar <strong>invitados</strong>, y pidió solo un número, "para no enredarse con muchos datos".</li>
+        <li>Propusieron una <strong>"semana tipo"</strong>, porque la semana se repite.</li>
+        <li>P3 propuso agrupar la lista <strong>por tipo de producto</strong> para saber a qué pasillo ir, y P1 pidió poder <strong>llevarla impresa</strong> a cualquier tienda.</li>
+        <li>El <strong>uso día a día</strong> ("Mi semana" y "Comí afuera") generó confusión y casi no se discutió.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Qué aprendí</h3>
+      <p>Lo más importante no estaba entre mis dudas. P3 lo resumió así: la clave es demorarse menos que eligiendo cada producto en la web de Jumbo; si toma mucho, la gente se desmotiva. <strong>El valor de la app está en el tiempo que ahorra.</strong> Por eso agregué "Repetir el menú de la semana pasada" y el tiempo del flujo pasó a ser un criterio de éxito del <code>SPEC.md</code>.</p>
+      <p>También aprendí que la sesión no alcanzó para validar el seguimiento durante la semana, que es lo más propio de la idea. Reescribí los textos de "Mi semana" para que digan qué hacer hoy.</p>
+    </div>
+  </div>
+
+  <table style="margin-top:1mm">
+    <tr><th>Observación</th><th>Qué cambié</th><th>Dónde quedó</th></tr>
+    <tr><td>Fecha de cada día</td><td>Cada día muestra su fecha ("lun 30 nov")</td><td class="where">SPEC §5.3 · PR #23</td></tr>
+    <tr><td>Invitados</td><td>Número de invitados por comida, con una porción normal cada uno</td><td class="where">SPEC §5.3 · PR #23</td></tr>
+    <tr><td>Semana tipo y tiempo del flujo</td><td>"Repetir el menú de la semana pasada"</td><td class="where">SPEC §5.4 · PR #29</td></tr>
+    <tr><td>Lista por tipo de producto</td><td>Categoría en el catálogo y lista agrupada por pasillo</td><td class="where">SPEC §5.5 · PR #25</td></tr>
+    <tr><td>Lista para cualquier tienda</td><td>Botón "Imprimir lista", sin SKU ni enlaces</td><td class="where">SPEC §5.5 · PR #25</td></tr>
+    <tr><td>Desayuno, confirmación al agregar a una persona, uso diario y tamaño del recetario</td><td>Textos nuevos: "Planificamos almuerzo y cena", qué hacer hoy y cuántos platos hay</td><td class="where">Textos · PR #17</td></tr>
+  </table>
+
+  <p style="margin-top:1.5mm"><strong>Qué no cambié y por qué.</strong> El <strong>presupuesto</strong> queda fuera porque los precios los muestra Jumbo y la app no compite con eso. Las <strong>recetas propias</strong> quedan fuera por alcance, aunque sí corregí la idea de que había pocas recetas. Las <strong>bebidas sueltas</strong> también quedan fuera, porque serían productos sin destino, justo lo que la app evita. <strong>Limitaciones:</strong> fueron 3 personas, "Comí afuera" y los permisos del enlace siguen sin validar, y como moderador a veces expliqué el alcance en vez de preguntar qué harían. La prueba con una persona real (APP-04) medirá el tiempo del flujo.</p>
+
+  <h2><span class="n">6.</span> Diferencias con lo recomendado en clases</h2>
+  <table>
+    <tr><th style="width:13%">Tema</th><th style="width:20%">En clases</th><th style="width:25%">Lo que hice</th><th>Por qué</th></tr>
+    <tr><td>Agente</td><td>Copilot en modo agente</td><td>Claude Code</td><td>El enunciado lo permite; suma subagentes revisores y conexión con Linear y GitHub.</td></tr>
+    <tr><td>Orden</td><td>Flujo, moodboard, brainstorming, spec, sistema de diseño, wireframes</td><td><code>SPEC.md</code> primero; <code>DESIGN.md</code> después del focus group</td><td>Necesitaba saber qué pantallas existen antes de dibujarlas, y validar la paleta con el grupo antes de fijarla.</td></tr>
+    <tr><td>Skills</td><td>7 de la clase y pstack</td><td>6 de terceros y 4 propias, sin pstack</td><td><code>wireframer</code> en vez de <code>wireframe</code> da un prototipo navegable. Las propias salieron de tareas repetidas: commits, planificación, catálogo y enlace a Jumbo.</td></tr>
+    <tr><td>Datos</td><td><code>localStorage</code></td><td>Neon (Postgres), Drizzle y Better Auth</td><td>El hogar se comparte entre dispositivos y por enlace. Supabase se descartó: su plan gratuito se pausa tras 7 días sin uso.</td></tr>
+    <tr><td>IA en la app</td><td>No se usó</td><td>Gemini propone platos en JSON; el código valida y calcula</td><td>Un SKU inventado vaciaría el carrito, así que la IA no decide cantidades ni productos fuera del catálogo.</td></tr>
+    <tr><td>Trabajo</td><td>Next.js, shadcn y Vercel</td><td>Lo mismo, con ramas <code>dev</code> y <code>main</code>, PR, Linear y PWA</td><td>Cada merge a <code>main</code> despliega en Vercel, así que nada llega sin PR revisado.</td></tr>
+  </table>
+
+  <footer class="page"><span>Anexo de uso de IA (herramienta y prompt de cada pieza): <code>docs/evidencia-ia.md</code></span><span>3 de 3</span></footer>
+</section>
+
+</body>
+</html>

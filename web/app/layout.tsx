@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Atkinson_Hyperlegible_Next, Fraunces } from "next/font/google"
 
 import "./globals.css"
+import { PwaInstallProvider } from "@/components/pwa-install-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
@@ -46,7 +47,7 @@ export default function RootLayout({
           enableColorScheme={false}
           disableTransitionOnChange
         >
-          {children}
+          <PwaInstallProvider>{children}</PwaInstallProvider>
         </ThemeProvider>
       </body>
     </html>
