@@ -82,9 +82,8 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | ENT-04 | Entregar en Canvas antes de las 22:00 (PDF, enlace al repo, focus group, video, URL de Vercel) | P1 | ENT-03 | J13 |
 | PWA-01 | Habilitar la instalación de CeroSobra | P3 | — | Sin jornada asignada |
 | PWA-02 | Guiar la instalación y revisar el uso desde el ícono | P3 | — | Sin jornada asignada |
-| PWA-04 | Recordatorios de CeroSobra (mejora posterior a la instalación base) | P3 | — | Sin jornada asignada (backlog) |
 
-El hito opcional PWA móvil incluye la instalación y la guía (PWA-01 y PWA-02) y los recordatorios (PWA-04). La revisión general del recorrido se hará en APP-04, que incluye un caso opcional de instalación y apertura en iPhone.
+El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02). La revisión general del recorrido se registró en APP-04, que incluyó la instalación y apertura en iPhone como caso opcional.
 
 ## Plan por jornada
 
@@ -130,6 +129,7 @@ El hito opcional PWA móvil incluye la instalación y la guía (PWA-01 y PWA-02)
 - **Cierre de ENT-01 (2026-12-01).** ENT-01 se adelanta de J12 a J8, porque sus dependencias estaban cerradas, y se cierra con el [PR #48](https://github.com/dvillas28/CeroSobra/pull/48) (squash `2ea3bf6` en `dev`): `docs/documento-de-diseno.pdf` de 3 páginas, con los diagramas v2 posteriores al focus group. **Decisión del autor:** los diagramas v2 van en archivos nuevos y la tabla de cambios cita los PR donde quedó cada cambio. El PDF lo exporta el autor desde el navegador, porque la exportación sin interfaz no funciona en el entorno del agente. ENT-02 sigue en J12 y ya no espera a ENT-01; depende solo de VC-01. ENT-03 debe confirmar que el PDF de `docs/` es el mismo que se sube a Canvas.
 - **Inicio de APP-04 (2026-12-01).** El autor prioriza la revisión responsive y la prueba con una persona real. APP-04 se inicia con la [pauta de prueba](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real) y conserva J11 como fecha de cierre prevista. PWA-04 vuelve al backlog dentro del hito opcional de PWA móvil para dar prioridad a la validación y al cierre del proyecto.
 - **Cierre de APP-04 (2026-12-02).** Se cierra en J9 con la sesión de Pao en producción, la revisión en Android y las comprobaciones responsive del autor. La evidencia se registra en [PRUEBAS.md](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real). VC-01 ya cuenta con esta validación.
+- **Cancelación de PWA-04 (2026-12-02).** El autor retira los recordatorios del plan por el tiempo disponible y el alcance del proyecto. La decisión queda registrada en [DAN-49](https://linear.app/daniel-villasenor/issue/DAN-49/pwa-04-recordatorios-de-cerosobra).
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
