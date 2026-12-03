@@ -44,6 +44,17 @@ Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en e
 
 - **Verificaciones.** Pasaron `npm run lint`, `npm run typecheck` y las 192 pruebas de `npm run test`. El [build de Vercel del PR #50](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) pasó en `1f9df1b`, con el mismo código de `web/` que esta rama. El build local quedó bloqueado primero al solicitar Google Fonts y, al repetir con red, por la restricción de Turbopack al abrir un puerto interno.
 
+## 2026-12-02 · Video del proyecto (ENT-02)
+
+- **Qué se probó:** el video final ([YouTube, no listado](https://youtu.be/oDt3Rgi5Z8U)), grabado por el autor sobre [CeroSobra en producción](https://cerosobra.vercel.app) (versión de VC-01) según [`docs/entrega/guion-video.md`](entrega/guion-video.md). El archivo queda en `docs/entrega/privado/`, fuera del repo.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Duración | `ffprobe -show_entries format=duration` sobre la toma editada | Menos de 7:00 | ❌ Primera versión: 420,9 s (7:00,9) |
+| 2 | Recorte sin cortar la voz | Medir el audio de los bordes con `silencedetect` y `volumedetect`; recortar con `ffmpeg -ss 0.2 -to 419.9` | La voz queda completa y la duración baja de 7:00 | ✅ 419,7 s (6:59,7), con video y audio de la misma duración. La voz empieza a los 0,25 s y termina cerca de los 419,3 s |
+| 3 | Enlace sin permisos | Abrir el enlace en una ventana privada del navegador | El video se reproduce sin iniciar sesión y la plataforma muestra menos de 7:00 | ✅ Confirmado por el autor |
+| 4 | Lista previa a la grabación | Revisar la lista "Antes de grabar" del guion | Pestañas en orden, ventana privada nueva para Jumbo, `verify.mjs` sin errores, correo de prueba, celular proyectado, sin credenciales en pantalla y zoom al 125 % | ✅ Los 7 puntos marcados por el autor |
+
 ## 2026-12-02 · Validación de producción (VC-01)
 
 - **Entorno.** [CeroSobra en producción](https://cerosobra.vercel.app), merge `a2292a5` de [PR #50](https://github.com/dvillas28/CeroSobra/pull/50) en `main`. Es la versión validada en la sesión de APP-04 y la que se usará para grabar ENT-02.
