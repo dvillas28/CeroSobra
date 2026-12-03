@@ -54,6 +54,7 @@ Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en e
 | 2 | Recorte sin cortar la voz | Medir el audio de los bordes con `silencedetect` y `volumedetect`; recortar con `ffmpeg -ss 0.2 -to 419.9` | La voz queda completa y la duración baja de 7:00 | ✅ 419,7 s (6:59,7), con video y audio de la misma duración. La voz empieza a los 0,25 s y termina cerca de los 419,3 s |
 | 3 | Enlace sin permisos | Abrir el enlace en una ventana privada del navegador | El video se reproduce sin iniciar sesión y la plataforma muestra menos de 7:00 | ✅ Confirmado por el autor |
 | 4 | Lista previa a la grabación | Revisar la lista "Antes de grabar" del guion | Pestañas en orden, ventana privada nueva para Jumbo, `verify.mjs` sin errores, correo de prueba, celular proyectado, sin credenciales en pantalla y zoom al 125 % | ✅ Los 7 puntos marcados por el autor |
+| 5 | Revisión del video final | Revisar la lista "Después de grabar" del guion | La cámara se ve en todos los cortes y ningún cuadro muestra claves, `.env` ni paneles de Neon o Vercel | ✅ Confirmado por el autor |
 
 ## 2026-12-02 · Validación de producción (VC-01)
 
