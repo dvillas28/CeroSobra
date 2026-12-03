@@ -82,9 +82,8 @@ Fuente de verdad del **plan**: jornadas, fechas, prioridades, dependencias y cap
 | ENT-04 | Entregar en Canvas antes de las 22:00 (PDF, enlace al repo, focus group, video, URL de Vercel) | P1 | ENT-03 | J13 |
 | PWA-01 | Habilitar la instalación de CeroSobra | P3 | — | Sin jornada asignada |
 | PWA-02 | Guiar la instalación y revisar el uso desde el ícono | P3 | — | Sin jornada asignada |
-| PWA-04 | Recordatorios de CeroSobra (mejora posterior al hito de PWA) | P3 | — | Sin jornada asignada |
 
-El hito opcional PWA móvil queda cubierto por PWA-01 y PWA-02. La revisión general del recorrido se hará en APP-04, que incluye un caso opcional de instalación y apertura en iPhone. PWA-04 queda en el backlog como mejora posterior.
+El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02). La revisión general del recorrido se registró en APP-04, que incluyó la instalación y apertura en iPhone como caso opcional.
 
 ## Plan por jornada
 
@@ -98,11 +97,11 @@ El hito opcional PWA móvil queda cubierto por PWA-01 y PWA-02. La revisión gen
 | J6 · dom 29 nov | APP-02 (adelantada) ✅ — fase 1 del plan, PR #23 | AGT-03 (adelantada) ✅ — nombre de la app: CeroSobra; DIS-08 (adelantada) ✅ — diseño y plan de construcción; DB-01 (iniciada) — Neon conectado en local |
 | J7 · lun 30 nov | APP-03 (adelantada) ✅ — plan, fase 2, PR #25; DB-01 (adelantada) ✅ — rama principal de Neon con las migraciones; APP-07 (adelantada) ✅ — plan, fase 3, PR #29; APP-08 (adelantada) ✅ — plan, fase 4, PR #32 | APP-02 ✅ (cerrada en J6); primer despliegue en Vercel ✅ al cerrar APP-03 (parte de VC-01, cuando el autor lo pida); APP-06 (no prevista) ✅ — modo oscuro, PR #33; APP-05 (adelantada) ✅ — instrucciones en el `README.md`, PR #36; APP-09 (no prevista) ✅ — portada, PR #39 |
 | J8 · mar 1 dic | APP-01 ✅ (cerrada en J5); ENT-01 (adelantada) ✅ — documento de diseño, PR #48 | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
-| J9 · mié 2 dic | — (holgura; APP-02 adelantada a J7) | — |
+| J9 · mié 2 dic | ENT-02 (adelantada) ✅ — video, 6:59,7; ENT-03 (adelantada) ✅ — revisión final; ENT-04 (adelantada) ✅ — entrega en Canvas | — |
 | J10 · jue 3 dic | — (holgura; APP-03 y DB-01 adelantadas a J7) | — |
-| J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 | APP-04 (prueba con persona real sobre los niveles 1 y 2), APP-05 ✅ (cerrada en J7) |
-| J12 · sáb 5 dic | ENT-02; ENT-01 ✅ (adelantada a J8 y cerrada ahí) | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
-| J13 · dom 6 dic | ENT-03, ENT-04 | — |
+| J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 ✅ (cerrada en J9) | APP-04 ✅ (cerrada en J9), APP-05 ✅ (cerrada en J7) |
+| J12 · sáb 5 dic | ENT-02 ✅ (adelantada a J9 y cerrada ahí); ENT-01 ✅ (adelantada a J8 y cerrada ahí) | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
+| J13 · dom 6 dic | ENT-03 ✅ (adelantada a J9 y cerrada ahí); ENT-04 ✅ (adelantada a J9 y cerrada ahí) | — |
 
 ## Riesgos
 
@@ -128,6 +127,12 @@ El hito opcional PWA móvil queda cubierto por PWA-01 y PWA-02. La revisión gen
 - **Cierre de PWA-02 (2026-12-01).** El [PR #45](https://github.com/dvillas28/CeroSobra/pull/45) se integró en `dev` con el squash `2785a37`. Vercel completó el build y Daniel confirmó que la sesión y el progreso se conservan al volver de Jumbo y reabrir desde el ícono.
 - **Consolidación de PWA-03 en APP-04 (2026-12-01).** Daniel confirmó que los cambios guardados en la PWA desde su teléfono se reflejan en la web. Se cancela PWA-03 como tarea independiente con la evidencia del [PR #45](https://github.com/dvillas28/CeroSobra/pull/45) y el [registro de pruebas](docs/PRUEBAS.md#2026-12-01--guía-de-instalación-y-reapertura-pwa-02). APP-04 sigue en J11 y concentra la prueba con una persona real. Si hay un iPhone disponible, se verifica su instalación y apertura desde Inicio como caso opcional.
 - **Cierre de ENT-01 (2026-12-01).** ENT-01 se adelanta de J12 a J8, porque sus dependencias estaban cerradas, y se cierra con el [PR #48](https://github.com/dvillas28/CeroSobra/pull/48) (squash `2ea3bf6` en `dev`): `docs/documento-de-diseno.pdf` de 3 páginas, con los diagramas v2 posteriores al focus group. **Decisión del autor:** los diagramas v2 van en archivos nuevos y la tabla de cambios cita los PR donde quedó cada cambio. El PDF lo exporta el autor desde el navegador, porque la exportación sin interfaz no funciona en el entorno del agente. ENT-02 sigue en J12 y ya no espera a ENT-01; depende solo de VC-01. ENT-03 debe confirmar que el PDF de `docs/` es el mismo que se sube a Canvas.
+- **Inicio de APP-04 (2026-12-01).** El autor prioriza la revisión responsive y la prueba con una persona real. APP-04 se inicia con la [pauta de prueba](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real) y conserva J11 como fecha de cierre prevista. PWA-04 vuelve al backlog dentro del hito opcional de PWA móvil para dar prioridad a la validación y al cierre del proyecto.
+- **Cierre de APP-04 (2026-12-02).** Se cierra en J9 con la sesión de Pao en producción, la revisión en Android y las comprobaciones responsive del autor. La evidencia se registra en [PRUEBAS.md](docs/PRUEBAS.md#app-04--responsive-y-prueba-con-una-persona-real). VC-01 ya cuenta con esta validación.
+- **Cancelación de PWA-04 (2026-12-02).** El autor retira los recordatorios del plan por el tiempo disponible y el alcance del proyecto. La decisión queda registrada en [DAN-49](https://linear.app/daniel-villasenor/issue/DAN-49/pwa-04-recordatorios-de-cerosobra).
+- **Cierre de VC-01 (2026-12-02).** Se cierra en J9 con la versión del [PR #50](https://github.com/dvillas28/CeroSobra/pull/50), validada en APP-04 y desplegada en producción desde `main` (`a2292a5`). El código de `web/` coincide con `dev`. ENT-02 queda desbloqueada y usará esa versión para grabar. Los registros de entrega se incorporarán en `dev`. [Comprobaciones](docs/PRUEBAS.md#2026-12-02--validación-de-producción-vc-01)
+- **Cierre de ENT-02 (2026-12-02).** ENT-02 se adelanta de J12 a J9, porque VC-01 se cerró el mismo día, y se cierra con el [video en YouTube](https://youtu.be/oDt3Rgi5Z8U) (no listado). **Decisión del autor:** grabar en una sola toma con la cámara en un recuadro y cortar después, siguiendo un [guion por bloques](docs/entrega/guion-video.md) con frases fijas de entrada y salida. La toma original duró 7:00,9; se recortaron 0,2 s al inicio y 1,0 s al final, sin cortar la voz, y quedó en 6:59,7. El margen es de 0,3 s: no se vuelve a editar sin medir la duración. El archivo vive en `docs/entrega/privado/`, fuera del repo. ENT-03 queda desbloqueada.
+- **Cierre de ENT-03 (2026-12-02).** ENT-03 se adelanta de J13 a J9, porque ENT-01 y ENT-02 estaban cerradas, y se cierra con la [revisión final](docs/PRUEBAS.md#2026-12-02--revisión-final-ent-03): sin secretos en el historial, PDF de 3 páginas en `docs/`, los 3 accesos aceptados y producción igual al `web/` de `main` y `dev`. ENT-04 se adelanta también a J9 y se cierra ese día: el autor entregó en Canvas lo de la [lista de entrega](docs/entrega/canvas.md). Con esto quedan cerradas todas las tareas del plan. **Condición:** el merge de `dev` a `main` que lleva estos registros cambia solo documentación; si antes del plazo entra a `main` algo que toque `web/`, se repite la comparación con Vercel.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).

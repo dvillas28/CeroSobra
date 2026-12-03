@@ -2,6 +2,87 @@
 
 Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en el navegador y se anota el caso, los pasos, el resultado esperado y el resultado obtenido. Las pruebas con personas reales (bonus de la app) también se registran aquí.
 
+## APP-04 · Responsive y prueba con una persona real
+
+### Sesión con Pao · 2026-12-02
+
+- **Entorno.** CeroSobra en producción después del [PR #50](https://github.com/dvillas28/CeroSobra/pull/50). Pao hizo el recorrido en un PC HP y exploró la PWA en un Samsung Galaxy A57. Navegador de escritorio sin dato en el apunte.
+- **Tiempos.** Configuró un hogar de dos personas en **2 min 38 s**. Tardó **1 min 30 s** desde el hogar configurado hasta abrir Jumbo. Ese tramo incluyó revisar la impresión de la lista.
+- **Consigna.** «Imagina que vas a organizar las comidas de tu casa para una semana. Arma un menú y deja lista la compra. Después, imagina que terminaste comiendo afuera en una comida para la que ya tenías los ingredientes».
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Configurar el hogar | Entrar con una cuenta nueva. Definir quiénes comen, su rutina y el inicio de la semana. | La persona llega al armado de la semana con la configuración guardada. | Configuró el hogar de dos personas en 2 min 38 s. Encontró limitadas las opciones de «No come». |
+| Armar el menú | Generar el menú y revisar qué hay para un día de la semana. | La persona encuentra el día y puede decir qué se cocinará. | Pao llegó al menú semanal y sugirió poder abrir cada plato para leer su receta e imprimir el menú para el hogar. |
+| Entender la lista | Abrir la lista, elegir un producto y contar para qué comida sirve. Marcar uno que ya está en casa. | La persona identifica el destino y el producto marcado queda fuera de lo que necesita comprar. | Filtró lo que ya tenía en casa y revisó la vista de impresión de la lista. Identificación de destinos por confirmar. |
+| Abrir el carrito | Armar el carrito, abrir Jumbo como invitado y regresar a CeroSobra. | Jumbo recibe la selección y CeroSobra conserva el carrito guardado. Registrar el tiempo hasta que abre Jumbo. | Llegó a Jumbo en 1 min 30 s, incluida la revisión de la impresión. El total que vio en Jumbo le pareció razonable para lo que faltaba comprar. |
+| Adaptar la semana | Elegir una comida cubierta por el carrito guardado con otro horario apto más adelante. Marcar «Comí afuera», reubicar el plato y revisar el menú. | La persona encuentra dónde dejar el plato, lo mueve y lo ve en el día y comida elegidos. | Pao marcó «Comí afuera», reubicó el plato y valoró la funcionalidad. |
+| Explorar la PWA en Android | Abrir la PWA en el Samsung Galaxy A57, recorrer las secciones y comparar los datos con la versión en navegador. | El contenido se lee bien y los datos coinciden con los del navegador. | Pao exploró varias secciones, dijo que se leía todo bien y confirmó que los datos coincidían con los del navegador. |
+| Instalar en iPhone (opcional) | Si hay un iPhone físico, abrir la versión HTTPS en Safari, agregar CeroSobra a Inicio y abrirla desde el ícono. | La app se abre en su propia ventana desde Inicio. | Pendiente si hay equipo |
+
+**Comentarios de Pao**
+
+- Encontró muy restringidas las opciones de «No come». Buscó interiores de animales y guatitas.
+- Esperaba poder tocar un plato y ver su receta. Mencionó «Cookido» y Cookpad como referencias.
+- Sugirió poder imprimir el menú semanal para que todos en la casa sepan qué hay para comer.
+- Encontró pequeño el texto del aviso sobre el recálculo de la lista al cambiar un plato.
+- A «¿Qué paso te costó más?», respondió que ninguno en particular.
+
+**Otras observaciones de la sesión**
+
+- Considerar los implementos y herramientas disponibles en la cocina al armar el menú con IA.
+- «Más variación de tiempo al final».
+- Explorar una conexión con «Cookido», por ejemplo mediante una API.
+
+### Revisión responsive
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Recorrido principal | Recorrer primer uso, Mi semana, Menú, Lista, Carrito y el flujo de «Comí afuera» a 375 px y 1280 px. | Contenido y controles legibles dentro del ancho. En celular se ve un día a la vez en Rutina y una tarjeta por día en Menú. | ✅ Daniel confirmó que el recorrido se ajustó al resultado esperado a 375 y 1280 px. En la sesión, el contenido también se vio claro en el PC HP y en la PWA del Galaxy A57. |
+| Cabecera estrecha | Abrir Menú a 320 px con la sesión iniciada. | La cabecera y sus controles caben sin desplazamiento horizontal. | ✅ Daniel confirmó que a 320 px la cabecera se veía como se esperaba. |
+| Acción principal de la lista | Abrir Lista en celular y desplazarse hasta el final. | «Armar carrito en Jumbo» queda accesible sobre la barra inferior y el contenido final se puede leer completo. | ✅ Daniel confirmó que la posición del botón y la visibilidad del contenido quedaron conforme a lo esperado. |
+
+- **Verificaciones.** Pasaron `npm run lint`, `npm run typecheck` y las 192 pruebas de `npm run test`. El [build de Vercel del PR #50](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) pasó en `1f9df1b`, con el mismo código de `web/` que esta rama. El build local quedó bloqueado primero al solicitar Google Fonts y, al repetir con red, por la restricción de Turbopack al abrir un puerto interno.
+
+## 2026-12-02 · Revisión final (ENT-03)
+
+- **Qué se probó:** que el repositorio, el PDF y producción estén listos para entregar en Canvas (ENT-04), con las referencias remotas actualizadas (`git fetch`). `main` en `a2292a5` y `dev` en `ebe89cd`.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Sin archivos de secretos en el historial | Listar todos los archivos agregados en cualquier rama (`git log --all --diff-filter=A --name-only`) y buscar `.env`, `secret`, `credential`, `.pem` y `.key` | Solo aparece `web/.env.example` | ✅ Solo `web/.env.example`, con los nombres de las 5 variables y sin valores en ninguna versión. `.gitignore` excluye `.env*` y las carpetas `privado/` |
+| 2 | Sin claves en el historial | Buscar en `git log --all -p` cadenas con forma de clave: conexión Postgres con contraseña, `npg_`, `sk-`, `ghp_`, `github_pat_`, `AKIA`, `AIza`, `BETTER_AUTH_SECRET=` con valor y llaves privadas | Ninguna coincidencia | ✅ Ninguna coincidencia |
+| 3 | PDF en `docs/` | `pdfinfo docs/documento-de-diseno.pdf` y `sha256sum` | 3 páginas, el mismo archivo que se sube a Canvas | ✅ 3 páginas A4. SHA-256 `57fc6a183ea82f0c8bc6655713b39d0b19d8a3b166ea13f8dc4a12e3a19bc6a5`, anotado en la [lista de entrega](entrega/canvas.md) |
+| 4 | Accesos al repo (GH-01) | `gh api repos/dvillas28/CeroSobra/collaborators` e `invitations` | `naquiroz`, `edipizarro` y `olguitab` como colaboradores, sin invitaciones pendientes | ✅ Los 3 aceptaron. No quedan invitaciones pendientes |
+| 5 | Código igual a Vercel | Revisar el estado de Vercel del último commit de `main` y comparar `web/` entre `main` y `dev` | Despliegue exitoso del mismo commit de `main` y salida vacía en la comparación | ✅ [Vercel](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/6yk4ZNTcR26HskjtQyXuBiTZLY8r) en `success` para `a2292a5`. `git diff --stat origin/main origin/dev -- web/` sin cambios: lo que falta por llevar a `main` es solo documentación |
+| 6 | Producción en línea | Pedir `/`, `/manifest.webmanifest`, `/sign-in` y `/sign-up` en https://cerosobra.vercel.app | HTTP 200 | ✅ HTTP 200 en las 4 rutas |
+| 7 | Archivos de video fuera del repo | Medir con `ffprobe` el extracto del focus group y el video final, y confirmar que sus carpetas están en `.gitignore` | Ambos de 7:00 o menos y sin versionar | ✅ Extracto de 6:20 (380 s) y video de 6:59,7 (419,7 s), ambos en carpetas `privado/` ignoradas por Git |
+
+- **Condición para que siga valiendo:** el merge de `dev` a `main` que lleva estos registros cambia solo documentación. Si antes del plazo entra a `main` algo que toque `web/`, se repiten los casos 5 y 6.
+
+## 2026-12-02 · Video del proyecto (ENT-02)
+
+- **Qué se probó:** el video final ([YouTube, no listado](https://youtu.be/oDt3Rgi5Z8U)), grabado por el autor sobre [CeroSobra en producción](https://cerosobra.vercel.app) (versión de VC-01) según [`docs/entrega/guion-video.md`](entrega/guion-video.md). El archivo queda en `docs/entrega/privado/`, fuera del repo.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Duración | `ffprobe -show_entries format=duration` sobre la toma editada | Menos de 7:00 | ❌ Primera versión: 420,9 s (7:00,9) |
+| 2 | Recorte sin cortar la voz | Medir el audio de los bordes con `silencedetect` y `volumedetect`; recortar con `ffmpeg -ss 0.2 -to 419.9` | La voz queda completa y la duración baja de 7:00 | ✅ 419,7 s (6:59,7), con video y audio de la misma duración. La voz empieza a los 0,25 s y termina cerca de los 419,3 s |
+| 3 | Enlace sin permisos | Abrir el enlace en una ventana privada del navegador | El video se reproduce sin iniciar sesión y la plataforma muestra menos de 7:00 | ✅ Confirmado por el autor |
+| 4 | Lista previa a la grabación | Revisar la lista "Antes de grabar" del guion | Pestañas en orden, ventana privada nueva para Jumbo, `verify.mjs` sin errores, correo de prueba, celular proyectado, sin credenciales en pantalla y zoom al 125 % | ✅ Los 7 puntos marcados por el autor |
+| 5 | Revisión del video final | Revisar la lista "Después de grabar" del guion | La cámara se ve en todos los cortes y ningún cuadro muestra claves, `.env` ni paneles de Neon o Vercel | ✅ Confirmado por el autor |
+
+## 2026-12-02 · Validación de producción (VC-01)
+
+- **Entorno.** [CeroSobra en producción](https://cerosobra.vercel.app), merge `a2292a5` de [PR #50](https://github.com/dvillas28/CeroSobra/pull/50) en `main`. Es la versión validada en la sesión de APP-04 y la que se usará para grabar ENT-02.
+
+| Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Build de Preview | Revisar el estado del PR #50 en GitHub. | Vercel completa el build del PR. | ✅ [Preview exitoso](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) en `1f9df1b`. |
+| Despliegue de producción | Revisar el estado de Vercel para el merge en `main` y solicitar la portada y `/manifest.webmanifest` en producción. | Despliegue exitoso y ambos recursos disponibles. | ✅ [Vercel completó el despliegue](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/6yk4ZNTcR26HskjtQyXuBiTZLY8r) en `a2292a5`. La portada y el manifiesto respondieron HTTP 200. |
+| Recorrido en el navegador | Revisar la sesión de Pao en producción y las comprobaciones responsive de APP-04. | La persona arma el menú, llega a Jumbo como invitada y adapta su semana. | ✅ Pao configuró el hogar, llegó a Jumbo y reubicó un plato con «Comí afuera». [Sesión de APP-04](#app-04--responsive-y-prueba-con-una-persona-real) |
+| Coincidencia con el repo | Ejecutar `git diff --exit-code origin/main origin/dev -- web` con las referencias remotas actualizadas. | El código de la app coincide con el de producción. | ✅ Salida vacía y código 0 al comparar `main` (`a2292a5`) con `dev` (`43bfea5`). |
+
 ## 2026-12-01 · Documento de diseño en PDF (ENT-01)
 
 - **Qué se probó:** `docs/documento-de-diseno.pdf`, exportado por el autor desde el navegador (Chrome 158, "Guardar como PDF", A4, sin márgenes) a partir de `docs/design-document/design-document.html`. Brave y Firefox sin interfaz no funcionaron en el entorno del agente, así que el agente revisó las imágenes de cada exportación y el autor aprobó la tercera.
