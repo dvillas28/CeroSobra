@@ -49,3 +49,4 @@ next-env.d.ts
 
 # focus group: grabación y transcripción (no se suben, ver consentimiento.md)
 /docs/focus-group/privado/
+/docs/entrega/privado/
