@@ -44,6 +44,22 @@ Registro de las pruebas que exige `AGENTS.md`: cada funcionalidad se prueba en e
 
 - **Verificaciones.** Pasaron `npm run lint`, `npm run typecheck` y las 192 pruebas de `npm run test`. El [build de Vercel del PR #50](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/5ofZgnkcEgvfoPRajDc6aWUSHSEr) pasó en `1f9df1b`, con el mismo código de `web/` que esta rama. El build local quedó bloqueado primero al solicitar Google Fonts y, al repetir con red, por la restricción de Turbopack al abrir un puerto interno.
 
+## 2026-12-02 · Revisión final (ENT-03)
+
+- **Qué se probó:** que el repositorio, el PDF y producción estén listos para entregar en Canvas (ENT-04), con las referencias remotas actualizadas (`git fetch`). `main` en `a2292a5` y `dev` en `ebe89cd`.
+
+| # | Caso | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| 1 | Sin archivos de secretos en el historial | Listar todos los archivos agregados en cualquier rama (`git log --all --diff-filter=A --name-only`) y buscar `.env`, `secret`, `credential`, `.pem` y `.key` | Solo aparece `web/.env.example` | ✅ Solo `web/.env.example`, con los nombres de las 5 variables y sin valores en ninguna versión. `.gitignore` excluye `.env*` y las carpetas `privado/` |
+| 2 | Sin claves en el historial | Buscar en `git log --all -p` cadenas con forma de clave: conexión Postgres con contraseña, `npg_`, `sk-`, `ghp_`, `github_pat_`, `AKIA`, `AIza`, `BETTER_AUTH_SECRET=` con valor y llaves privadas | Ninguna coincidencia | ✅ Ninguna coincidencia |
+| 3 | PDF en `docs/` | `pdfinfo docs/documento-de-diseno.pdf` y `sha256sum` | 3 páginas, el mismo archivo que se sube a Canvas | ✅ 3 páginas A4. SHA-256 `57fc6a183ea82f0c8bc6655713b39d0b19d8a3b166ea13f8dc4a12e3a19bc6a5`, anotado en la [lista de entrega](entrega/canvas.md) |
+| 4 | Accesos al repo (GH-01) | `gh api repos/dvillas28/CeroSobra/collaborators` e `invitations` | `naquiroz`, `edipizarro` y `olguitab` como colaboradores, sin invitaciones pendientes | ✅ Los 3 aceptaron. No quedan invitaciones pendientes |
+| 5 | Código igual a Vercel | Revisar el estado de Vercel del último commit de `main` y comparar `web/` entre `main` y `dev` | Despliegue exitoso del mismo commit de `main` y salida vacía en la comparación | ✅ [Vercel](https://vercel.com/dvillasc-8007s-projects/cerosobra-iic1103g/6yk4ZNTcR26HskjtQyXuBiTZLY8r) en `success` para `a2292a5`. `git diff --stat origin/main origin/dev -- web/` sin cambios: lo que falta por llevar a `main` es solo documentación |
+| 6 | Producción en línea | Pedir `/`, `/manifest.webmanifest`, `/sign-in` y `/sign-up` en https://cerosobra.vercel.app | HTTP 200 | ✅ HTTP 200 en las 4 rutas |
+| 7 | Archivos de video fuera del repo | Medir con `ffprobe` el extracto del focus group y el video final, y confirmar que sus carpetas están en `.gitignore` | Ambos de 7:00 o menos y sin versionar | ✅ Extracto de 6:20 (380 s) y video de 6:59,7 (419,7 s), ambos en carpetas `privado/` ignoradas por Git |
+
+- **Condición para que siga valiendo:** el merge de `dev` a `main` que lleva estos registros cambia solo documentación. Si antes del plazo entra a `main` algo que toque `web/`, se repiten los casos 5 y 6.
+
 ## 2026-12-02 · Video del proyecto (ENT-02)
 
 - **Qué se probó:** el video final ([YouTube, no listado](https://youtu.be/oDt3Rgi5Z8U)), grabado por el autor sobre [CeroSobra en producción](https://cerosobra.vercel.app) (versión de VC-01) según [`docs/entrega/guion-video.md`](entrega/guion-video.md). El archivo queda en `docs/entrega/privado/`, fuera del repo.
