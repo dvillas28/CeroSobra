@@ -97,11 +97,11 @@ El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02).
 | J6 · dom 29 nov | APP-02 (adelantada) ✅ — fase 1 del plan, PR #23 | AGT-03 (adelantada) ✅ — nombre de la app: CeroSobra; DIS-08 (adelantada) ✅ — diseño y plan de construcción; DB-01 (iniciada) — Neon conectado en local |
 | J7 · lun 30 nov | APP-03 (adelantada) ✅ — plan, fase 2, PR #25; DB-01 (adelantada) ✅ — rama principal de Neon con las migraciones; APP-07 (adelantada) ✅ — plan, fase 3, PR #29; APP-08 (adelantada) ✅ — plan, fase 4, PR #32 | APP-02 ✅ (cerrada en J6); primer despliegue en Vercel ✅ al cerrar APP-03 (parte de VC-01, cuando el autor lo pida); APP-06 (no prevista) ✅ — modo oscuro, PR #33; APP-05 (adelantada) ✅ — instrucciones en el `README.md`, PR #36; APP-09 (no prevista) ✅ — portada, PR #39 |
 | J8 · mar 1 dic | APP-01 ✅ (cerrada en J5); ENT-01 (adelantada) ✅ — documento de diseño, PR #48 | DIS-08 *(7) ✅ (cerrada en J6), AGT-03 *(2) ✅ (cerrada en J6) |
-| J9 · mié 2 dic | ENT-02 (adelantada) ✅ — video, 6:59,7 | — |
+| J9 · mié 2 dic | ENT-02 (adelantada) ✅ — video, 6:59,7; ENT-03 (adelantada) ✅ — revisión final; ENT-04 (adelantada) — entrega en Canvas | — |
 | J10 · jue 3 dic | — (holgura; APP-03 y DB-01 adelantadas a J7) | — |
 | J11 · vie 4 dic | APP-07 ✅ (cerrada en J7), VC-01 ✅ (cerrada en J9) | APP-04 ✅ (cerrada en J9), APP-05 ✅ (cerrada en J7) |
 | J12 · sáb 5 dic | ENT-02 ✅ (adelantada a J9 y cerrada ahí); ENT-01 ✅ (adelantada a J8 y cerrada ahí) | APP-08 ✅ (adelantada a J7 y cerrada ahí) |
-| J13 · dom 6 dic | ENT-03, ENT-04 | — |
+| J13 · dom 6 dic | ENT-03 ✅ (adelantada a J9 y cerrada ahí); ENT-04 (adelantada a J9) | — |
 
 ## Riesgos
 
@@ -132,6 +132,7 @@ El hito opcional PWA móvil abarca la instalación y la guía (PWA-01 y PWA-02).
 - **Cancelación de PWA-04 (2026-12-02).** El autor retira los recordatorios del plan por el tiempo disponible y el alcance del proyecto. La decisión queda registrada en [DAN-49](https://linear.app/daniel-villasenor/issue/DAN-49/pwa-04-recordatorios-de-cerosobra).
 - **Cierre de VC-01 (2026-12-02).** Se cierra en J9 con la versión del [PR #50](https://github.com/dvillas28/CeroSobra/pull/50), validada en APP-04 y desplegada en producción desde `main` (`a2292a5`). El código de `web/` coincide con `dev`. ENT-02 queda desbloqueada y usará esa versión para grabar. Los registros de entrega se incorporarán en `dev`. [Comprobaciones](docs/PRUEBAS.md#2026-12-02--validación-de-producción-vc-01)
 - **Cierre de ENT-02 (2026-12-02).** ENT-02 se adelanta de J12 a J9, porque VC-01 se cerró el mismo día, y se cierra con el [video en YouTube](https://youtu.be/oDt3Rgi5Z8U) (no listado). **Decisión del autor:** grabar en una sola toma con la cámara en un recuadro y cortar después, siguiendo un [guion por bloques](docs/entrega/guion-video.md) con frases fijas de entrada y salida. La toma original duró 7:00,9; se recortaron 0,2 s al inicio y 1,0 s al final, sin cortar la voz, y quedó en 6:59,7. El margen es de 0,3 s: no se vuelve a editar sin medir la duración. El archivo vive en `docs/entrega/privado/`, fuera del repo. ENT-03 queda desbloqueada.
+- **Cierre de ENT-03 (2026-12-02).** ENT-03 se adelanta de J13 a J9, porque ENT-01 y ENT-02 estaban cerradas, y se cierra con la [revisión final](docs/PRUEBAS.md#2026-12-02--revisión-final-ent-03): sin secretos en el historial, PDF de 3 páginas en `docs/`, los 3 accesos aceptados y producción igual al `web/` de `main` y `dev`. ENT-04 se adelanta también a J9, con la [lista de entrega](docs/entrega/canvas.md). **Condición:** el merge de `dev` a `main` que lleva estos registros cambia solo documentación; si antes del plazo entra a `main` algo que toque `web/`, se repite la comparación con Vercel.
 - **Ruta crítica larga:** DIS-01 → DIS-02 → DIS-06 → FG-02 → FG-03 → FG-04 → APP-02 → APP-03 → APP-04 → VC-01 → ENT-02. Un día de retraso en cualquiera de ellas empuja el video al último día.
 - **Focus group (FG-00):** se hace (decidido en J2). Con 3 personas el techo del entregable baja de 20 a 14 puntos; los 13 puntos del reporte en el documento no cambian. El riesgo restante es que alguna de las 3 personas falle hoy; si pasa, el dom 29 nov (J6) queda libre como fecha de respaldo.
 - **Bonus encadenados:** DB-01 y VC-01 dependen de que APP-03 esté funcionando. Si la app se atrasa, priorizar los entregables obligatorios (ENT-01, ENT-02).
